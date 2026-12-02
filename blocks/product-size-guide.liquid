@@ -1,0 +1,30 @@
+{% assign guide = block.settings.page %}{% if guide == blank %}{% assign guide = product.metafields.my_fields.size_chart.value %}{% endif %}{% if guide != blank or block.settings.content != blank or request.design_mode %}<div class="solis-p-size" {{ block.shopify_attributes }}><button type="button" class="solis-p-link" data-solis-dialog>{{ block.settings.label | escape }}</button><dialog class="solis-p-dialog" aria-label="{{ block.settings.label | escape }}"><form method="dialog"><button aria-label="Close" class="solis-p-close">×</button></form><h2>{{ block.settings.label | escape }}</h2><div class="rte">{{ guide.content }}{{ block.settings.content }}</div></dialog></div>{% endif %}
+{% schema %}
+{
+  "name": "Size guide",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Link label",
+      "default": "Size guide"
+    },
+    {
+      "type": "page",
+      "id": "page",
+      "label": "Size guide page"
+    },
+    {
+      "type": "richtext",
+      "id": "content",
+      "label": "Additional content"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Size guide"
+    }
+  ]
+}
+{% endschema %}
