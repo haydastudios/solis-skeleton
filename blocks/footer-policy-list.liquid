@@ -1,4 +1,12 @@
-{% assign s = block.settings %}<nav class="sf-policy" aria-label="Store policies" style="gap:{{ s.gap }}px; {% render 'typography-style', preset: s.link_preset, font: s.link_font, size: s.link_size, line_height: s.link_line_height, letter_spacing: s.link_letter_spacing, text_case: s.link_case, wrap: s.link_wrap %}" {{ block.shopify_attributes }}>{% for policy in shop.policies %}{% if policy != blank %}<a href="{{ policy.url }}">{{ policy.title | escape }}</a>{% endif %}{% endfor %}</nav>
+{% assign s = block.settings %}<nav class="sf-policy" aria-label="Store policies" style="gap:{{ s.gap }}px; {% render 'typography-style', preset: s.link_preset, font: s.link_font, size: s.link_size, line_height: s.link_line_height, letter_spacing: s.link_letter_spacing, text_case: s.link_case, wrap: s.link_wrap %}" {{ block.shopify_attributes }}>
+  {% if s.policy_menu != blank %}
+    {% for link in s.policy_menu.links %}
+      <a href="{{ link.url }}">{{ link.title | escape }}</a>
+    {% endfor %}
+  {% else %}
+    {% for policy in shop.policies %}{% if policy != blank %}<a href="{{ policy.url }}">{{ policy.title | escape }}</a>{% endif %}{% endfor %}
+  {% endif %}
+</nav>
 {% stylesheet %}.sf-policy{display:flex;flex-wrap:wrap;align-items:center}{% endstylesheet %}
 
 {% schema %}
@@ -6,6 +14,12 @@
   "name": "Policy links",
   "tag": null,
   "settings": [
+    {
+      "type": "link_list",
+      "id": "policy_menu",
+      "label": "Policy menu",
+      "info": "When selected, use this menu instead of automatic Shopify policy links."
+    },
     {
       "type": "range",
       "id": "gap",
