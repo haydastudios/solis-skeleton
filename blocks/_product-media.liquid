@@ -1,6 +1,37 @@
-{% assign chosen = product.selected_or_first_available_variant.featured_media %}<div class="solis-p-media desktop-{{ block.settings.desktop }} mobile-{{ block.settings.mobile }}" style="--media-gap:{{ block.settings.gap }}px;--media-ratio:{{ block.settings.ratio }};--media-fit:{{ block.settings.fit }}" {{ block.shopify_attributes }}>
-{% if block.settings.variant_first and chosen != blank %}{% render 'solis-product-media-item', media: chosen, zoom: block.settings.zoom, eager: true %}{% endif %}
-{% for media in product.media %}{% if block.settings.variant_first and chosen.id == media.id %}{% continue %}{% endif %}{% render 'solis-product-media-item', media: media, zoom: block.settings.zoom, eager: forloop.first %}{% else %}{{ 'product-1' | placeholder_svg_tag }}{% endfor %}</div>
+{% assign chosen = product.selected_or_first_available_variant.featured_media %}
+
+<div
+  class="solis-p-media desktop-{{ block.settings.desktop }} mobile-{{ block.settings.mobile }}"
+  style="
+    --media-gap: {{ block.settings.gap }}px;
+    --media-ratio: {{ block.settings.ratio }};
+    --media-fit: {{ block.settings.fit }};
+  "
+  {{ block.shopify_attributes }}
+>
+  {% if block.settings.variant_first and chosen != blank %}
+    {% render 'solis-product-media-item',
+      media: chosen,
+      zoom: block.settings.zoom,
+      eager: true
+    %}
+  {% endif %}
+
+  {% for media in product.media %}
+    {% if block.settings.variant_first and chosen.id == media.id %}
+      {% continue %}
+    {% endif %}
+
+    {% render 'solis-product-media-item',
+      media: media,
+      zoom: block.settings.zoom,
+      eager: forloop.first
+    %}
+  {% else %}
+    {{ 'product-1' | placeholder_svg_tag }}
+  {% endfor %}
+</div>
+
 {% schema %}
 {
   "name": "Product media",
