@@ -1,6 +1,83 @@
-<div class="solis-drawer-blocks{% if block.settings.use_blocks %} solis-drawer-blocks--enabled{% endif %} solis-drawer-blocks--{{ block.settings.direction }}{% if block.settings.dividers %} solis-drawer-blocks--divided{% endif %}" style="--nav-block-gap: {{ block.settings.gap }}px" {{ block.shopify_attributes }}>
-{% if block.settings.use_blocks %}{% content_for 'blocks' %}{% else %}{{ legacy_content }}{% endif %}
+{% assign s = section.settings %}
+{% assign drawer_menu = block.settings.drawer_menu | default: linklists.main-menu %}
+<dialog
+  {{ block.shopify_attributes }}
+  class="header__drawer color-{{ block.settings.drawer_color_scheme }}{% if s.force_drawer_desktop %} header__drawer--desktop{% endif %}{% if block.settings.drawer_full_screen %} header__drawer--fullscreen{% endif %}{% if block.settings.drawer_column_dividers %} header__drawer--dividers{% endif %}"
+  scroll-lock
+  aria-label="Navigation menu"
+  style="--drawer-w-desktop: {{ block.settings.drawer_width_desktop }}%; --drawer-logo-width: {{ block.settings.drawer_logo_width }}px; --menu-font: var(--font-body--family); --menu-case: none; --drawer-link-size: {{ block.settings.drawer_link_size }}px; --drawer-gap: {{ block.settings.drawer_column_gap }}px; --drawer-padding: {{ block.settings.drawer_padding }}px;"
+>
+  <div class="header__drawer-head">
+    <button type="button" class="header__drawer-close" aria-label="{{ s.menu_text_close | escape }}" data-drawer-close>
+      {% if s.menu_button_style == 'text' %}{{ s.menu_text_close | escape }}{% else %}<svg viewBox="0 0 18 18" width="18" height="18" fill="none" aria-hidden="true"><path d="m1 1 16 16M17 1 1 17" stroke="currentColor" stroke-width="1.5"/></svg>{% endif %}
+    </button>
+  </div>
+{% capture solis_legacy_drawer %}
+  <div class="solis-drawer-layout">
+    {% if block.settings.drawer_logo != blank or block.settings.drawer_tagline != blank or block.settings.drawer_text != blank %}
+      <div class="solis-drawer-intro">
+        {% if block.settings.drawer_logo != blank %}
+          <a href="{{ routes.root_url }}">{{ block.settings.drawer_logo | image_url: width: 800 | image_tag: loading: 'lazy', class: 'solis-drawer-logo', alt: shop.name }}</a>
+        {% endif %}
+        {% if block.settings.drawer_tagline != blank %}<p class="solis-drawer-tagline">{{ block.settings.drawer_tagline | escape }}</p>{% endif %}
+        {% if block.settings.drawer_text != blank %}<div class="solis-drawer-copy">{{ block.settings.drawer_text }}</div>{% endif %}
+      </div>
+    {% endif %}
+  <nav class="header__drawer-nav" aria-label="Mobile">
+    <ul class="header__drawer-list">
+      {%- for link in drawer_menu.links -%}
+        <li>
+          {%- if link.links != blank -%}
+            <details>
+              <summary>{{ link.title | escape }}</summary>
+              <ul>
+                <li><a href="{{ link.url }}">View all {{ link.title | escape }}</a></li>
+                {%- for child in link.links -%}
+                  <li><a href="{{ child.url }}">{{ child.title | escape }}</a>
+                    {% if child.links != blank %}<ul>{% for grandchild in child.links %}<li><a href="{{ grandchild.url }}">{{ grandchild.title | escape }}</a></li>{% endfor %}</ul>{% endif %}
+                  </li>
+                {%- endfor -%}
+              </ul>
+            </details>
+          {%- else -%}
+            <a href="{{ link.url }}">{{ link.title }}</a>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+    {%- if s.header_cta_enabled and s.header_cta_label != blank -%}
+      <a href="{{ s.header_cta_link }}" class="button button--{{ s.header_cta_style }} header__drawer-cta">{{ s.header_cta_label }}</a>
+    {%- endif -%}
+  </nav>
+  {% if block.settings.drawer_image != blank %}
+    <div class="solis-drawer-media">{{ block.settings.drawer_image | image_url: width: 1600 | image_tag: loading: 'lazy', widths: '400,800,1200,1600', sizes: '(min-width: 750px) 40vw, 100vw', class: 'solis-drawer-image' }}</div>
+  {% endif %}
+  </div>
+
+{% endcapture %}
+<div class="solis-drawer-blocks{% if block.settings.use_blocks %} solis-drawer-blocks--enabled{% endif %} solis-drawer-blocks--{{ block.settings.direction }}{% if block.settings.dividers %} solis-drawer-blocks--divided{% endif %}" style="--nav-block-gap: {{ block.settings.gap }}px">
+{% capture drawer_children %}{% content_for 'blocks' %}{% endcapture %}
+{% if block.settings.use_blocks and drawer_children != blank %}{{ drawer_children }}{% else %}{{ solis_legacy_drawer }}{% endif %}
 </div>
+
+
+  <div class="header__drawer-footer">
+    {% if block.settings.drawer_show_cart %}<a href="{{ routes.cart_url }}">Bag ({{ cart.item_count }})</a>{% endif %}
+ 
+
+    {%- if block.settings.drawer_show_account and shop.customer_accounts_enabled -%}
+      <a href="{{ routes.account_url }}" class="header__drawer-account">
+        {{ 'icon-account.svg' | inline_asset_content }}
+        <span>{% if customer %}Account{% else %}Log in{% endif %}</span>
+      </a>
+    {%- endif -%}
+
+    {%- if block.settings.drawer_show_social -%}
+      {%- render 'social-links' -%}
+    {%- endif -%}
+  </div>
+</dialog>
+
 {% schema %}
 {
   "name": "Drawer navigation",
@@ -42,6 +119,123 @@
       "type": "checkbox",
       "id": "dividers",
       "label": "Show column dividers",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Drawer appearance"
+    },
+    {
+      "type": "color_scheme",
+      "id": "drawer_color_scheme",
+      "label": "Drawer color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "link_list",
+      "id": "drawer_menu",
+      "label": "Drawer menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "range",
+      "id": "drawer_width_desktop",
+      "label": "Desktop drawer width",
+      "min": 25,
+      "max": 50,
+      "step": 1,
+      "unit": "%",
+      "default": 35
+    },
+    {
+      "type": "checkbox",
+      "id": "drawer_show_account",
+      "label": "Show account / log in in drawer",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "drawer_show_social",
+      "label": "Show social icons in drawer",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "drawer_full_screen",
+      "label": "Full-screen desktop menu",
+      "default": false,
+      "info": "Enable Use drawer menu on desktop first."
+    },
+    {
+      "type": "image_picker",
+      "id": "drawer_logo",
+      "label": "Menu logo"
+    },
+    {
+      "type": "range",
+      "id": "drawer_logo_width",
+      "label": "Menu logo width",
+      "min": 60,
+      "max": 400,
+      "step": 10,
+      "default": 240,
+      "unit": "px"
+    },
+    {
+      "type": "text",
+      "id": "drawer_tagline",
+      "label": "Tagline"
+    },
+    {
+      "type": "richtext",
+      "id": "drawer_text",
+      "label": "Introductory text"
+    },
+    {
+      "type": "image_picker",
+      "id": "drawer_image",
+      "label": "Editorial image"
+    },
+    {
+      "type": "checkbox",
+      "id": "drawer_column_dividers",
+      "label": "Show column dividers",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "drawer_link_size",
+      "label": "Navigation font size",
+      "min": 12,
+      "max": 48,
+      "step": 1,
+      "default": 18,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "drawer_column_gap",
+      "label": "Column gap",
+      "min": 8,
+      "max": 80,
+      "step": 4,
+      "default": 32,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "drawer_padding",
+      "label": "Full-screen desktop padding",
+      "min": 16,
+      "max": 96,
+      "step": 4,
+      "default": 40,
+      "unit": "px"
+    },
+    {
+      "type": "checkbox",
+      "id": "drawer_show_cart",
+      "label": "Show bag link in drawer",
       "default": false
     }
   ],
