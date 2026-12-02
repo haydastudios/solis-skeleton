@@ -1,0 +1,22 @@
+{%- liquid
+  assign shipping_limit = settings.free_shipping_limit | strip | plus: 0 | times: 100
+-%}
+{%- if shipping_limit > 0 and cart.requires_shipping -%}
+  {%- liquid
+    assign remaining = shipping_limit | minus: cart.total_price
+    assign progress = cart.total_price | times: 100.0 | divided_by: shipping_limit | at_most: 100 | at_least: 0
+    assign remaining_money = remaining | money
+  -%}
+  <div class="solis-free-shipping" style="font-size:0.9em; margin-block:0 16px;">
+    <div style="margin-bottom:8px;">
+      {%- if remaining > 0 -%}
+        {{ settings.free_shipping_message | replace: '||amount||', remaining_money }}
+      {%- else -%}
+        {{ settings.free_shipping_complete_message }}
+      {%- endif -%}
+    </div>
+    <div role="progressbar" aria-label="Free shipping threshold" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ progress | round }}" style="height:3px; background:color-mix(in srgb,currentColor 15%,transparent);">
+      <span style="display:block;height:100%;width:{{ progress }}%;background:currentColor;"></span>
+    </div>
+  </div>
+{%- endif -%}
