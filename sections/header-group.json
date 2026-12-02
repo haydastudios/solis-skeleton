@@ -60,7 +60,7 @@
         "drawer_show_social": true,
         "header_cta_enabled": true,
         "header_cta_label": "Book now",
-        "header_cta_link": "#book-now",
+        "header_cta_link": "#book-now?service=the-studio-signature-facial-meety",
         "header_cta_style": "primary",
         "show_search": true,
         "menu_font": "body",
