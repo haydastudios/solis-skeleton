@@ -1,10 +1,11 @@
-{% assign selected_menu = block.settings.menu | default: section.settings.drawer_menu | default: section.settings.menu %}
+{% assign selected_menu = block.settings.menu | default: linklists.main-menu %}
 <nav class="solis-nav-menu" aria-label="{{ block.settings.label | escape }}" style="--nav-size: {{ block.settings.size }}px; --nav-sub-size: {{ block.settings.sub_size }}px; --nav-gap: {{ block.settings.gap }}px; --nav-font: var(--font-{{ block.settings.font }}--family); --nav-weight: {{ block.settings.weight }}; --nav-case: {{ block.settings.case }}" {{ block.shopify_attributes }}>
 {% if block.settings.heading != blank %}<p class="solis-nav-menu-heading">{{ block.settings.heading | escape }}</p>{% endif %}
 <ul class="solis-nav-links{% if block.settings.dividers %} solis-nav-links--divided{% endif %}">
 {% for link in selected_menu.links %}<li>
 {% if link.links != blank %}<details{% if block.settings.expand %} open{% endif %}><summary>{{ link.title | escape }}</summary><ul><li><a href="{{ link.url }}">View all {{ link.title | escape }}</a></li>{% for child in link.links %}<li>{% if child.links != blank %}<details><summary>{{ child.title | escape }}</summary><ul><li><a href="{{ child.url }}">View all {{ child.title | escape }}</a></li>{% for grandchild in child.links %}<li><a href="{{ grandchild.url }}">{{ grandchild.title | escape }}</a></li>{% endfor %}</ul></details>{% else %}<a href="{{ child.url }}">{{ child.title | escape }}</a>{% endif %}</li>{% endfor %}</ul></details>{% else %}<a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>{% endif %}
 </li>{% endfor %}</ul></nav>
+
 {% schema %}
 {
   "name": "Menu",
