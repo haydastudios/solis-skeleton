@@ -1,0 +1,51 @@
+<div class="sf-divider{% if block.settings.full_row %} sf-full-row{% endif %}" style="padding-block:{{ block.settings.padding }}px;" {{ block.shopify_attributes }}><div style="height:{{ block.settings.thickness }}px;background:currentColor;opacity:{{ block.settings.opacity | divided_by: 100.0 }};"></div></div>
+
+{% schema %}
+{
+  "name": "Divider",
+  "tag": null,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "full_row",
+      "label": "Span full row",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "padding",
+      "label": "Vertical padding",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "thickness",
+      "label": "Thickness",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 1,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "opacity",
+      "label": "Opacity",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 20,
+      "unit": "%"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Divider"
+    }
+  ]
+}
+{% endschema %}
