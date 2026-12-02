@@ -1,3 +1,17 @@
-{%- if gate_product != blank and gate_product.tags contains 'shop-gate' -%}
-  {%- unless customer and customer.tags contains 'shop-gate-approved' -%}restricted{%- endunless -%}
-{%- endif -%}
+{%- liquid
+  assign gate_tag = settings.shop_gate_product_tag | strip
+  assign approved_tag = settings.shop_gate_approved_tag | strip
+  assign approved = false
+  if customer and approved_tag != blank
+    if customer.tags contains approved_tag
+      assign approved = true
+    endif
+  endif
+  if gate_product != blank and gate_tag != blank
+    if gate_product.tags contains gate_tag
+      unless approved
+        echo 'restricted'
+      endunless
+    endif
+  endif
+-%}
