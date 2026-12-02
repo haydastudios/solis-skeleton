@@ -2,9 +2,17 @@
 <div class="solis-p full-width color-{{ section.settings.color_scheme }}" data-solis-product style="--p-width:{{ section.settings.media_width }}fr;--p-detail:{{ 100 | minus: section.settings.media_width }}fr;--p-gap:{{ section.settings.gap }}px;--p-mobile-gap:{{ section.settings.mobile_gap }}px;--p-gutter:{{ section.settings.gutter }}px;--p-mobile-gutter:{{ section.settings.mobile_gutter }}px;--p-top:{{ section.settings.top }}px;--p-bottom:{{ section.settings.bottom }}px"><div class="solis-p-layout{% if section.settings.width == 'contained' %} solis-p-contained{% endif %} media-{{ section.settings.media_position }} mobile-{{ section.settings.mobile_position }}"><div class="solis-p-gallery-area">{% content_for 'block', type: '_product-media', id: 'media' %}</div><div class="solis-p-info-area">{% content_for 'block', type: '_product-details', id: 'details' %}</div></div></div>
 {% schema %}
 {
-  "name": "Product information",
-  "tag": "section",
-  "settings": [
+"name": "Product information",
+"tag": "section",
+"blocks": [
+  {
+    "type": "_product-media"
+  },
+  {
+    "type": "_product-details"
+  }
+],
+"settings": [
     {
       "type": "select",
       "id": "width",
