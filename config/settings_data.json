@@ -100,10 +100,30 @@
     "variant_button_radius": 0,
     "variant_button_width": "equal-width-buttons",
     "content_for_index": [],
+    "blocks": {
+      "10501812584600296338": {
+        "type": "shopify://apps/revra/blocks/booking-drawer/01a234a5-4b42-7bc7-b58e-2fc40061af0b",
+        "disabled": false,
+        "settings": {
+          "heading": "Book an appointment",
+          "business_name": "",
+          "accent": "#FF5500",
+          "surface": "#FFFFFF",
+          "ink": "#171717",
+          "border": "#DDDDDD",
+          "radius": 2,
+          "selection": "fill",
+          "continue_label": "Continue",
+          "booking_path": "/apps/revra-booking",
+          "position": "right",
+          "width": 560
+        }
+      }
+    },
     "color_schemes": {
       "scheme-1": {
         "settings": {
-          "background": "#F6F5F0",
+          "background": "#f6f5f0",
           "foreground": "#000000cf",
           "button": "#1a1a1a",
           "button_label": "#ffffff",
@@ -123,7 +143,7 @@
       },
       "scheme-3": {
         "settings": {
-          "background": "#FFFFFF",
+          "background": "#ffffff",
           "foreground": "#000000cf",
           "button": "#1a1a1a",
           "button_label": "#ffffff",
