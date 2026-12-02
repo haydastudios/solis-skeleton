@@ -112,15 +112,18 @@
               "type": "shopify://apps/revra/blocks/product-booking/01a234a5-4b42-7bc7-b58e-2fc40061af0b",
               "settings": {
                 "heading": "Book an appointment",
-                "business_name": "",
-                "accent": "#FF5500",
-                "surface": "#FFFFFF",
+                "business_name": "Solis",
+                "logo": "shopify://shop_images/solis-shopify-theme-for-aestheticians-med-spa-skinbetter-zo-skin-health-02.png",
+                "accent": "#ff5500",
+                "surface": "#ffffff",
                 "ink": "#171717",
-                "border": "#DDDDDD",
+                "border": "#dddddd",
                 "radius": 2,
                 "selection": "fill",
                 "continue_label": "Continue",
-                "booking_path": "/apps/revra-booking",
+                "presentation": "inline",
+                "button_style": "theme-primary",
+                "full_width": true,
                 "booking_only": true
               }
             },
