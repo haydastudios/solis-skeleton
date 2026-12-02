@@ -1,4 +1,4 @@
-<footer class="sf-footer color-{{ section.settings.color_scheme }}" style="--sf-columns:{{ section.settings.columns }};--sf-mobile-columns:{{ section.settings.mobile_columns }};--sf-gap:{{ section.settings.gap }}px;--sf-mobile-gap:{{ section.settings.mobile_gap }}px;--sf-top:{{ section.settings.padding_top }}px;--sf-bottom:{{ section.settings.padding_bottom }}px;{% if section.settings.border %}border-top:1px solid currentColor;{% endif %}">
+<footer class="sf-footer full-width color-{{ section.settings.color_scheme }}" style="--sf-columns:{{ section.settings.columns }};--sf-mobile-columns:{{ section.settings.mobile_columns }};--sf-gap:{{ section.settings.gap }}px;--sf-mobile-gap:{{ section.settings.mobile_gap }}px;--sf-top:{{ section.settings.padding_top }}px;--sf-bottom:{{ section.settings.padding_bottom }}px;{% if section.settings.border %}border-top:1px solid currentColor;{% endif %}">
   <div class="sf-footer__inner{% if section.settings.section_width == 'page-width' %} page-width{% else %} sf-footer__full{% endif %}">
     {% if section.blocks.size > 0 %}
       <div class="sf-footer__grid">{% content_for 'blocks' %}</div>
