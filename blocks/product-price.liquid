@@ -1,4 +1,5 @@
-{% if product != blank %}<div class="solis-p-text" style="{% render 'typography-style', preset: block.settings.type_preset, font: block.settings.type_font, size: block.settings.type_size, line_height: block.settings.type_line_height, letter_spacing: block.settings.type_letter_spacing, text_case: block.settings.type_case, wrap: block.settings.type_wrap %} font-weight:{{ block.settings.weight }}; text-align:{{ block.settings.alignment }}; padding:{{ block.settings.padding_top }}px {{ block.settings.padding_right }}px {{ block.settings.padding_bottom }}px {{ block.settings.padding_left }}px;" {{ block.shopify_attributes }}>{% assign v = product.selected_or_first_available_variant %}<span>{{ v.price | money }}</span>{% if v.compare_at_price > v.price %} <s>{{ v.compare_at_price | money }}</s>{% endif %}</div>{% endif %}
+{% capture gate_status %}{% render 'solis-shop-gate-status', gate_product: product %}{% endcapture %}{% assign gate_status = gate_status | strip %}
+{% if product != blank %}<div class="solis-p-text" style="{% render 'typography-style', preset: block.settings.type_preset, font: block.settings.type_font, size: block.settings.type_size, line_height: block.settings.type_line_height, letter_spacing: block.settings.type_letter_spacing, text_case: block.settings.type_case, wrap: block.settings.type_wrap %} font-weight:{{ block.settings.weight }}; text-align:{{ block.settings.alignment }}; padding:{{ block.settings.padding_top }}px {{ block.settings.padding_right }}px {{ block.settings.padding_bottom }}px {{ block.settings.padding_left }}px;" {{ block.shopify_attributes }}>{% assign v = product.selected_or_first_available_variant %}{% if gate_status == 'restricted' %}<span>Request access to shop</span>{% else %}<span>{{ v.price | money }}</span>{% if v.compare_at_price > v.price %} <s>{{ v.compare_at_price | money }}</s>{% endif %}{% endif %}</div>{% endif %}
 {% schema %}
 {
   "name": "Price",
@@ -306,3 +307,4 @@
   ]
 }
 {% endschema %}
+
