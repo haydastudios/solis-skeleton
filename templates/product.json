@@ -17,7 +17,7 @@
           "static": true,
           "settings": {
             "desktop": "stack",
-            "mobile": "scroll",
+            "mobile": "stack",
             "ratio": "auto",
             "fit": "cover",
             "gap": 4,
