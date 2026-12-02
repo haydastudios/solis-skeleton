@@ -1,0 +1,38 @@
+{% assign v = product.selected_or_first_available_variant %}{% assign form_id = 'SolisForm-' | append: section.id %}<div class="solis-p-buy" {{ block.shopify_attributes }}>{% form 'product', product, id: form_id %}<input type="hidden" name="id" value="{{ v.id }}" data-solis-fallback>{% if block.settings.quantity %}<label for="Quantity-{{ block.id }}">Quantity</label><input id="Quantity-{{ block.id }}" name="quantity" type="number" min="1" value="1">{% endif %}<button class="button button--primary" type="submit" {% unless v.available %}disabled{% endunless %}>{% if v.available %}{{ block.settings.label | escape }}{% else %}{{ block.settings.sold_out | escape }}{% endif %}</button>{% if block.settings.dynamic and v.available %}{{ form | payment_button }}{% endif %}{% endform %}</div>
+{% schema %}
+{
+  "name": "Buy buttons",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Button label",
+      "default": "Add to bag"
+    },
+    {
+      "type": "text",
+      "id": "sold_out",
+      "label": "Sold out label",
+      "default": "Sold out"
+    },
+    {
+      "type": "checkbox",
+      "id": "quantity",
+      "label": "Show quantity",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "dynamic",
+      "label": "Show accelerated checkout",
+      "default": false
+    }
+  ],
+  "presets": [
+    {
+      "name": "Buy buttons"
+    }
+  ]
+}
+{% endschema %}
