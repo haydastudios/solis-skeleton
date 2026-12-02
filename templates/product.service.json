@@ -1,0 +1,166 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "product",
+      "blocks": {
+        "media": {
+          "type": "_product-media",
+          "static": true,
+          "settings": {
+            "desktop": "stack",
+            "mobile": "stack",
+            "ratio": "auto",
+            "fit": "cover",
+            "gap": 4,
+            "zoom": true,
+            "variant_first": true
+          },
+          "blocks": {}
+        },
+        "details": {
+          "type": "_product-details",
+          "static": true,
+          "settings": {
+            "gap": 16,
+            "max_width": 600,
+            "sticky": true,
+            "padding_top": 0,
+            "padding_right": 0,
+            "padding_bottom": 0,
+            "padding_left": 0
+          },
+          "blocks": {
+            "product_title_8DVzQz": {
+              "type": "product-title",
+              "name": "Product title",
+              "settings": {
+                "type_preset": "custom",
+                "type_font": "body",
+                "type_size": "1rem",
+                "type_line_height": "tight",
+                "type_letter_spacing": "normal",
+                "type_case": "none",
+                "type_wrap": "balance",
+                "weight": "400",
+                "alignment": "left",
+                "padding_top": 0,
+                "padding_right": 0,
+                "padding_bottom": 0,
+                "padding_left": 0
+              },
+              "blocks": {}
+            },
+            "product_price_MjfYAp": {
+              "type": "product-price",
+              "name": "Price",
+              "settings": {
+                "type_preset": "custom",
+                "type_font": "body",
+                "type_size": "1rem",
+                "type_line_height": "tight",
+                "type_letter_spacing": "normal",
+                "type_case": "none",
+                "type_wrap": "balance",
+                "weight": "400",
+                "alignment": "left",
+                "padding_top": 0,
+                "padding_right": 0,
+                "padding_bottom": 0,
+                "padding_left": 0
+              },
+              "blocks": {}
+            },
+            "product_description_eGBBLL": {
+              "type": "product-description",
+              "name": "Product description",
+              "settings": {
+                "type_preset": "custom",
+                "type_font": "body",
+                "type_size": "1rem",
+                "type_line_height": "tight",
+                "type_letter_spacing": "normal",
+                "type_case": "none",
+                "type_wrap": "balance",
+                "weight": "400",
+                "alignment": "left",
+                "padding_top": 0,
+                "padding_right": 0,
+                "padding_bottom": 0,
+                "padding_left": 0
+              },
+              "blocks": {}
+            },
+            "product_variants_8MGDR4": {
+              "type": "product-variants",
+              "name": "Variant picker",
+              "settings": {
+                "style": "buttons",
+                "show_unavailable": true
+              },
+              "blocks": {}
+            },
+            "revra_product_booking_43bfmH": {
+              "type": "shopify://apps/revra/blocks/product-booking/01a234a5-4b42-7bc7-b58e-2fc40061af0b",
+              "settings": {
+                "heading": "Book an appointment",
+                "business_name": "",
+                "accent": "#FF5500",
+                "surface": "#FFFFFF",
+                "ink": "#171717",
+                "border": "#DDDDDD",
+                "radius": 2,
+                "selection": "fill",
+                "continue_label": "Continue",
+                "booking_only": true
+              }
+            },
+            "product_buy_buttons_QiFhUb": {
+              "type": "product-buy-buttons",
+              "name": "Buy buttons",
+              "settings": {
+                "label": "Add to bag",
+                "sold_out": "Sold out",
+                "quantity": false,
+                "dynamic": false
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "product_title_8DVzQz",
+            "product_price_MjfYAp",
+            "product_description_eGBBLL",
+            "product_variants_8MGDR4",
+            "revra_product_booking_43bfmH",
+            "product_buy_buttons_QiFhUb"
+          ]
+        }
+      },
+      "settings": {
+        "width": "full",
+        "media_position": "left",
+        "mobile_position": "first",
+        "media_width": 60,
+        "gap": 40,
+        "mobile_gap": 24,
+        "gutter": 24,
+        "mobile_gutter": 16,
+        "top": 24,
+        "bottom": 40,
+        "color_scheme": ""
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}
