@@ -12,7 +12,17 @@
     {% for item in cart.items %}
       <tr>
         <td>
-          {% render 'image', image: item.image, url: item.url %}
+          {% assign cart_image = item.image | default: item.product.featured_image %}
+
+{% if cart_image != blank %}
+  {% render 'image',
+    image: cart_image,
+    url: item.url,
+    width: 300
+  %}
+{% else %}
+  {{ 'product-1' | placeholder_svg_tag }}
+{% endif %}
         </td>
         <td>
           <p>{{ item.product.title }}</p>
