@@ -8,8 +8,27 @@
  * ------------------------------------------------------------
  */
 {
-  "name": "overlay-group",
-  "type": "header",
-  "sections": {},
-  "order": []
+  "name": "Overlay group",
+  "type": "aside",
+  "sections": {
+    "cart-drawer": {
+      "type": "cart-drawer",
+      "settings": {}
+    },
+    "newsletter-popup": {
+      "type": "newsletter-popup",
+      "settings": {
+        "enabled": false
+      }
+    },
+    "shop-gate-popup": {
+      "type": "shop-gate-popup",
+      "settings": {}
+    }
+  },
+  "order": [
+    "cart-drawer",
+    "newsletter-popup",
+    "shop-gate-popup"
+  ]
 }
