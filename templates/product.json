@@ -121,10 +121,10 @@
                 "radius": 2,
                 "selection": "fill",
                 "continue_label": "Continue",
-                "presentation": "inline",
-                "button_style": "theme-primary",
+                "presentation": "button",
+                "button_style": "custom",
                 "full_width": true,
-                "booking_only": true
+                "booking_only": false
               }
             },
             "product_buy_buttons_QiFhUb": {
