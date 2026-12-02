@@ -1,0 +1,72 @@
+<div class="solis-drawer-blocks{% if block.settings.use_blocks %} solis-drawer-blocks--enabled{% endif %} solis-drawer-blocks--{{ block.settings.direction }}{% if block.settings.dividers %} solis-drawer-blocks--divided{% endif %}" style="--nav-block-gap: {{ block.settings.gap }}px" {{ block.shopify_attributes }}>
+{% if block.settings.use_blocks %}{% content_for 'blocks' %}{% else %}{{ legacy_content }}{% endif %}
+</div>
+{% schema %}
+{
+  "name": "Drawer navigation",
+  "tag": null,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "use_blocks",
+      "label": "Use customizable blocks",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "direction",
+      "label": "Desktop layout",
+      "options": [
+        {
+          "value": "row",
+          "label": "Columns"
+        },
+        {
+          "value": "column",
+          "label": "Stacked"
+        }
+      ],
+      "default": "row"
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "Block gap",
+      "min": 0,
+      "max": 80,
+      "step": 1,
+      "default": 32,
+      "unit": "px"
+    },
+    {
+      "type": "checkbox",
+      "id": "dividers",
+      "label": "Show column dividers",
+      "default": false
+    }
+  ],
+  "blocks": [
+    {
+      "type": "_solis-nav-menu"
+    },
+    {
+      "type": "_solis-nav-image"
+    },
+    {
+      "type": "_solis-nav-logo"
+    },
+    {
+      "type": "container"
+    },
+    {
+      "type": "text"
+    },
+    {
+      "type": "heading"
+    },
+    {
+      "type": "button"
+    }
+  ]
+}
+{% endschema %}
