@@ -1,0 +1,138 @@
+{% assign selected_menu = block.settings.menu | default: section.settings.drawer_menu | default: section.settings.menu %}
+<nav class="solis-nav-menu" aria-label="{{ block.settings.label | escape }}" style="--nav-size: {{ block.settings.size }}px; --nav-sub-size: {{ block.settings.sub_size }}px; --nav-gap: {{ block.settings.gap }}px; --nav-font: var(--font-{{ block.settings.font }}--family); --nav-weight: {{ block.settings.weight }}; --nav-case: {{ block.settings.case }}" {{ block.shopify_attributes }}>
+{% if block.settings.heading != blank %}<p class="solis-nav-menu-heading">{{ block.settings.heading | escape }}</p>{% endif %}
+<ul class="solis-nav-links{% if block.settings.dividers %} solis-nav-links--divided{% endif %}">
+{% for link in selected_menu.links %}<li>
+{% if link.links != blank %}<details{% if block.settings.expand %} open{% endif %}><summary>{{ link.title | escape }}</summary><ul><li><a href="{{ link.url }}">View all {{ link.title | escape }}</a></li>{% for child in link.links %}<li>{% if child.links != blank %}<details><summary>{{ child.title | escape }}</summary><ul><li><a href="{{ child.url }}">View all {{ child.title | escape }}</a></li>{% for grandchild in child.links %}<li><a href="{{ grandchild.url }}">{{ grandchild.title | escape }}</a></li>{% endfor %}</ul></details>{% else %}<a href="{{ child.url }}">{{ child.title | escape }}</a>{% endif %}</li>{% endfor %}</ul></details>{% else %}<a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>{% endif %}
+</li>{% endfor %}</ul></nav>
+{% schema %}
+{
+  "name": "Menu",
+  "tag": null,
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Accessibility label",
+      "default": "Navigation"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "select",
+      "id": "font",
+      "label": "Font",
+      "options": [
+        {
+          "value": "body",
+          "label": "Body"
+        },
+        {
+          "value": "heading",
+          "label": "Heading"
+        },
+        {
+          "value": "subheading",
+          "label": "Subheading"
+        },
+        {
+          "value": "accent",
+          "label": "Accent"
+        }
+      ],
+      "default": "body"
+    },
+    {
+      "type": "range",
+      "id": "size",
+      "label": "Link size",
+      "min": 10,
+      "max": 48,
+      "step": 1,
+      "default": 18,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "sub_size",
+      "label": "Submenu size",
+      "min": 10,
+      "max": 30,
+      "step": 1,
+      "default": 14,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "Link spacing",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "select",
+      "id": "weight",
+      "label": "Weight",
+      "options": [
+        {
+          "value": "400",
+          "label": "Regular"
+        },
+        {
+          "value": "500",
+          "label": "Medium"
+        },
+        {
+          "value": "600",
+          "label": "Semibold"
+        }
+      ],
+      "default": "400"
+    },
+    {
+      "type": "select",
+      "id": "case",
+      "label": "Case",
+      "options": [
+        {
+          "value": "none",
+          "label": "Default"
+        },
+        {
+          "value": "uppercase",
+          "label": "Uppercase"
+        }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "checkbox",
+      "id": "dividers",
+      "label": "Show dividers",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "expand",
+      "label": "Expand first level",
+      "default": false
+    }
+  ],
+  "presets": [
+    {
+      "name": "Menu"
+    }
+  ]
+}
+{% endschema %}
