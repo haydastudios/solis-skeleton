@@ -69,7 +69,7 @@
   class="container-block{% unless s.inherit_color_scheme %} color-{{ s.color_scheme }}{% endunless %}"
   style="
     --w: {{ width_css }}; --w-m: {{ width_m }};
-    --c-dir: {{ s.direction }}; --c-justify: {{ justify }}; --c-align: {{ align }}; --c-gap: {{ s.gap }}px;
+    --c-dir: {{ s.direction }}; --c-justify: {{ justify }}; --c-align: {{ align }}; --c-gap: {{ s.gap }}px; --c-mobile-gap: {{ s.mobile_gap | default: s.gap }}px; --c-mobile-dir: {% if s.mobile_direction == blank or s.mobile_direction == 'inherit' %}{{ s.direction }}{% else %}{{ s.mobile_direction }}{% endif %}; --c-wrap: {% if s.wrap %}wrap{% else %}nowrap{% endif %};
     height: {{ height_css }};
     border-radius: {{ s.corner_radius }}px;
     {% if s.border_style == 'solid' %}border: {{ s.border_width }}px solid {{ s.border_color }};{% endif %}
@@ -112,6 +112,7 @@
     z-index: 3;
     display: flex;
     flex-direction: var(--c-dir, column);
+    flex-wrap: var(--c-wrap, nowrap);
     justify-content: var(--c-justify, flex-start);
     align-items: var(--c-align, flex-start);
     gap: var(--c-gap, 15px);
@@ -120,7 +121,7 @@
   }
   @media (max-width: 749px) {
     .container-block { width: var(--w-m, 100%); }
-    .container-block__content[style*="row"] { flex-wrap: wrap; }
+    .container-block__content { flex-direction: var(--c-mobile-dir, var(--c-dir, column)); gap: var(--c-mobile-gap, var(--c-gap)); }
   }
 {% endstylesheet %}
 
@@ -206,6 +207,42 @@
       "step": 1,
       "unit": "px",
       "default": 15
+    },
+    {
+      "type": "select",
+      "id": "mobile_direction",
+      "label": "Mobile direction",
+      "options": [
+        {
+          "value": "inherit",
+          "label": "Same as desktop"
+        },
+        {
+          "value": "column",
+          "label": "Vertical"
+        },
+        {
+          "value": "row",
+          "label": "Horizontal"
+        }
+      ],
+      "default": "inherit"
+    },
+    {
+      "type": "range",
+      "id": "mobile_gap",
+      "label": "Mobile gap",
+      "min": 0,
+      "max": 80,
+      "step": 1,
+      "default": 15,
+      "unit": "px"
+    },
+    {
+      "type": "checkbox",
+      "id": "wrap",
+      "label": "Wrap horizontal content",
+      "default": false
     },
     {
       "type": "header",
