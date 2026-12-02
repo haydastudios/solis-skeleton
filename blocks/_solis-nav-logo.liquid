@@ -1,0 +1,29 @@
+<div class="solis-nav-logo" style="--nav-logo-width: {{ block.settings.width }}px" {{ block.shopify_attributes }}><a href="{{ routes.root_url }}">{% assign nav_logo = block.settings.image | default: section.settings.logo | default: settings.logo %}{% if nav_logo != blank %}{{ nav_logo | image_url: width: 800 | image_tag: loading: 'lazy', alt: shop.name }}{% else %}{{ shop.name | escape }}{% endif %}</a></div>
+{% schema %}
+{
+  "name": "Menu logo",
+  "tag": null,
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Logo"
+    },
+    {
+      "type": "range",
+      "id": "width",
+      "label": "Width",
+      "min": 40,
+      "max": 400,
+      "step": 5,
+      "default": 200,
+      "unit": "px"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Menu logo"
+    }
+  ]
+}
+{% endschema %}
