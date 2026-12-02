@@ -115,7 +115,6 @@
           "radius": 2,
           "selection": "fill",
           "continue_label": "Continue",
-          "booking_path": "/apps/revra-booking",
           "position": "right",
           "width": 560
         }

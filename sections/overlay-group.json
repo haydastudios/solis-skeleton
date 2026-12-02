@@ -13,17 +13,73 @@
   "sections": {
     "cart-drawer": {
       "type": "cart-drawer",
-      "settings": {}
+      "settings": {
+        "enabled": true,
+        "color_scheme": "",
+        "width": 480,
+        "padding": 24,
+        "auto_add": true,
+        "heading": "Shopping bag",
+        "empty": "Your shopping bag is empty.",
+        "checkout": "Checkout",
+        "thumb": 90,
+        "shipping": false,
+        "threshold": 300
+      }
     },
     "newsletter-popup": {
       "type": "newsletter-popup",
+      "blocks": {
+        "email_signup_tJdfpJ": {
+          "type": "email-signup",
+          "name": "Email signup",
+          "settings": {
+            "heading": "Stay in touch",
+            "text": "<p>Sign up for news and updates.</p>",
+            "placeholder": "Email address",
+            "button_label": "Subscribe",
+            "success": "Thank you for subscribing.",
+            "style": "button",
+            "heading_preset": "h6",
+            "heading_font": "body",
+            "heading_size": "1rem",
+            "heading_line_height": "normal",
+            "heading_letter_spacing": "normal",
+            "heading_case": "none",
+            "heading_wrap": "pretty"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "email_signup_tJdfpJ"
+      ],
       "settings": {
-        "enabled": false
+        "enabled": true,
+        "color_scheme": "",
+        "width": 720,
+        "padding": 32,
+        "image": "shopify://shop_images/rev-skin-and-wellness-facial-spa-denver-colorado-biomecult-2prebiotic-fiber.jpg",
+        "delay": 5,
+        "repeat": 7,
+        "device": "all",
+        "home_only": false
       }
     },
     "shop-gate-popup": {
       "type": "shop-gate-popup",
-      "settings": {}
+      "settings": {
+        "enabled": true,
+        "color_scheme": "",
+        "width": 480,
+        "padding": 24,
+        "heading": "Request access",
+        "subheading": "<p>Request approval to shop this product. Our team will be in touch.</p>",
+        "success_message": "<p>Thank you. Your request has been received.</p>",
+        "show_signin_link": true,
+        "signin_link_text": "Already approved? Sign in to shop.",
+        "submit_label": "Submit request"
+      }
     }
   },
   "order": [
