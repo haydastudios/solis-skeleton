@@ -42,6 +42,19 @@
     },
     "header": {
       "type": "header",
+      "blocks": {
+        "drawer-navigation": {
+          "type": "_solis-drawer-nav",
+          "static": true,
+          "settings": {
+            "use_blocks": false,
+            "direction": "row",
+            "gap": 32,
+            "dividers": false
+          },
+          "blocks": {}
+        }
+      },
       "settings": {
         "logo_width": 120,
         "logo_width_mobile": 90,
@@ -58,6 +71,18 @@
         "drawer_width_desktop": 50,
         "drawer_show_account": true,
         "drawer_show_social": true,
+        "menu_button_style": "icon",
+        "menu_text_open": "Menu",
+        "menu_text_close": "Close",
+        "drawer_full_screen": true,
+        "drawer_logo_width": 240,
+        "drawer_tagline": "",
+        "drawer_text": "",
+        "drawer_column_dividers": false,
+        "drawer_link_size": 18,
+        "drawer_column_gap": 32,
+        "drawer_padding": 40,
+        "drawer_show_cart": false,
         "header_cta_enabled": true,
         "header_cta_label": "Book now",
         "header_cta_link": "#book-now",
