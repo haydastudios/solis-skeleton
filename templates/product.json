@@ -11,7 +11,137 @@
   "sections": {
     "main": {
       "type": "product",
-      "settings": {}
+      "blocks": {
+        "media": {
+          "type": "_product-media",
+          "static": true,
+          "settings": {
+            "desktop": "stack",
+            "mobile": "scroll",
+            "ratio": "auto",
+            "fit": "cover",
+            "gap": 4,
+            "zoom": true,
+            "variant_first": true
+          },
+          "blocks": {}
+        },
+        "details": {
+          "type": "_product-details",
+          "static": true,
+          "settings": {
+            "gap": 16,
+            "max_width": 600,
+            "sticky": true,
+            "padding_top": 0,
+            "padding_right": 0,
+            "padding_bottom": 0,
+            "padding_left": 0
+          },
+          "blocks": {
+            "product_title_8DVzQz": {
+              "type": "product-title",
+              "name": "Product title",
+              "settings": {
+                "type_preset": "custom",
+                "type_font": "body",
+                "type_size": "1rem",
+                "type_line_height": "tight",
+                "type_letter_spacing": "normal",
+                "type_case": "none",
+                "type_wrap": "balance",
+                "weight": "400",
+                "alignment": "left",
+                "padding_top": 0,
+                "padding_right": 0,
+                "padding_bottom": 0,
+                "padding_left": 0
+              },
+              "blocks": {}
+            },
+            "product_price_MjfYAp": {
+              "type": "product-price",
+              "name": "Price",
+              "settings": {
+                "type_preset": "custom",
+                "type_font": "body",
+                "type_size": "1rem",
+                "type_line_height": "tight",
+                "type_letter_spacing": "normal",
+                "type_case": "none",
+                "type_wrap": "balance",
+                "weight": "400",
+                "alignment": "left",
+                "padding_top": 0,
+                "padding_right": 0,
+                "padding_bottom": 0,
+                "padding_left": 0
+              },
+              "blocks": {}
+            },
+            "product_description_eGBBLL": {
+              "type": "product-description",
+              "name": "Product description",
+              "settings": {
+                "type_preset": "custom",
+                "type_font": "body",
+                "type_size": "1rem",
+                "type_line_height": "tight",
+                "type_letter_spacing": "normal",
+                "type_case": "none",
+                "type_wrap": "balance",
+                "weight": "400",
+                "alignment": "left",
+                "padding_top": 0,
+                "padding_right": 0,
+                "padding_bottom": 0,
+                "padding_left": 0
+              },
+              "blocks": {}
+            },
+            "product_variants_8MGDR4": {
+              "type": "product-variants",
+              "name": "Variant picker",
+              "settings": {
+                "style": "buttons",
+                "show_unavailable": true
+              },
+              "blocks": {}
+            },
+            "product_buy_buttons_QiFhUb": {
+              "type": "product-buy-buttons",
+              "name": "Buy buttons",
+              "settings": {
+                "label": "Add to bag",
+                "sold_out": "Sold out",
+                "quantity": false,
+                "dynamic": false
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "product_title_8DVzQz",
+            "product_price_MjfYAp",
+            "product_description_eGBBLL",
+            "product_variants_8MGDR4",
+            "product_buy_buttons_QiFhUb"
+          ]
+        }
+      },
+      "settings": {
+        "width": "full",
+        "media_position": "left",
+        "mobile_position": "first",
+        "media_width": 60,
+        "gap": 40,
+        "mobile_gap": 24,
+        "gutter": 24,
+        "mobile_gutter": 16,
+        "top": 24,
+        "bottom": 40,
+        "color_scheme": ""
+      }
     }
   },
   "order": [
