@@ -1,0 +1,77 @@
+{% assign s = block.settings %}
+{% assign logo = settings.logo %}
+{% if s.inverse and settings.logo_inverse != blank %}{% assign logo = settings.logo_inverse %}{% endif %}
+<div class="sf-wordmark{% if s.full_row %} sf-full-row{% endif %}" style="text-align:{{ s.alignment }};--sf-mark-width:{{ s.width }}%;--sf-mark-mobile:{{ s.mobile_width }}%;" {{ block.shopify_attributes }}>
+  <a href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }}">
+    {% if logo != blank %}{{ logo | image_url: width: 2400 | image_tag: widths: '240,480,960,1440,1920,2400', sizes: '100vw', loading: 'lazy', alt: shop.name }}{% else %}<span style="font-family:var(--font-heading--family);font-size:clamp(2rem,10vw,12rem);line-height:1;">{{ shop.name | escape }}</span>{% endif %}
+  </a>
+</div>
+{% stylesheet %}
+.sf-wordmark a{display:inline-block;width:var(--sf-mark-width)}.sf-wordmark img{width:100%;height:auto;display:block}@media(max-width:749px){.sf-wordmark a{width:var(--sf-mark-mobile)}}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Wordmark",
+  "tag": null,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "inverse",
+      "label": "Use global inverse logo",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "full_row",
+      "label": "Span full row",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "width",
+      "label": "Desktop width",
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "default": 100,
+      "unit": "%"
+    },
+    {
+      "type": "range",
+      "id": "mobile_width",
+      "label": "Mobile width",
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "default": 100,
+      "unit": "%"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Wordmark"
+    }
+  ]
+}
+{% endschema %}
