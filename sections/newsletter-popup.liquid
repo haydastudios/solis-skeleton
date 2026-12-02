@@ -1,0 +1,127 @@
+{% assign s = section.settings %}
+<dialog class="sov color-{{ s.color_scheme }}" scroll-lock data-sov-newsletter data-enabled="{{ s.enabled }}" data-delay="{{ s.delay }}" data-device="{{ s.device }}" data-home-only="{{ s.home_only }}" data-home="{% if request.page_type == 'index' %}true{% else %}false{% endif %}" data-repeat="{{ s.repeat }}" data-section-id="{{ section.id }}" style="--sov-width:{{ s.width }}px;--sov-pad:{{ s.padding }}px" aria-label="Newsletter signup">
+ <div class="sov__newsletter{% if s.image != blank %} has-image{% endif %}">{% if s.image != blank %}{{ s.image | image_url: width: 1000 | image_tag: widths: '400,600,800,1000', sizes: '(min-width:750px) 50vw,100vw', loading:'lazy', class:'sov__newsletter-image' }}{% endif %}
+  <div class="sov__inner"><div class="sov__head"><button type="button" class="sov__close" data-sov-close aria-label="Close newsletter">×</button></div>{% content_for 'blocks' %}</div>
+ </div>
+</dialog>
+{% schema %}
+{
+  "name": "Email popup",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enabled",
+      "label": "Enable popup",
+      "default": false
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "width",
+      "label": "Width",
+      "min": 320,
+      "max": 1000,
+      "step": 20,
+      "default": 720,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding",
+      "label": "Inner padding",
+      "min": 12,
+      "max": 60,
+      "step": 4,
+      "default": 32,
+      "unit": "px"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Editorial image"
+    },
+    {
+      "type": "range",
+      "id": "delay",
+      "label": "Delay",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "default": 5,
+      "unit": "s"
+    },
+    {
+      "type": "range",
+      "id": "repeat",
+      "label": "Show again after",
+      "min": 1,
+      "max": 30,
+      "step": 1,
+      "default": 7,
+      "unit": "day"
+    },
+    {
+      "type": "select",
+      "id": "device",
+      "label": "Device",
+      "options": [
+        {
+          "value": "all",
+          "label": "All"
+        },
+        {
+          "value": "desktop",
+          "label": "Desktop"
+        },
+        {
+          "value": "mobile",
+          "label": "Mobile"
+        }
+      ],
+      "default": "all"
+    },
+    {
+      "type": "checkbox",
+      "id": "home_only",
+      "label": "Homepage only",
+      "default": false
+    }
+  ],
+  "blocks": [
+    {
+      "type": "email-signup"
+    },
+    {
+      "type": "@theme"
+    },
+    {
+      "type": "@app"
+    }
+  ],
+  "enabled_on": {
+    "groups": [
+      "aside"
+    ]
+  },
+  "presets": [
+    {
+      "name": "Email popup",
+      "blocks": [
+        {
+          "type": "email-signup",
+          "settings": {
+            "heading": "Stay in touch",
+            "heading_preset": "h2"
+          }
+        }
+      ]
+    }
+  ],
+  "limit": 1
+}
+{% endschema %}
