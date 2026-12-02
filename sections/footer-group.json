@@ -16,7 +16,54 @@
       "settings": {
         "menu": "footer",
         "show_payment_icons": true
-      }
+      },
+      "blocks": {
+        "explore": {
+          "type": "menu",
+          "settings": {
+            "menu": "footer",
+            "heading": "Explore"
+          }
+        },
+        "newsletter": {
+          "type": "email-signup",
+          "settings": {}
+        },
+        "social": {
+          "type": "social-links",
+          "settings": {}
+        },
+        "wordmark": {
+          "type": "footer-wordmark",
+          "settings": {}
+        },
+        "divider": {
+          "type": "divider",
+          "settings": {}
+        },
+        "copyright": {
+          "type": "footer-copyright",
+          "settings": {}
+        },
+        "policies": {
+          "type": "footer-policy-list",
+          "settings": {}
+        },
+        "payments": {
+          "type": "payment-icons",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "explore",
+        "newsletter",
+        "social",
+        "wordmark",
+        "divider",
+        "copyright",
+        "policies",
+        "payments"
+      ]
     }
   },
   "order": [

@@ -1,0 +1,486 @@
+{% assign s = block.settings %}
+{% capture menu_content %}
+    <nav aria-label="{{ s.heading | default: s.menu.title | default: 'Footer menu' | escape }}" style="{% render 'typography-style', preset: s.link_preset, font: s.link_font, size: s.link_size, line_height: s.link_line_height, letter_spacing: s.link_letter_spacing, text_case: s.link_case, wrap: s.link_wrap %}">
+      <ul role="list">
+        {% for link in s.menu.links %}
+          <li><a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a></li>
+        {% endfor %}
+      </ul>
+      {% if s.menu == blank and request.design_mode %}<p>Select a menu.</p>{% endif %}
+    </nav>
+{% endcapture %}
+<div class="sf-menu{% if s.mobile_accordion %} sf-menu--accordion{% endif %}" style="--sf-link-gap:{{ s.gap }}px;" {{ block.shopify_attributes }}>
+  {% if s.heading != blank %}
+    <h2 class="sf-menu__heading" style="{% render 'typography-style', preset: s.heading_preset, font: s.heading_font, size: s.heading_size, line_height: s.heading_line_height, letter_spacing: s.heading_letter_spacing, text_case: s.heading_case, wrap: s.heading_wrap %}">{{ s.heading | escape }}</h2>
+  {% endif %}
+  <div class="sf-menu__desktop">{{ menu_content }}</div>
+  <details class="sf-menu__details" open>
+    <summary style="{% render 'typography-style', preset: s.heading_preset, font: s.heading_font, size: s.heading_size, line_height: s.heading_line_height, letter_spacing: s.heading_letter_spacing, text_case: s.heading_case, wrap: s.heading_wrap %}">{{ s.heading | default: s.menu.title | default: 'Menu' | escape }}<span aria-hidden="true"></span></summary>
+{{ menu_content }}
+  </details>
+</div>
+{% stylesheet %}
+.sf-menu__heading{margin:0 0 14px;font-weight:inherit}.sf-menu ul{list-style:none;padding:0;margin:0;display:grid;gap:var(--sf-link-gap)}.sf-menu__details{display:none}.sf-menu summary{display:none;cursor:pointer;list-style:none}.sf-menu summary::-webkit-details-marker{display:none}.sf-menu a:hover{text-decoration:underline;text-underline-offset:3px}.sf-menu__details:not([open]) nav{display:block}
+@media(max-width:749px){.sf-menu--accordion .sf-menu__desktop,.sf-menu--accordion .sf-menu__heading{display:none}.sf-menu--accordion .sf-menu__details{display:block}.sf-menu--accordion summary{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:12px;border-bottom:1px solid currentColor}.sf-menu--accordion summary span:after{content:'+'}.sf-menu--accordion details[open] summary span:after{content:'−'}.sf-menu--accordion details:not([open]) nav{display:none}.sf-menu--accordion nav{padding-top:14px}}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Menu",
+  "tag": null,
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Explore"
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "Link spacing",
+      "min": 0,
+      "max": 32,
+      "step": 1,
+      "default": 8,
+      "unit": "px"
+    },
+    {
+      "type": "checkbox",
+      "id": "mobile_accordion",
+      "label": "Collapsible on mobile",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Heading typography"
+    },
+    {
+      "type": "select",
+      "id": "heading_preset",
+      "label": "Preset",
+      "default": "h6",
+      "options": [
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "paragraph",
+          "label": "Paragraph"
+        },
+        {
+          "value": "h1",
+          "label": "Heading 1"
+        },
+        {
+          "value": "h2",
+          "label": "Heading 2"
+        },
+        {
+          "value": "h3",
+          "label": "Heading 3"
+        },
+        {
+          "value": "h4",
+          "label": "Heading 4"
+        },
+        {
+          "value": "h5",
+          "label": "Heading 5"
+        },
+        {
+          "value": "h6",
+          "label": "Heading 6"
+        },
+        {
+          "value": "custom",
+          "label": "Custom"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "heading_font",
+      "label": "Font",
+      "default": "body",
+      "visible_if": "{{ block.settings.heading_preset == 'custom' }}",
+      "options": [
+        {
+          "value": "body",
+          "label": "Body"
+        },
+        {
+          "value": "subheading",
+          "label": "Subheading"
+        },
+        {
+          "value": "heading",
+          "label": "Heading"
+        },
+        {
+          "value": "accent",
+          "label": "Accent"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "Size",
+      "default": "1rem",
+      "visible_if": "{{ block.settings.heading_preset == 'custom' }}",
+      "options": [
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "0.75rem",
+          "label": "12"
+        },
+        {
+          "value": "0.8125rem",
+          "label": "13"
+        },
+        {
+          "value": "0.875rem",
+          "label": "14"
+        },
+        {
+          "value": "1rem",
+          "label": "16"
+        },
+        {
+          "value": "1.125rem",
+          "label": "18"
+        },
+        {
+          "value": "1.25rem",
+          "label": "20"
+        },
+        {
+          "value": "1.5rem",
+          "label": "24"
+        },
+        {
+          "value": "2rem",
+          "label": "32"
+        },
+        {
+          "value": "2.75rem",
+          "label": "44"
+        },
+        {
+          "value": "3.5rem",
+          "label": "56"
+        },
+        {
+          "value": "4.5rem",
+          "label": "72"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "heading_line_height",
+      "label": "Line height",
+      "default": "normal",
+      "visible_if": "{{ block.settings.heading_preset == 'custom' }}",
+      "options": [
+        {
+          "value": "tight",
+          "label": "Tight"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "loose",
+          "label": "Loose"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "heading_letter_spacing",
+      "label": "Letter spacing",
+      "default": "normal",
+      "visible_if": "{{ block.settings.heading_preset == 'custom' }}",
+      "options": [
+        {
+          "value": "tight",
+          "label": "Tight"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "loose",
+          "label": "Loose"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "heading_case",
+      "label": "Case",
+      "default": "none",
+      "visible_if": "{{ block.settings.heading_preset == 'custom' }}",
+      "options": [
+        {
+          "value": "none",
+          "label": "Default"
+        },
+        {
+          "value": "uppercase",
+          "label": "Uppercase"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "heading_wrap",
+      "label": "Wrap",
+      "default": "pretty",
+      "visible_if": "{{ block.settings.heading_preset == 'custom' }}",
+      "options": [
+        {
+          "value": "pretty",
+          "label": "Pretty"
+        },
+        {
+          "value": "balance",
+          "label": "Balance"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Link typography"
+    },
+    {
+      "type": "select",
+      "id": "link_preset",
+      "label": "Preset",
+      "default": "paragraph",
+      "options": [
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "paragraph",
+          "label": "Paragraph"
+        },
+        {
+          "value": "h1",
+          "label": "Heading 1"
+        },
+        {
+          "value": "h2",
+          "label": "Heading 2"
+        },
+        {
+          "value": "h3",
+          "label": "Heading 3"
+        },
+        {
+          "value": "h4",
+          "label": "Heading 4"
+        },
+        {
+          "value": "h5",
+          "label": "Heading 5"
+        },
+        {
+          "value": "h6",
+          "label": "Heading 6"
+        },
+        {
+          "value": "custom",
+          "label": "Custom"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "link_font",
+      "label": "Font",
+      "default": "body",
+      "visible_if": "{{ block.settings.link_preset == 'custom' }}",
+      "options": [
+        {
+          "value": "body",
+          "label": "Body"
+        },
+        {
+          "value": "subheading",
+          "label": "Subheading"
+        },
+        {
+          "value": "heading",
+          "label": "Heading"
+        },
+        {
+          "value": "accent",
+          "label": "Accent"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "link_size",
+      "label": "Size",
+      "default": "1rem",
+      "visible_if": "{{ block.settings.link_preset == 'custom' }}",
+      "options": [
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "0.75rem",
+          "label": "12"
+        },
+        {
+          "value": "0.8125rem",
+          "label": "13"
+        },
+        {
+          "value": "0.875rem",
+          "label": "14"
+        },
+        {
+          "value": "1rem",
+          "label": "16"
+        },
+        {
+          "value": "1.125rem",
+          "label": "18"
+        },
+        {
+          "value": "1.25rem",
+          "label": "20"
+        },
+        {
+          "value": "1.5rem",
+          "label": "24"
+        },
+        {
+          "value": "2rem",
+          "label": "32"
+        },
+        {
+          "value": "2.75rem",
+          "label": "44"
+        },
+        {
+          "value": "3.5rem",
+          "label": "56"
+        },
+        {
+          "value": "4.5rem",
+          "label": "72"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "link_line_height",
+      "label": "Line height",
+      "default": "normal",
+      "visible_if": "{{ block.settings.link_preset == 'custom' }}",
+      "options": [
+        {
+          "value": "tight",
+          "label": "Tight"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "loose",
+          "label": "Loose"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "link_letter_spacing",
+      "label": "Letter spacing",
+      "default": "normal",
+      "visible_if": "{{ block.settings.link_preset == 'custom' }}",
+      "options": [
+        {
+          "value": "tight",
+          "label": "Tight"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "loose",
+          "label": "Loose"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "link_case",
+      "label": "Case",
+      "default": "none",
+      "visible_if": "{{ block.settings.link_preset == 'custom' }}",
+      "options": [
+        {
+          "value": "none",
+          "label": "Default"
+        },
+        {
+          "value": "uppercase",
+          "label": "Uppercase"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "link_wrap",
+      "label": "Wrap",
+      "default": "pretty",
+      "visible_if": "{{ block.settings.link_preset == 'custom' }}",
+      "options": [
+        {
+          "value": "pretty",
+          "label": "Pretty"
+        },
+        {
+          "value": "balance",
+          "label": "Balance"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Menu"
+    }
+  ]
+}
+{% endschema %}

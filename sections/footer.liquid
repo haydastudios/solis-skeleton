@@ -1,56 +1,195 @@
-<footer>
-  <div class="footer__copyright">
-    &copy;
-    {{ 'now' | date: '%Y' }}
-    {{ shop.name | link_to: routes.root_url }}, {{ powered_by_link }}
-  </div>
-
-  <div class="footer__links">
-    {% for link in section.settings.menu.links %}
-      {{ link.title | link_to: link.url }}
-    {% endfor %}
-  </div>
-
-  <div class="footer__payment">
-    {% if section.settings.show_payment_icons %}
-      {% for type in shop.enabled_payment_types %}
-        {{ type | payment_type_svg_tag }}
-      {% endfor %}
+<footer class="sf-footer color-{{ section.settings.color_scheme }}" style="--sf-columns:{{ section.settings.columns }};--sf-mobile-columns:{{ section.settings.mobile_columns }};--sf-gap:{{ section.settings.gap }}px;--sf-mobile-gap:{{ section.settings.mobile_gap }}px;--sf-top:{{ section.settings.padding_top }}px;--sf-bottom:{{ section.settings.padding_bottom }}px;{% if section.settings.border %}border-top:1px solid currentColor;{% endif %}">
+  <div class="sf-footer__inner{% if section.settings.section_width == 'page-width' %} page-width{% else %} sf-footer__full{% endif %}">
+    {% if section.blocks.size > 0 %}
+      <div class="sf-footer__grid">{% content_for 'blocks' %}</div>
+    {% else %}
+      <div class="sf-footer__legacy">
+        <nav aria-label="Footer menu">{% for link in section.settings.menu.links %}<a href="{{ link.url }}">{{ link.title | escape }}</a>{% endfor %}</nav>
+        <span>&copy; {{ 'now' | date: '%Y' }} {{ shop.name | escape }}</span>
+        {% if section.settings.show_payment_icons %}<div class="sf-payments">{% for type in shop.enabled_payment_types %}{{ type | payment_type_svg_tag }}{% endfor %}</div>{% endif %}
+      </div>
     {% endif %}
   </div>
 </footer>
-
 {% stylesheet %}
-  footer {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 2rem;
-  }
-  footer a {
-    text-decoration: none;
-    color: var(--color-foreground);
-  }
-  footer .footer__links,
-  footer .footer__payment {
-    display: flex;
-    gap: 1rem;
-  }
+.sf-footer{display:block;margin:0;padding-block:var(--sf-top) var(--sf-bottom);background:var(--color-background);color:var(--color-foreground);font-family:var(--font-body--family);font-size:var(--paragraph-size);line-height:var(--paragraph-line-height)}.sf-footer__full{padding-inline:var(--page-margin)}.sf-footer__grid{display:grid;grid-template-columns:repeat(var(--sf-columns),minmax(0,1fr));gap:var(--sf-gap);align-items:start}.sf-footer__grid>*{min-width:0}.sf-footer__grid>.sf-full-row{grid-column:1/-1}.sf-footer a{color:inherit}.sf-footer__legacy,.sf-footer__legacy nav{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}.sf-footer__legacy .sf-payments svg{width:36px;height:auto}
+@media(max-width:749px){.sf-footer__grid{grid-template-columns:repeat(var(--sf-mobile-columns),minmax(0,1fr));gap:var(--sf-mobile-gap)}.sf-footer__grid>.sf-signup,.sf-footer__grid>.sf-menu--accordion{grid-column:1/-1}.sf-footer__legacy{flex-direction:column}}
 {% endstylesheet %}
 
 {% schema %}
 {
-  "name": "t:general.footer",
+  "name": "Footer",
+  "enabled_on": {
+    "groups": [
+      "footer"
+    ]
+  },
+  "blocks": [
+    {
+      "type": "container"
+    },
+    {
+      "type": "heading"
+    },
+    {
+      "type": "text"
+    },
+    {
+      "type": "button"
+    },
+    {
+      "type": "menu"
+    },
+    {
+      "type": "email-signup"
+    },
+    {
+      "type": "footer-wordmark"
+    },
+    {
+      "type": "social-links"
+    },
+    {
+      "type": "footer-copyright"
+    },
+    {
+      "type": "footer-policy-list"
+    },
+    {
+      "type": "payment-icons"
+    },
+    {
+      "type": "divider"
+    },
+    {
+      "type": "@app"
+    }
+  ],
   "settings": [
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "Width",
+      "options": [
+        {
+          "value": "page-width",
+          "label": "Page width"
+        },
+        {
+          "value": "full-width",
+          "label": "Full width"
+        }
+      ],
+      "default": "full-width"
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "Desktop columns",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "default": 3,
+      "unit": "col"
+    },
+    {
+      "type": "select",
+      "id": "mobile_columns",
+      "label": "Mobile columns",
+      "options": [
+        {
+          "value": "1",
+          "label": "One"
+        },
+        {
+          "value": "2",
+          "label": "Two"
+        }
+      ],
+      "default": "1"
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "Desktop gap",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "default": 32,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mobile_gap",
+      "label": "Mobile gap",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "checkbox",
+      "id": "border",
+      "label": "Top border",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 48,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 32,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Legacy fallback (only when no blocks)"
+    },
     {
       "type": "link_list",
       "id": "menu",
-      "label": "t:labels.menu"
+      "label": "Fallback menu"
     },
     {
       "type": "checkbox",
       "id": "show_payment_icons",
-      "label": "t:labels.show_payment_icons",
+      "label": "Fallback payment icons",
       "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Footer",
+      "blocks": [
+        {
+          "type": "menu"
+        },
+        {
+          "type": "email-signup"
+        },
+        {
+          "type": "footer-wordmark"
+        }
+      ]
     }
   ]
 }
