@@ -29,6 +29,8 @@
     {% render 'meta-tags' %}
 
     {{ content_for_header }}
+    {{ 'solis-overlays.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'solis-overlays.js' | asset_url }}" defer></script>
   </head>
 
   <body>
@@ -37,5 +39,6 @@
     {{ content_for_layout }}
 
     {% sections 'footer-group' %}
+    {% sections 'overlay-group' %}
   </body>
 </html>
