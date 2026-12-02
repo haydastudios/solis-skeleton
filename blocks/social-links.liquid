@@ -1,0 +1,243 @@
+{% assign s = block.settings %}
+<div class="sf-social" style="gap:{{ s.gap }}px; {% render 'typography-style', preset: s.link_preset, font: s.link_font, size: s.link_size, line_height: s.link_line_height, letter_spacing: s.link_letter_spacing, text_case: s.link_case, wrap: s.link_wrap %}" {{ block.shopify_attributes }}>
+{% assign networks = 'instagram,tiktok,facebook,pinterest,youtube,linkedin' | split: ',' %}
+{% for network in networks %}{% assign key = 'social_' | append: network %}{% if settings[key] != blank %}<a href="{{ settings[key] | escape }}"{% if s.new_tab %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ network | capitalize }}</a>{% endif %}{% endfor %}
+{% if request.design_mode %}{% unless settings.social_instagram != blank or settings.social_tiktok != blank or settings.social_facebook != blank or settings.social_pinterest != blank or settings.social_youtube != blank or settings.social_linkedin != blank %}<span>Add social links in Theme settings.</span>{% endunless %}{% endif %}
+</div>
+{% stylesheet %}.sf-social{display:flex;flex-wrap:wrap;align-items:center}{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Social links",
+  "tag": null,
+  "settings": [
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "Link gap",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "checkbox",
+      "id": "new_tab",
+      "label": "Open in new tab",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "link_preset",
+      "label": "Preset",
+      "default": "paragraph",
+      "options": [
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "paragraph",
+          "label": "Paragraph"
+        },
+        {
+          "value": "h1",
+          "label": "Heading 1"
+        },
+        {
+          "value": "h2",
+          "label": "Heading 2"
+        },
+        {
+          "value": "h3",
+          "label": "Heading 3"
+        },
+        {
+          "value": "h4",
+          "label": "Heading 4"
+        },
+        {
+          "value": "h5",
+          "label": "Heading 5"
+        },
+        {
+          "value": "h6",
+          "label": "Heading 6"
+        },
+        {
+          "value": "custom",
+          "label": "Custom"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "link_font",
+      "label": "Font",
+      "default": "body",
+      "visible_if": "{{ block.settings.link_preset == 'custom' }}",
+      "options": [
+        {
+          "value": "body",
+          "label": "Body"
+        },
+        {
+          "value": "subheading",
+          "label": "Subheading"
+        },
+        {
+          "value": "heading",
+          "label": "Heading"
+        },
+        {
+          "value": "accent",
+          "label": "Accent"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "link_size",
+      "label": "Size",
+      "default": "1rem",
+      "visible_if": "{{ block.settings.link_preset == 'custom' }}",
+      "options": [
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "0.75rem",
+          "label": "12"
+        },
+        {
+          "value": "0.8125rem",
+          "label": "13"
+        },
+        {
+          "value": "0.875rem",
+          "label": "14"
+        },
+        {
+          "value": "1rem",
+          "label": "16"
+        },
+        {
+          "value": "1.125rem",
+          "label": "18"
+        },
+        {
+          "value": "1.25rem",
+          "label": "20"
+        },
+        {
+          "value": "1.5rem",
+          "label": "24"
+        },
+        {
+          "value": "2rem",
+          "label": "32"
+        },
+        {
+          "value": "2.75rem",
+          "label": "44"
+        },
+        {
+          "value": "3.5rem",
+          "label": "56"
+        },
+        {
+          "value": "4.5rem",
+          "label": "72"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "link_line_height",
+      "label": "Line height",
+      "default": "normal",
+      "visible_if": "{{ block.settings.link_preset == 'custom' }}",
+      "options": [
+        {
+          "value": "tight",
+          "label": "Tight"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "loose",
+          "label": "Loose"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "link_letter_spacing",
+      "label": "Letter spacing",
+      "default": "normal",
+      "visible_if": "{{ block.settings.link_preset == 'custom' }}",
+      "options": [
+        {
+          "value": "tight",
+          "label": "Tight"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "loose",
+          "label": "Loose"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "link_case",
+      "label": "Case",
+      "default": "none",
+      "visible_if": "{{ block.settings.link_preset == 'custom' }}",
+      "options": [
+        {
+          "value": "none",
+          "label": "Default"
+        },
+        {
+          "value": "uppercase",
+          "label": "Uppercase"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "link_wrap",
+      "label": "Wrap",
+      "default": "pretty",
+      "visible_if": "{{ block.settings.link_preset == 'custom' }}",
+      "options": [
+        {
+          "value": "pretty",
+          "label": "Pretty"
+        },
+        {
+          "value": "balance",
+          "label": "Balance"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Social links"
+    }
+  ]
+}
+{% endschema %}
