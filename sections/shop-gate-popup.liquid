@@ -16,12 +16,16 @@
  {% when 'field_dropdown' %}<select id="{{ field_id }}" name="contact[{{ key | escape }}]" {% if f.required %}required{% endif %}><option value="">{{ f.placeholder | default: 'Select an option' | escape }}</option>{% assign options = f.options | split: ',' %}{% for option in options %}{% assign option = option | strip %}{% if option != blank %}<option value="{{ option | escape }}">{{ option | escape }}</option>{% endif %}{% endfor %}</select>
  {% when 'field_checkbox' %}<div class="sov__check"><input id="{{ field_id }}" type="checkbox" name="contact[{{ key | escape }}]" value="yes" {% if f.required %}required{% endif %}><label for="{{ field_id }}">{{ f.checkbox_label }}{% if f.required %} *{% endif %}</label></div>
  {% endcase %}</div>{% endfor %}
- <button type="submit" class="button button--primary sov__button">{{ s.submit_label | escape }}</button>{% endif %}
+ <button type="submit" class="button button--{{ s.submit_style }} sov__button">{{ s.submit_label | escape }}</button>{% endif %}
 {% endform %}</div></dialog>
 {% schema %}
 {
   "name": "Shop gate popup",
   "settings": [
+    {
+      "type": "paragraph",
+      "content": "Set the Product tag and Approved customer tag in Theme settings \u2192 Shop Gate. Optional blocks add questions to the request form."
+    },
     {
       "type": "checkbox",
       "id": "enabled",
@@ -89,6 +93,22 @@
       "id": "submit_label",
       "label": "Submit label",
       "default": "Submit request"
+    },
+    {
+      "type": "select",
+      "id": "submit_style",
+      "label": "Button style",
+      "options": [
+        {
+          "value": "primary",
+          "label": "Primary"
+        },
+        {
+          "value": "secondary",
+          "label": "Secondary"
+        }
+      ],
+      "default": "primary"
     }
   ],
   "blocks": [
