@@ -1,0 +1,36 @@
+<div class="sf-payments" style="--sf-payment-width:{{ block.settings.width }}px;gap:{{ block.settings.gap }}px;" {{ block.shopify_attributes }}>{% for type in shop.enabled_payment_types %}{{ type | payment_type_svg_tag }}{% endfor %}</div>
+{% stylesheet %}.sf-payments{display:flex;flex-wrap:wrap;align-items:center}.sf-payments svg{width:var(--sf-payment-width);height:auto}{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Payment icons",
+  "tag": null,
+  "settings": [
+    {
+      "type": "range",
+      "id": "width",
+      "label": "Icon width",
+      "min": 24,
+      "max": 60,
+      "step": 2,
+      "default": 36,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "Icon gap",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "default": 6,
+      "unit": "px"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Payment icons"
+    }
+  ]
+}
+{% endschema %}
