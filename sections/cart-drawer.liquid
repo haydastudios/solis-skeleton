@@ -1,12 +1,18 @@
-{% assign s = section.settings %}
-<dialog class="sov sov--drawer color-{{ s.color_scheme }}" scroll-lock data-sov-cart data-enabled="{{ s.enabled }}" data-auto-add="{{ s.auto_add }}" data-section-id="{{ section.id }}" data-cart-url="{{ routes.cart_url }}" style="--sov-width:{{ s.width }}px;--sov-pad:{{ s.padding }}px;--sov-thumb:{{ s.thumb }}px" aria-labelledby="SovCartTitle-{{ section.id }}">
+{% liquid
+  assign s = section.settings
+  assign drawer_enabled = false
+  if settings.cart_type == 'drawer'
+    assign drawer_enabled = true
+  endif
+%}
+<dialog class="sov sov--drawer color-{{ s.color_scheme }}" scroll-lock data-sov-cart data-enabled="{{ drawer_enabled }}" data-auto-add="{{ settings.auto_open_cart_drawer }}" data-section-id="{{ section.id }}" data-cart-url="{{ routes.cart_url }}" style="--sov-width:{{ s.width }}px;--sov-pad:{{ s.padding }}px;--sov-thumb:{{ s.thumb }}px" aria-labelledby="SovCartTitle-{{ section.id }}">
  <div class="sov__inner">
   <div class="sov__head"><h2 id="SovCartTitle-{{ section.id }}">{{ s.heading | escape }} ({{ cart.item_count }})</h2><button type="button" class="sov__close" data-sov-close aria-label="Close shopping bag">×</button></div>
   <p data-sov-error role="alert"></p>
   <div data-sov-cart-content>
-  {% if cart.item_count == 0 %}<p>{{ s.empty | escape }}</p><a class="sov__link" href="{{ routes.all_products_collection_url }}">Continue shopping</a>
+  {% if cart.item_count == 0 %}<p>{{ s.empty | escape }}</p><a class="sov__link" href="{{ settings.empty_cart_button_link | default: routes.all_products_collection_url }}">Continue shopping</a>
   {% else %}
-   {% if s.shipping %}{% assign threshold = s.threshold | times: 100 %}{% assign remaining = threshold | minus: cart.total_price %}{% assign progress = cart.total_price | times: 100.0 | divided_by: threshold | at_most: 100 %}<div style="margin-bottom:20px"><p class="sov__muted">{% if remaining > 0 %}You're {{ remaining | money }} away from complimentary shipping.{% else %}You've reached the complimentary shipping threshold.{% endif %}</p><div class="sov__progress" style="margin-top:8px"><span style="width:{{ progress }}%"></span></div></div>{% endif %}
+   {% render 'solis-free-shipping' %}
    <div class="sov__items">
    {% for item in cart.items %}
     <article class="sov__item"><a class="sov__image" href="{{ item.url }}" aria-label="{{ item.product.title | escape }}">{% assign im = item.image | default: item.product.featured_image %}{% if im != blank %}{{ im | image_url: width: 360 | image_tag: widths: '120,240,360', sizes: '120px', loading: 'lazy' }}{% else %}{{ 'product-1' | placeholder_svg_tag }}{% endif %}</a>
@@ -26,12 +32,6 @@
 {
   "name": "Cart drawer",
   "settings": [
-    {
-      "type": "checkbox",
-      "id": "enabled",
-      "label": "Enable",
-      "default": true
-    },
     {
       "type": "color_scheme",
       "id": "color_scheme",
@@ -57,12 +57,6 @@
       "step": 4,
       "default": 24,
       "unit": "px"
-    },
-    {
-      "type": "checkbox",
-      "id": "auto_add",
-      "label": "Open after standard product add",
-      "default": true
     },
     {
       "type": "text",
@@ -91,22 +85,6 @@
       "step": 10,
       "default": 90,
       "unit": "px"
-    },
-    {
-      "type": "checkbox",
-      "id": "shipping",
-      "label": "Show shipping progress",
-      "default": false
-    },
-    {
-      "type": "range",
-      "id": "threshold",
-      "label": "Shipping threshold",
-      "min": 25,
-      "max": 1000,
-      "step": 25,
-      "default": 300,
-      "unit": "$"
     }
   ],
   "enabled_on": {
