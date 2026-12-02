@@ -1,47 +1,182 @@
-{% comment %}
-  This section is used in the cart template to render /cart page with an
-  overview of the items in customer's cart.
-
-  https://shopify.dev/docs/storefronts/themes/architecture/templates/cart
-{% endcomment %}
-
-<h1>{{ 'cart.title' | t }}</h1>
-
-<form action="{{ routes.cart_url }}" method="post">
-  <table>
-    {% for item in cart.items %}
-      <tr>
-        <td>
-          {% assign cart_image = item.image | default: item.product.featured_image %}
-
-{% if cart_image != blank %}
-  {% render 'image',
-    image: cart_image,
-    url: item.url,
-    width: 300
-  %}
-{% else %}
-  {{ 'product-1' | placeholder_svg_tag }}
-{% endif %}
-        </td>
-        <td>
-          <p>{{ item.product.title }}</p>
-          {{ 'cart.remove' | t | link_to: item.url_to_remove }}
-        </td>
-        <td>
-          <input type="text" name="updates[]" value="{{ item.quantity }}">
-          <input type="submit" value="{{ 'cart.update' | t }}">
-        </td>
-      </tr>
-    {% endfor %}
-  </table>
-
-  <input type="submit" name="checkout" value="{{ 'cart.checkout' | t }}">
-</form>
-
+{% liquid
+  assign s = section.settings
+  assign cart_form_id = 'SolisCart-' | append: section.id
+%}
+<div class="scart full-width color-{{ s.color_scheme }}" id="SolisCartSection-{{ section.id }}" style="--sc-max:{{ s.max_width }}px;--sc-pad:{{ s.side_padding }}px;--sc-top:{{ s.padding_top }}px;--sc-bottom:{{ s.padding_bottom }}px;--sc-image:{{ s.image_width }}px;--sc-ratio:{{ s.image_ratio }};--sc-fit:{{ s.image_fit }};--sc-gap:{{ s.column_gap }}px;--sc-title:{{ s.heading_size }}px;--sc-text:{{ s.text_size }}px;--sc-summary:{{ s.summary_width }}px;">
+  <div class="scart__inner">
+    <header class="scart__heading">
+      <h1>{{ s.heading | escape }} <span>({{ cart.item_count }})</span></h1>
+      <a href="{{ routes.all_products_collection_url }}" class="scart__link">Continue shopping</a>
+    </header>
+    {% if cart.empty? %}
+      <div class="scart__empty">
+        <p>Your bag is currently empty.</p>
+        <a class="scart__button" href="{{ routes.all_products_collection_url }}">Explore the collection</a>
+      </div>
+    {% else %}
+      <form action="{{ routes.cart_url }}" method="post" id="{{ cart_form_id }}" class="scart__form">
+        <div class="scart__items">
+          <div class="scart__labels" aria-hidden="true"><span>Product</span><span>Quantity</span><span>Total</span></div>
+          {% for item in cart.items %}
+            {% assign cart_image = item.image | default: item.product.featured_image %}
+            <article class="scart__item">
+              <div class="scart__product">
+                <a class="scart__image" href="{{ item.url }}" aria-label="{{ item.product.title | escape }}">
+                  {% if cart_image != blank %}
+                    {{ cart_image | image_url: width: 640 | image_tag: widths: '120,180,240,320,480,640', sizes: '180px', loading: 'lazy' }}
+                  {% else %}
+                    {{ 'product-1' | placeholder_svg_tag }}
+                  {% endif %}
+                </a>
+                <div class="scart__details">
+                  {% if s.show_vendor and item.vendor != blank %}<p class="scart__vendor">{{ item.vendor | escape }}</p>{% endif %}
+                  <a class="scart__name" href="{{ item.url }}">{{ item.product.title | escape }}</a>
+                  {% unless item.product.has_only_default_variant %}
+                    {% for option in item.options_with_values %}<p class="scart__muted">{{ option.name | escape }}: {{ option.value | escape }}</p>{% endfor %}
+                  {% endunless %}
+                  {% if item.selling_plan_allocation %}<p class="scart__muted">{{ item.selling_plan_allocation.selling_plan.name | escape }}</p>{% endif %}
+                  {% for property in item.properties %}
+                    {% assign first_char = property.first | slice: 0 %}
+                    {% if property.last != blank and first_char != '_' %}
+                      <p class="scart__muted">{{ property.first | escape }}: {% if property.last contains '/uploads/' %}<a href="{{ property.last | escape }}" target="_blank" rel="noopener">{{ property.last | split: '/' | last | escape }}</a>{% else %}{{ property.last | escape }}{% endif %}</p>
+                    {% endif %}
+                  {% endfor %}
+                  <p class="scart__unit">{% if item.original_price > item.final_price %}<s>{{ item.original_price | money }}</s> {% endif %}{{ item.final_price | money }}</p>
+                  {% if item.unit_price_measurement %}<p class="scart__muted">{{ item.unit_price | money }} / {% if item.unit_price_measurement.reference_value != 1 %}{{ item.unit_price_measurement.reference_value }}{% endif %}{{ item.unit_price_measurement.reference_unit }}</p>{% endif %}
+                  {% for discount in item.line_level_discount_allocations %}<p class="scart__muted">{{ discount.discount_application.title | escape }} (−{{ discount.amount | money }})</p>{% endfor %}
+                  <a class="scart__remove scart__link" href="{{ item.url_to_remove }}">Remove</a>
+                </div>
+              </div>
+              <div class="scart__quantity">
+                <label class="scart__sr" for="{{ cart_form_id }}-qty-{{ forloop.index }}">Quantity for {{ item.product.title | escape }}</label>
+                <div class="scart__stepper">
+                  <button type="button" data-sc-step="-1" aria-label="Decrease quantity">−</button>
+                  <input id="{{ cart_form_id }}-qty-{{ forloop.index }}" name="updates[]" type="number" min="0" step="1" value="{{ item.quantity }}" inputmode="numeric">
+                  <button type="button" data-sc-step="1" aria-label="Increase quantity">+</button>
+                </div>
+              </div>
+              <div class="scart__line-total">{% if item.original_line_price > item.final_line_price %}<s>{{ item.original_line_price | money }}</s>{% endif %}<span>{{ item.final_line_price | money }}</span></div>
+            </article>
+          {% endfor %}
+          <div class="scart__update"><button type="submit" name="update" class="scart__outline">Update bag</button></div>
+        </div>
+        <aside class="scart__summary{% if s.sticky_summary %} scart__summary--sticky{% endif %}" aria-label="Order summary">
+          <h2>{{ s.summary_heading | escape }}</h2>
+          {% if s.show_shipping_progress and cart.requires_shipping %}
+            {% assign threshold = s.shipping_threshold | times: 100 %}
+            {% assign remaining = threshold | minus: cart.total_price %}
+            {% assign progress = cart.total_price | times: 100.0 | divided_by: threshold | at_most: 100 %}
+            <div class="scart__shipping">
+              {% if remaining > 0 %}<p>Spend {{ remaining | money }} more to qualify for free shipping.</p>{% else %}<p>You have reached the free shipping threshold.</p>{% endif %}
+              <div class="scart__track" role="progressbar" aria-label="Free shipping threshold" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ progress | round }}"><span style="width:{{ progress }}%"></span></div>
+            </div>
+          {% endif %}
+          {% if cart.cart_level_discount_applications.size > 0 %}
+            {% for discount in cart.cart_level_discount_applications %}<div class="scart__total scart__muted"><span>{{ discount.title | escape }}</span><span>−{{ discount.total_allocated_amount | money }}</span></div>{% endfor %}
+          {% endif %}
+          <div class="scart__total"><span>Subtotal</span><span>{{ cart.total_price | money_with_currency }}</span></div>
+          <p class="scart__muted scart__tax">{% if cart.taxes_included %}Taxes included.{% else %}Taxes calculated at checkout.{% endif %}{% if cart.requires_shipping %} Shipping calculated at checkout.{% endif %}</p>
+          {% if s.show_note %}<div class="scart__note"><label for="{{ cart_form_id }}-note">Order note</label><textarea id="{{ cart_form_id }}-note" name="note" rows="3" placeholder="Add a note to your order">{{ cart.note | escape }}</textarea></div>{% endif %}
+          <button class="scart__button" type="submit" name="checkout">{{ s.checkout_label | escape }}</button>
+          {% if s.show_express and additional_checkout_buttons %}<div class="additional-checkout-buttons">{{ content_for_additional_checkout_buttons }}</div>{% endif %}
+          {% if s.summary_text != blank %}<div class="scart__extra">{{ s.summary_text }}</div>{% endif %}
+        </aside>
+      </form>
+    {% endif %}
+  </div>
+</div>
+{% stylesheet %}
+  .scart {background:var(--color-background,#fff);color:var(--color-foreground,#191919);font-family:var(--font-body--family,Arial,sans-serif);font-size:var(--sc-text);line-height:1.45;}
+  .scart * {box-sizing:border-box;}
+  .scart__inner {max-width:var(--sc-max);margin:0 auto;padding:var(--sc-top) var(--sc-pad) var(--sc-bottom);}
+  .scart__heading {display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:36px;}
+  .scart__heading h1 {font-family:var(--font-heading--family,inherit);font-size:var(--sc-title);font-weight:400;line-height:1.1;letter-spacing:-.02em;margin:0;}
+  .scart__heading h1 span {font-family:var(--font-body--family,inherit);font-size:var(--sc-text);letter-spacing:0;vertical-align:middle;margin-left:5px;}
+  .scart a {color:inherit;}
+  .scart__link {text-decoration:underline;text-underline-offset:3px;font-size:.92em;}
+  .scart__form {display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,var(--sc-summary));gap:var(--sc-gap);align-items:start;}
+  .scart__labels,.scart__item {display:grid;grid-template-columns:minmax(0,1fr) 94px minmax(80px,auto);gap:20px;}
+  .scart__labels {font-size:11px;text-transform:uppercase;letter-spacing:.06em;padding:0 0 12px;border-bottom:1px solid currentColor;}
+  .scart__labels span:last-child {text-align:right;}
+  .scart__item {padding:22px 0;border-bottom:1px solid rgba(128,128,128,.35);align-items:start;}
+  .scart__product {display:grid;grid-template-columns:minmax(0,var(--sc-image)) minmax(0,1fr);gap:20px;align-items:start;min-width:0;}
+  .scart__image {display:block;width:100%;aspect-ratio:var(--sc-ratio);overflow:hidden;background:rgba(128,128,128,.06);}
+  .scart__image img,.scart__image svg {display:block;width:100%;height:100%;object-fit:var(--sc-fit);}
+  .scart__details {display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0;overflow-wrap:anywhere;}
+  .scart__name {font-size:1.08em;font-weight:400;text-decoration:none;line-height:1.3;}
+  .scart__name:hover {text-decoration:underline;}
+  .scart__vendor {font-size:.8em;letter-spacing:.04em;text-transform:uppercase;}
+  .scart__muted {font-size:.9em;opacity:.75;}
+  .scart__unit {margin-top:4px;}
+  .scart__remove {margin-top:8px;}
+  .scart__stepper {display:grid;grid-template-columns:27px minmax(0,1fr) 27px;min-height:36px;border:1px solid rgba(128,128,128,.5);}
+  .scart__stepper button,.scart__stepper input {border:0;border-radius:0;background:transparent;color:inherit;text-align:center;padding:0;font:inherit;min-width:0;}
+  .scart__stepper button {cursor:pointer;}
+  .scart__stepper input {width:100%;appearance:textfield;-moz-appearance:textfield;}
+  .scart__stepper input::-webkit-inner-spin-button,.scart__stepper input::-webkit-outer-spin-button {appearance:none;margin:0;}
+  .scart__line-total {display:flex;flex-direction:column;align-items:flex-end;gap:4px;text-align:right;}
+  .scart s {opacity:.65;}
+  .scart__update {display:flex;justify-content:flex-end;padding-top:18px;}
+  .scart__outline {background:transparent;color:inherit;border:1px solid currentColor;padding:10px 20px;font:inherit;cursor:pointer;}
+  .scart__summary {border-top:1px solid currentColor;padding-top:18px;display:flex;flex-direction:column;gap:18px;min-width:0;}
+  .scart__summary--sticky {position:sticky;top:120px;}
+  .scart__summary h2 {font-family:var(--font-heading--family,inherit);font-weight:400;font-size:22px;line-height:1.15;margin:0;}
+  .scart__total {display:flex;justify-content:space-between;gap:12px;align-items:baseline;}
+  .scart__tax {margin-top:-10px;}
+  .scart__button {display:flex;align-items:center;justify-content:center;width:100%;min-height:46px;padding:12px 18px;background:var(--color-button,#191919);color:var(--color-button-label,#fff)!important;border:0;border-radius:var(--button-primary-radius,0);font-family:var(--button-primary-font,var(--font-body--family));font-size:var(--sc-text);text-transform:var(--button-primary-case,uppercase);text-decoration:none;cursor:pointer;}
+  .scart__note {display:grid;gap:8px;}
+  .scart__note textarea {width:100%;border:1px solid rgba(128,128,128,.5);border-radius:0;background:transparent;color:inherit;padding:10px;resize:vertical;}
+  .scart__shipping {font-size:.9em;display:grid;gap:10px;}
+  .scart__track {height:3px;background:rgba(128,128,128,.25);}
+  .scart__track span {display:block;height:100%;background:currentColor;}
+  .scart__extra {font-size:.9em;}
+  .scart__empty {text-align:center;display:grid;justify-items:center;gap:20px;padding:65px 0;}
+  .scart__empty .scart__button {width:auto;}
+  .scart__sr {position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;}
+  .scart :focus-visible {outline:2px solid currentColor;outline-offset:3px;}
+  @media(max-width:1000px) {.scart__form {grid-template-columns:minmax(0,1fr);gap:36px;}.scart__summary--sticky {position:static;}.scart__summary {max-width:480px;width:100%;justify-self:end;}}
+  @media(max-width:600px) {.scart__inner {padding-left:min(var(--sc-pad),16px);padding-right:min(var(--sc-pad),16px);}.scart__heading {margin-bottom:24px;}.scart__labels {display:none;}.scart__item {grid-template-columns:minmax(0,1fr) auto;gap:14px;border-top:0;}.scart__item:first-of-type {border-top:1px solid currentColor;}.scart__product {grid-column:1/-1;grid-template-columns:min(var(--sc-image),100px) minmax(0,1fr);gap:14px;}.scart__quantity {width:94px;margin-left:calc(min(var(--sc-image),100px) + 14px);}.scart__line-total {align-self:center;}.scart__summary {max-width:none;}.scart__heading h1 {font-size:min(var(--sc-title),32px);}}
+  @media(max-width:350px) {.scart__quantity {margin-left:0;}}
+{% endstylesheet %}
+{% javascript %}
+  document.addEventListener('click', function(event) {
+    const button = event.target.closest('.scart [data-sc-step]');
+    if (!button) return;
+    const input = button.parentElement.querySelector('input');
+    if (!input) return;
+    input.value = Math.max(0, (parseInt(input.value, 10) || 0) + Number(button.dataset.scStep));
+    input.dispatchEvent(new Event('change', { bubbles: true }));
+  });
+{% endjavascript %}
 {% schema %}
 {
-  "name": "t:general.cart",
-  "settings": []
+  "name": "Cart",
+  "settings": [
+    {"type":"color_scheme","id":"color_scheme","label":"Color scheme","default":"scheme-1"},
+    {"type":"text","id":"heading","label":"Heading","default":"Shopping bag"},
+    {"type":"text","id":"summary_heading","label":"Summary heading","default":"Order summary"},
+    {"type":"text","id":"checkout_label","label":"Checkout label","default":"Checkout"},
+    {"type":"range","id":"heading_size","label":"Heading size","min":20,"max":60,"step":1,"unit":"px","default":36},
+    {"type":"range","id":"text_size","label":"Text size","min":11,"max":20,"step":1,"unit":"px","default":14},
+    {"type":"header","content":"Layout"},
+    {"type":"range","id":"max_width","label":"Maximum width","min":800,"max":2000,"step":20,"unit":"px","default":1440},
+    {"type":"range","id":"side_padding","label":"Side padding","min":0,"max":80,"step":2,"unit":"px","default":40},
+    {"type":"range","id":"padding_top","label":"Top padding","min":0,"max":100,"step":2,"unit":"px","default":40},
+    {"type":"range","id":"padding_bottom","label":"Bottom padding","min":0,"max":120,"step":2,"unit":"px","default":64},
+    {"type":"range","id":"column_gap","label":"Column gap","min":20,"max":100,"step":2,"unit":"px","default":56},
+    {"type":"range","id":"summary_width","label":"Summary width","min":280,"max":480,"step":10,"unit":"px","default":340},
+    {"type":"checkbox","id":"sticky_summary","label":"Sticky order summary","default":true},
+    {"type":"header","content":"Product information"},
+    {"type":"range","id":"image_width","label":"Image width","min":60,"max":180,"step":5,"unit":"px","default":110},
+    {"type":"select","id":"image_ratio","label":"Image ratio","options":[{"value":"1/1","label":"Square"},{"value":"3/4","label":"Portrait"},{"value":"4/3","label":"Landscape"}],"default":"3/4"},
+    {"type":"select","id":"image_fit","label":"Image fit","options":[{"value":"cover","label":"Cover"},{"value":"contain","label":"Contain"}],"default":"cover"},
+    {"type":"checkbox","id":"show_vendor","label":"Show vendor","default":false},
+    {"type":"header","content":"Order summary"},
+    {"type":"checkbox","id":"show_note","label":"Show order note","default":false},
+    {"type":"checkbox","id":"show_express","label":"Show accelerated checkout buttons","default":false},
+    {"type":"checkbox","id":"show_shipping_progress","label":"Show free shipping progress (match shipping rates)","default":false},
+    {"type":"range","id":"shipping_threshold","label":"Free shipping threshold (store currency)","min":25,"max":500,"step":5,"default":300},
+    {"type":"richtext","id":"summary_text","label":"Additional information"}
+  ]
 }
 {% endschema %}
