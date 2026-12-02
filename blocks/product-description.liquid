@@ -1,0 +1,308 @@
+{% if product != blank %}<div class="solis-p-text" style="{% render 'typography-style', preset: block.settings.type_preset, font: block.settings.type_font, size: block.settings.type_size, line_height: block.settings.type_line_height, letter_spacing: block.settings.type_letter_spacing, text_case: block.settings.type_case, wrap: block.settings.type_wrap %} font-weight:{{ block.settings.weight }}; text-align:{{ block.settings.alignment }}; padding:{{ block.settings.padding_top }}px {{ block.settings.padding_right }}px {{ block.settings.padding_bottom }}px {{ block.settings.padding_left }}px;" {{ block.shopify_attributes }}><div class="rte">{{ product.description }}</div></div>{% endif %}
+{% schema %}
+{
+  "name": "Product description",
+  "tag": null,
+  "settings": [
+    {
+      "type": "select",
+      "id": "type_preset",
+      "label": "Preset",
+      "default": "custom",
+      "options": [
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "paragraph",
+          "label": "Paragraph"
+        },
+        {
+          "value": "h1",
+          "label": "Heading 1"
+        },
+        {
+          "value": "h2",
+          "label": "Heading 2"
+        },
+        {
+          "value": "h3",
+          "label": "Heading 3"
+        },
+        {
+          "value": "h4",
+          "label": "Heading 4"
+        },
+        {
+          "value": "h5",
+          "label": "Heading 5"
+        },
+        {
+          "value": "h6",
+          "label": "Heading 6"
+        },
+        {
+          "value": "custom",
+          "label": "Custom"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "type_font",
+      "label": "Font",
+      "default": "body",
+      "visible_if": "{{ block.settings.type_preset == 'custom' }}",
+      "options": [
+        {
+          "value": "body",
+          "label": "Body"
+        },
+        {
+          "value": "subheading",
+          "label": "Subheading"
+        },
+        {
+          "value": "heading",
+          "label": "Heading"
+        },
+        {
+          "value": "accent",
+          "label": "Accent"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "type_size",
+      "label": "Size",
+      "default": "1rem",
+      "visible_if": "{{ block.settings.type_preset == 'custom' }}",
+      "options": [
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "0.75rem",
+          "label": "12"
+        },
+        {
+          "value": "0.8125rem",
+          "label": "13"
+        },
+        {
+          "value": "0.875rem",
+          "label": "14"
+        },
+        {
+          "value": "1rem",
+          "label": "16"
+        },
+        {
+          "value": "1.125rem",
+          "label": "18"
+        },
+        {
+          "value": "1.25rem",
+          "label": "20"
+        },
+        {
+          "value": "1.5rem",
+          "label": "24"
+        },
+        {
+          "value": "2rem",
+          "label": "32"
+        },
+        {
+          "value": "2.75rem",
+          "label": "44"
+        },
+        {
+          "value": "3.5rem",
+          "label": "56"
+        },
+        {
+          "value": "4.5rem",
+          "label": "72"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "type_line_height",
+      "label": "Line height",
+      "default": "tight",
+      "visible_if": "{{ block.settings.type_preset == 'custom' }}",
+      "options": [
+        {
+          "value": "tight",
+          "label": "Tight"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "loose",
+          "label": "Loose"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "type_letter_spacing",
+      "label": "Letter spacing",
+      "default": "normal",
+      "visible_if": "{{ block.settings.type_preset == 'custom' }}",
+      "options": [
+        {
+          "value": "tight",
+          "label": "Tight"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "loose",
+          "label": "Loose"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "type_case",
+      "label": "Case",
+      "default": "none",
+      "visible_if": "{{ block.settings.type_preset == 'custom' }}",
+      "options": [
+        {
+          "value": "none",
+          "label": "Default"
+        },
+        {
+          "value": "uppercase",
+          "label": "Uppercase"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "type_wrap",
+      "label": "Wrap",
+      "default": "balance",
+      "visible_if": "{{ block.settings.type_preset == 'custom' }}",
+      "options": [
+        {
+          "value": "pretty",
+          "label": "Pretty"
+        },
+        {
+          "value": "balance",
+          "label": "Balance"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "weight",
+      "label": "Weight",
+      "options": [
+        {
+          "value": "inherit",
+          "label": "Inherit"
+        },
+        {
+          "value": "400",
+          "label": "Regular"
+        },
+        {
+          "value": "500",
+          "label": "Medium"
+        },
+        {
+          "value": "600",
+          "label": "Semibold"
+        },
+        {
+          "value": "700",
+          "label": "Bold"
+        }
+      ],
+      "default": "400"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_right",
+      "label": "Right",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_left",
+      "label": "Left",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "default": 0,
+      "unit": "px"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product description"
+    }
+  ]
+}
+{% endschema %}
