@@ -1,0 +1,124 @@
+{% assign s = section.settings %}
+<dialog class="sov sov--drawer color-{{ s.color_scheme }}" scroll-lock data-sov-cart data-enabled="{{ s.enabled }}" data-auto-add="{{ s.auto_add }}" data-section-id="{{ section.id }}" data-cart-url="{{ routes.cart_url }}" style="--sov-width:{{ s.width }}px;--sov-pad:{{ s.padding }}px;--sov-thumb:{{ s.thumb }}px" aria-labelledby="SovCartTitle-{{ section.id }}">
+ <div class="sov__inner">
+  <div class="sov__head"><h2 id="SovCartTitle-{{ section.id }}">{{ s.heading | escape }} ({{ cart.item_count }})</h2><button type="button" class="sov__close" data-sov-close aria-label="Close shopping bag">×</button></div>
+  <p data-sov-error role="alert"></p>
+  <div data-sov-cart-content>
+  {% if cart.item_count == 0 %}<p>{{ s.empty | escape }}</p><a class="sov__link" href="{{ routes.all_products_collection_url }}">Continue shopping</a>
+  {% else %}
+   {% if s.shipping %}{% assign threshold = s.threshold | times: 100 %}{% assign remaining = threshold | minus: cart.total_price %}{% assign progress = cart.total_price | times: 100.0 | divided_by: threshold | at_most: 100 %}<div style="margin-bottom:20px"><p class="sov__muted">{% if remaining > 0 %}You're {{ remaining | money }} away from complimentary shipping.{% else %}You've reached the complimentary shipping threshold.{% endif %}</p><div class="sov__progress" style="margin-top:8px"><span style="width:{{ progress }}%"></span></div></div>{% endif %}
+   <div class="sov__items">
+   {% for item in cart.items %}
+    <article class="sov__item"><a class="sov__image" href="{{ item.url }}" aria-label="{{ item.product.title | escape }}">{% assign im = item.image | default: item.product.featured_image %}{% if im != blank %}{{ im | image_url: width: 360 | image_tag: widths: '120,240,360', sizes: '120px', loading: 'lazy' }}{% else %}{{ 'product-1' | placeholder_svg_tag }}{% endif %}</a>
+      <div class="sov__info"><a href="{{ item.url }}">{{ item.product.title | escape }}</a>{% unless item.product.has_only_default_variant %}<p class="sov__muted">{{ item.variant.title | escape }}</p>{% endunless %}
+      {% if item.selling_plan_allocation %}<p class="sov__muted">{{ item.selling_plan_allocation.selling_plan.name | escape }}</p>{% endif %}
+      <div class="sov__muted sov__properties">{% for prop in item.properties %}{% assign first = prop.first | slice: 0 %}{% if first != '_' and prop.last != blank %}<p>{{ prop.first | escape }}: {% if prop.last contains '/uploads/' %}<a href="{{ prop.last | escape }}">{{ prop.last | split: '/' | last | escape }}</a>{% else %}{{ prop.last | escape }}{% endif %}</p>{% endif %}{% endfor %}</div>
+      <div>{% if item.original_line_price > item.final_line_price %}<s class="sov__muted">{{ item.original_line_price | money }}</s> {% endif %}{{ item.final_line_price | money }}</div>{% for discount in item.line_level_discount_allocations %}<p class="sov__muted">{{ discount.discount_application.title | escape }}</p>{% endfor %}
+      <div class="sov__row"><div class="sov__qty"><button class="sov__plain" type="button" data-sov-change data-key="{{ item.key | escape }}" data-quantity="{{ item.quantity | minus: 1 }}" aria-label="Decrease quantity for {{ item.product.title | escape }}">−</button><span>{{ item.quantity }}</span><button class="sov__plain" type="button" data-sov-change data-key="{{ item.key | escape }}" data-quantity="{{ item.quantity | plus: 1 }}" aria-label="Increase quantity for {{ item.product.title | escape }}">+</button></div><button class="sov__plain sov__muted" style="text-decoration:underline" type="button" data-sov-change data-key="{{ item.key | escape }}" data-quantity="0">Remove</button></div></div>
+    </article>
+   {% endfor %}</div>
+  {% endif %}
+  </div>
+  {% if cart.item_count > 0 %}<div class="sov__summary" data-sov-cart-summary>{% for discount in cart.cart_level_discount_applications %}<div class="sov__row"><span>{{ discount.title | escape }}</span><span>−{{ discount.total_allocated_amount | money }}</span></div>{% endfor %}<div class="sov__row"><span>Subtotal</span><span>{{ cart.total_price | money_with_currency }}</span></div><p class="sov__muted">Shipping and taxes calculated at checkout.</p><form action="{{ routes.cart_url }}" method="post"><button type="submit" name="checkout" class="button button--primary sov__button">{{ s.checkout | escape }}</button></form><a href="{{ routes.cart_url }}" class="sov__link">View shopping bag</a></div>{% endif %}
+ </div>
+</dialog>
+{% schema %}
+{
+  "name": "Cart drawer",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enabled",
+      "label": "Enable",
+      "default": true
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "width",
+      "label": "Width",
+      "min": 320,
+      "max": 800,
+      "step": 20,
+      "default": 480,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding",
+      "label": "Inner padding",
+      "min": 12,
+      "max": 60,
+      "step": 4,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "checkbox",
+      "id": "auto_add",
+      "label": "Open after standard product add",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Shopping bag"
+    },
+    {
+      "type": "text",
+      "id": "empty",
+      "label": "Empty bag message",
+      "default": "Your shopping bag is empty."
+    },
+    {
+      "type": "text",
+      "id": "checkout",
+      "label": "Checkout label",
+      "default": "Checkout"
+    },
+    {
+      "type": "range",
+      "id": "thumb",
+      "label": "Thumbnail width",
+      "min": 60,
+      "max": 140,
+      "step": 10,
+      "default": 90,
+      "unit": "px"
+    },
+    {
+      "type": "checkbox",
+      "id": "shipping",
+      "label": "Show shipping progress",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "threshold",
+      "label": "Shipping threshold",
+      "min": 25,
+      "max": 1000,
+      "step": 25,
+      "default": 300,
+      "unit": "$"
+    }
+  ],
+  "enabled_on": {
+    "groups": [
+      "aside"
+    ]
+  },
+  "presets": [
+    {
+      "name": "Cart drawer"
+    }
+  ],
+  "limit": 1
+}
+{% endschema %}
