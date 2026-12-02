@@ -1,0 +1,295 @@
+{% assign s = section.settings %}{% assign form_id = 'SolisGate-' | append: section.id %}
+<dialog class="sov color-{{ s.color_scheme }}" scroll-lock data-sov-gate data-enabled="{{ s.enabled }}" data-section-id="{{ section.id }}" style="--sov-width:{{ s.width }}px;--sov-pad:{{ s.padding }}px" aria-labelledby="GateTitle-{{ section.id }}">
+<div class="sov__inner"><div class="sov__head"><h2 id="GateTitle-{{ section.id }}">{{ s.heading | escape }}</h2><button class="sov__close" type="button" data-sov-close aria-label="Close request form">×</button></div><div>{{ s.subheading }}</div>{% if s.show_signin_link %}<a href="{{ routes.account_login_url }}" class="sov__link">{{ s.signin_link_text | escape }}</a>{% endif %}
+{% form 'contact', id: form_id %}
+ {% if form.posted_successfully? %}<div data-sov-form-response role="status">{{ s.success_message }}</div>{% else %}
+ {% if form.errors %}<div data-sov-form-response role="alert">{{ form.errors | default_errors }}</div>{% endif %}
+ <input type="hidden" name="contact[Product]" data-gate-product value="{{ product.title | escape }}"><input type="hidden" name="contact[Product URL]" data-gate-url value="{{ product.url | escape }}"><input type="hidden" name="contact[Vendor]" data-gate-vendor value="{{ product.vendor | escape }}">
+ <div class="sov__field"><label for="{{ form_id }}-name">Name *</label><input id="{{ form_id }}-name" name="contact[name]" type="text" autocomplete="name" required></div>
+ <div class="sov__field"><label for="{{ form_id }}-email">Email *</label><input id="{{ form_id }}-email" name="contact[email]" type="email" autocomplete="email" required></div>
+ {% for block in section.blocks %}{% assign f = block.settings %}{% assign key = f.field_key | default: f.label | handleize %}{% if key == 'email' or key == 'name' or key == 'product' or key == 'vendor' or key == 'product-url' %}{% assign key = key | prepend: 'custom-' %}{% endif %}{% assign field_id = form_id | append: '-' | append: block.id %}
+ <div class="sov__field" {{ block.shopify_attributes }}>
+ {% unless block.type == 'field_checkbox' %}<label for="{{ field_id }}">{{ f.label | escape }}{% if f.required %} *{% endif %}</label>{% endunless %}{% if f.description != blank %}<p class="sov__muted">{{ f.description | escape }}</p>{% endif %}
+ {% case block.type %}
+ {% when 'field_text' or 'field_phone' %}<input id="{{ field_id }}" type="{% if block.type == 'field_phone' %}tel{% else %}text{% endif %}" name="contact[{{ key | escape }}]" placeholder="{{ f.placeholder | escape }}" {% if f.required %}required{% endif %}>
+ {% when 'field_textarea' %}<textarea id="{{ field_id }}" name="contact[{{ key | escape }}]" rows="{{ f.rows }}" placeholder="{{ f.placeholder | escape }}" {% if f.required %}required{% endif %}></textarea>
+ {% when 'field_dropdown' %}<select id="{{ field_id }}" name="contact[{{ key | escape }}]" {% if f.required %}required{% endif %}><option value="">{{ f.placeholder | default: 'Select an option' | escape }}</option>{% assign options = f.options | split: ',' %}{% for option in options %}{% assign option = option | strip %}{% if option != blank %}<option value="{{ option | escape }}">{{ option | escape }}</option>{% endif %}{% endfor %}</select>
+ {% when 'field_checkbox' %}<div class="sov__check"><input id="{{ field_id }}" type="checkbox" name="contact[{{ key | escape }}]" value="yes" {% if f.required %}required{% endif %}><label for="{{ field_id }}">{{ f.checkbox_label }}{% if f.required %} *{% endif %}</label></div>
+ {% endcase %}</div>{% endfor %}
+ <button type="submit" class="button button--primary sov__button">{{ s.submit_label | escape }}</button>{% endif %}
+{% endform %}</div></dialog>
+{% schema %}
+{
+  "name": "Shop gate popup",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enabled",
+      "label": "Enable",
+      "default": true
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "width",
+      "label": "Width",
+      "min": 320,
+      "max": 800,
+      "step": 20,
+      "default": 480,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding",
+      "label": "Inner padding",
+      "min": 12,
+      "max": 60,
+      "step": 4,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Request access"
+    },
+    {
+      "type": "richtext",
+      "id": "subheading",
+      "label": "Introduction",
+      "default": "<p>Request approval to shop this product. Our team will be in touch.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "success_message",
+      "label": "Success message",
+      "default": "<p>Thank you. Your request has been received.</p>"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_signin_link",
+      "label": "Show sign-in link",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "signin_link_text",
+      "label": "Sign-in label",
+      "default": "Already approved? Sign in to shop."
+    },
+    {
+      "type": "text",
+      "id": "submit_label",
+      "label": "Submit label",
+      "default": "Submit request"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "field_text",
+      "name": "Text field",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Text field"
+        },
+        {
+          "type": "text",
+          "id": "field_key",
+          "label": "Unique field key"
+        },
+        {
+          "type": "text",
+          "id": "placeholder",
+          "label": "Placeholder"
+        },
+        {
+          "type": "text",
+          "id": "description",
+          "label": "Helper text"
+        },
+        {
+          "type": "checkbox",
+          "id": "required",
+          "label": "Required",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "field_textarea",
+      "name": "Long text field",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Long text field"
+        },
+        {
+          "type": "text",
+          "id": "field_key",
+          "label": "Unique field key"
+        },
+        {
+          "type": "text",
+          "id": "placeholder",
+          "label": "Placeholder"
+        },
+        {
+          "type": "text",
+          "id": "description",
+          "label": "Helper text"
+        },
+        {
+          "type": "checkbox",
+          "id": "required",
+          "label": "Required",
+          "default": false
+        },
+        {
+          "type": "range",
+          "id": "rows",
+          "label": "Rows",
+          "min": 2,
+          "max": 8,
+          "step": 1,
+          "default": 4,
+          "unit": "row"
+        }
+      ]
+    },
+    {
+      "type": "field_phone",
+      "name": "Phone field",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Phone field"
+        },
+        {
+          "type": "text",
+          "id": "field_key",
+          "label": "Unique field key"
+        },
+        {
+          "type": "text",
+          "id": "placeholder",
+          "label": "Placeholder"
+        },
+        {
+          "type": "text",
+          "id": "description",
+          "label": "Helper text"
+        },
+        {
+          "type": "checkbox",
+          "id": "required",
+          "label": "Required",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "field_dropdown",
+      "name": "Dropdown",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Dropdown"
+        },
+        {
+          "type": "text",
+          "id": "field_key",
+          "label": "Unique field key"
+        },
+        {
+          "type": "text",
+          "id": "placeholder",
+          "label": "Placeholder"
+        },
+        {
+          "type": "text",
+          "id": "description",
+          "label": "Helper text"
+        },
+        {
+          "type": "checkbox",
+          "id": "required",
+          "label": "Required",
+          "default": false
+        },
+        {
+          "type": "textarea",
+          "id": "options",
+          "label": "Options (comma separated)",
+          "default": "Option 1, Option 2"
+        }
+      ]
+    },
+    {
+      "type": "field_checkbox",
+      "name": "Checkbox",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Checkbox"
+        },
+        {
+          "type": "text",
+          "id": "field_key",
+          "label": "Unique field key"
+        },
+        {
+          "type": "text",
+          "id": "placeholder",
+          "label": "Placeholder"
+        },
+        {
+          "type": "text",
+          "id": "description",
+          "label": "Helper text"
+        },
+        {
+          "type": "checkbox",
+          "id": "required",
+          "label": "Required",
+          "default": false
+        },
+        {
+          "type": "richtext",
+          "id": "checkbox_label",
+          "label": "Checkbox text",
+          "default": "<p>I agree to the terms.</p>"
+        }
+      ]
+    }
+  ],
+  "enabled_on": {
+    "groups": [
+      "aside"
+    ]
+  },
+  "presets": [
+    {
+      "name": "Shop gate popup"
+    }
+  ],
+  "limit": 1
+}
+{% endschema %}
