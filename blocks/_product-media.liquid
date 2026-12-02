@@ -1,4 +1,5 @@
 {% assign chosen = product.selected_or_first_available_variant.featured_media %}
+{% assign product_media = product.media %}
 
 <div
   class="solis-p-media desktop-{{ block.settings.desktop }} mobile-{{ block.settings.mobile }}"
@@ -10,23 +11,53 @@
   {{ block.shopify_attributes }}
 >
   {% if block.settings.variant_first and chosen != blank %}
-    {% render 'solis-product-media-item',
-      media: chosen,
-      zoom: block.settings.zoom,
-      eager: true
-    %}
+    {% assign product_media = product.media | where: 'id', chosen.id %}
+    {% assign remaining_media = product.media | reject: 'id', chosen.id %}
+    {% assign product_media = product_media | concat: remaining_media %}
   {% endif %}
 
-  {% for media in product.media %}
-    {% if block.settings.variant_first and chosen.id == media.id %}
-      {% continue %}
-    {% endif %}
+  {% for media in product_media %}
+    <div class="solis-p-media-item">
+      {% case media.media_type %}
+        {% when 'image' %}
 
-    {% render 'solis-product-media-item',
-      media: media,
-      zoom: block.settings.zoom,
-      eager: forloop.first
-    %}
+          {% assign loading = 'lazy' %}
+          {% if forloop.first %}
+            {% assign loading = 'eager' %}
+          {% endif %}
+
+          {% if block.settings.zoom %}
+            <a
+              href="{{ media | image_url: width: 2400 }}"
+              target="_blank"
+              rel="noopener"
+              aria-label="Open full size image"
+            >
+          {% endif %}
+
+          {{
+            media
+            | image_url: width: 1800
+            | image_tag:
+              widths: '360, 540, 750, 1000, 1400, 1800',
+              sizes: '(min-width: 750px) 60vw, 100vw',
+              loading: loading
+          }}
+
+          {% if block.settings.zoom %}
+            </a>
+          {% endif %}
+
+        {% when 'video' %}
+          {{ media | video_tag: controls: true, preload: 'metadata' }}
+
+        {% when 'external_video' %}
+          {{ media | external_video_tag }}
+
+        {% when 'model' %}
+          {{ media | model_viewer_tag }}
+      {% endcase %}
+    </div>
   {% else %}
     {{ 'product-1' | placeholder_svg_tag }}
   {% endfor %}
