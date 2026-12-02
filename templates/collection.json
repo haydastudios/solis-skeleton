@@ -11,6 +11,26 @@
   "sections": {
     "main": {
       "type": "collection",
+      "blocks": {
+        "editorial_ykkUFf": {
+          "type": "editorial",
+          "settings": {
+            "image": "shopify://shop_images/rev-skin-and-wellness-facial-spa-denver-colorado-collection-byarirx-seabuckthorn-oil-2.jpg",
+            "use_collection_image": true,
+            "position": 1,
+            "span": "2",
+            "heading": "",
+            "text": "",
+            "link": "",
+            "overlay": 0,
+            "text_color": "#ffffff",
+            "alignment": "left"
+          }
+        }
+      },
+      "block_order": [
+        "editorial_ykkUFf"
+      ],
       "settings": {}
     }
   },
