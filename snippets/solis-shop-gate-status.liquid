@@ -1,0 +1,3 @@
+{%- if gate_product != blank and gate_product.tags contains 'shop-gate' -%}
+  {%- unless customer and customer.tags contains 'shop-gate-approved' -%}restricted{%- endunless -%}
+{%- endif -%}
