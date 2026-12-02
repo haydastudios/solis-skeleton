@@ -1,0 +1,117 @@
+{% assign chosen = product.selected_or_first_available_variant.featured_media %}<div class="solis-p-media desktop-{{ block.settings.desktop }} mobile-{{ block.settings.mobile }}" style="--media-gap:{{ block.settings.gap }}px;--media-ratio:{{ block.settings.ratio }};--media-fit:{{ block.settings.fit }}" {{ block.shopify_attributes }}>
+{% if block.settings.variant_first and chosen != blank %}{% render 'solis-product-media-item', media: chosen, zoom: block.settings.zoom, eager: true %}{% endif %}
+{% for media in product.media %}{% if block.settings.variant_first and chosen.id == media.id %}{% continue %}{% endif %}{% render 'solis-product-media-item', media: media, zoom: block.settings.zoom, eager: forloop.first %}{% else %}{{ 'product-1' | placeholder_svg_tag }}{% endfor %}</div>
+{% schema %}
+{
+  "name": "Product media",
+  "tag": null,
+  "settings": [
+    {
+      "type": "select",
+      "id": "desktop",
+      "label": "Desktop layout",
+      "options": [
+        {
+          "value": "stack",
+          "label": "Stacked"
+        },
+        {
+          "value": "grid",
+          "label": "Two columns"
+        },
+        {
+          "value": "scroll",
+          "label": "Horizontal slider"
+        }
+      ],
+      "default": "stack"
+    },
+    {
+      "type": "select",
+      "id": "mobile",
+      "label": "Mobile layout",
+      "options": [
+        {
+          "value": "stack",
+          "label": "Stacked"
+        },
+        {
+          "value": "grid",
+          "label": "Two columns"
+        },
+        {
+          "value": "scroll",
+          "label": "Horizontal slider"
+        }
+      ],
+      "default": "scroll"
+    },
+    {
+      "type": "select",
+      "id": "ratio",
+      "label": "Image ratio",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Original"
+        },
+        {
+          "value": "1/1",
+          "label": "Square"
+        },
+        {
+          "value": "3/4",
+          "label": "Portrait"
+        },
+        {
+          "value": "4/5",
+          "label": "4:5"
+        },
+        {
+          "value": "4/3",
+          "label": "Landscape"
+        }
+      ],
+      "default": "auto"
+    },
+    {
+      "type": "select",
+      "id": "fit",
+      "label": "Image fit",
+      "options": [
+        {
+          "value": "cover",
+          "label": "Cover"
+        },
+        {
+          "value": "contain",
+          "label": "Contain"
+        }
+      ],
+      "default": "cover"
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "Media gap",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "default": 4,
+      "unit": "px"
+    },
+    {
+      "type": "checkbox",
+      "id": "zoom",
+      "label": "Open image full size",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "variant_first",
+      "label": "Selected variant media first",
+      "default": true
+    }
+  ]
+}
+{% endschema %}
