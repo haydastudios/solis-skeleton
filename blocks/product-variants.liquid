@@ -1,0 +1,36 @@
+{% unless product.has_only_default_variant %}<div class="solis-p-variants" {{ block.shopify_attributes }}><label for="Variants-{{ section.id }}-{{ block.id }}">Select variant</label><select id="Variants-{{ section.id }}-{{ block.id }}" data-solis-variant-select data-form="SolisForm-{{ section.id }}" {% if block.settings.style == 'buttons' %}class="solis-p-native"{% endif %}>{% for v in product.variants %}{% if v.available or block.settings.show_unavailable or v.id == product.selected_or_first_available_variant.id %}<option value="{{ v.id }}" {% if v.id == product.selected_or_first_available_variant.id %}selected{% endif %}>{{ v.title | escape }}{% unless v.available %} — Sold out{% endunless %}</option>{% endif %}{% endfor %}</select>{% if block.settings.style == 'buttons' %}<div class="solis-p-variant-buttons" hidden>{% for v in product.variants %}{% if v.available or block.settings.show_unavailable or v.id == product.selected_or_first_available_variant.id %}<button type="button" data-solis-variant="{{ v.id }}" aria-pressed="{% if v.id == product.selected_or_first_available_variant.id %}true{% else %}false{% endif %}">{{ v.title | escape }}{% unless v.available %} — Sold out{% endunless %}</button>{% endif %}{% endfor %}</div>{% endif %}</div>{% endunless %}
+{% schema %}
+{
+  "name": "Variant picker",
+  "tag": null,
+  "settings": [
+    {
+      "type": "select",
+      "id": "style",
+      "label": "Picker style",
+      "options": [
+        {
+          "value": "buttons",
+          "label": "Buttons"
+        },
+        {
+          "value": "dropdown",
+          "label": "Dropdown"
+        }
+      ],
+      "default": "buttons"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_unavailable",
+      "label": "Show sold out variants",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Variant picker"
+    }
+  ]
+}
+{% endschema %}
