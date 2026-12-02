@@ -1,0 +1,551 @@
+{% assign nav_menu = block.settings.menu | default: linklists.main-menu %}
+<div class="solis-nav-desktop solis-nav-desktop--{{ block.settings.presentation }}" style="--menu-gap: {{ block.settings.gap }}px; --mega-gap: {{ block.settings.column_gap }}px;--menu-font: var(--font-{{ block.settings.menu_font }}--family); --menu-size: {{ block.settings.menu_size }}; --menu-weight: {{ block.settings.menu_weight }}; --menu-spacing: {{ block.settings.menu_spacing }}; --menu-case: {{ block.settings.menu_case }}; --submenu-font: var(--font-{{ block.settings.submenu_font }}--family); --submenu-size: {{ block.settings.submenu_size }}; --submenu-weight: {{ block.settings.submenu_weight }}; --submenu-spacing: {{ block.settings.submenu_spacing }}; --submenu-case: {{ block.settings.submenu_case }}; " {{ block.shopify_attributes }}>
+  {% render 'header-menu', menu: nav_menu, s: block.settings %}
+</div>
+
+{% schema %}
+{
+  "name": "Menu",
+  "tag": null,
+  "settings": [
+    {
+      "type": "select",
+      "id": "presentation",
+      "label": "Menu style",
+      "options": [
+        {
+          "value": "mega",
+          "label": "Mega menu"
+        },
+        {
+          "value": "compact",
+          "label": "Compact dropdown"
+        }
+      ],
+      "default": "mega"
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "Link spacing",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "column_gap",
+      "label": "Mega menu column gap",
+      "min": 0,
+      "max": 80,
+      "step": 1,
+      "default": 48,
+      "unit": "px"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "header",
+      "content": "Menu typography"
+    },
+    {
+      "type": "select",
+      "id": "menu_font",
+      "label": "Font",
+      "default": "subheading",
+      "options": [
+        {
+          "value": "body",
+          "label": "Body"
+        },
+        {
+          "value": "subheading",
+          "label": "Subheading"
+        },
+        {
+          "value": "heading",
+          "label": "Heading"
+        },
+        {
+          "value": "accent",
+          "label": "Accent"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "menu_size",
+      "label": "Size",
+      "default": "0.9375rem",
+      "options": [
+        {
+          "value": "0.75rem",
+          "label": "12px"
+        },
+        {
+          "value": "0.8125rem",
+          "label": "13px"
+        },
+        {
+          "value": "0.875rem",
+          "label": "14px"
+        },
+        {
+          "value": "0.9375rem",
+          "label": "15px"
+        },
+        {
+          "value": "1rem",
+          "label": "16px"
+        },
+        {
+          "value": "1.125rem",
+          "label": "18px"
+        },
+        {
+          "value": "1.25rem",
+          "label": "20px"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "menu_weight",
+      "label": "Weight",
+      "default": "500",
+      "options": [
+        {
+          "value": "300",
+          "label": "Light"
+        },
+        {
+          "value": "400",
+          "label": "Regular"
+        },
+        {
+          "value": "500",
+          "label": "Medium"
+        },
+        {
+          "value": "600",
+          "label": "Semibold"
+        },
+        {
+          "value": "700",
+          "label": "Bold"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "menu_spacing",
+      "label": "Letter spacing",
+      "default": "0",
+      "options": [
+        {
+          "value": "-0.02em",
+          "label": "Tight"
+        },
+        {
+          "value": "0",
+          "label": "Normal"
+        },
+        {
+          "value": "0.05em",
+          "label": "Wide"
+        },
+        {
+          "value": "0.1em",
+          "label": "Wider"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "menu_case",
+      "label": "Case",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "Default"
+        },
+        {
+          "value": "uppercase",
+          "label": "Uppercase"
+        },
+        {
+          "value": "lowercase",
+          "label": "Lowercase"
+        },
+        {
+          "value": "capitalize",
+          "label": "Capitalize"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Submenu typography"
+    },
+    {
+      "type": "select",
+      "id": "submenu_font",
+      "label": "Font",
+      "default": "body",
+      "options": [
+        {
+          "value": "body",
+          "label": "Body"
+        },
+        {
+          "value": "subheading",
+          "label": "Subheading"
+        },
+        {
+          "value": "heading",
+          "label": "Heading"
+        },
+        {
+          "value": "accent",
+          "label": "Accent"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "submenu_size",
+      "label": "Size",
+      "default": "0.875rem",
+      "options": [
+        {
+          "value": "0.75rem",
+          "label": "12px"
+        },
+        {
+          "value": "0.8125rem",
+          "label": "13px"
+        },
+        {
+          "value": "0.875rem",
+          "label": "14px"
+        },
+        {
+          "value": "0.9375rem",
+          "label": "15px"
+        },
+        {
+          "value": "1rem",
+          "label": "16px"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "submenu_weight",
+      "label": "Weight",
+      "default": "400",
+      "options": [
+        {
+          "value": "300",
+          "label": "Light"
+        },
+        {
+          "value": "400",
+          "label": "Regular"
+        },
+        {
+          "value": "500",
+          "label": "Medium"
+        },
+        {
+          "value": "600",
+          "label": "Semibold"
+        },
+        {
+          "value": "700",
+          "label": "Bold"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "submenu_spacing",
+      "label": "Letter spacing",
+      "default": "0",
+      "options": [
+        {
+          "value": "-0.02em",
+          "label": "Tight"
+        },
+        {
+          "value": "0",
+          "label": "Normal"
+        },
+        {
+          "value": "0.05em",
+          "label": "Wide"
+        },
+        {
+          "value": "0.1em",
+          "label": "Wider"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "submenu_case",
+      "label": "Case",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "Default"
+        },
+        {
+          "value": "uppercase",
+          "label": "Uppercase"
+        },
+        {
+          "value": "lowercase",
+          "label": "Lowercase"
+        },
+        {
+          "value": "capitalize",
+          "label": "Capitalize"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Mega menu tiles"
+    },
+    {
+      "type": "paragraph",
+      "content": "Tiles appear inside a menu item's mega panel. Set the handle to match the top-level menu item, e.g. shop."
+    },
+    {
+      "type": "header",
+      "content": "Tile 1"
+    },
+    {
+      "type": "text",
+      "id": "tile_1_handle",
+      "label": "Menu item handle"
+    },
+    {
+      "type": "image_picker",
+      "id": "tile_1_image",
+      "label": "Image"
+    },
+    {
+      "type": "select",
+      "id": "tile_1_aspect_ratio",
+      "label": "Aspect ratio",
+      "default": "3 / 4",
+      "options": [
+        {
+          "value": "3 / 4",
+          "label": "3:4"
+        },
+        {
+          "value": "1 / 1",
+          "label": "1:1"
+        },
+        {
+          "value": "4 / 5",
+          "label": "4:5"
+        },
+        {
+          "value": "16 / 9",
+          "label": "16:9"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "tile_1_title",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "tile_1_button_label",
+      "label": "Button label",
+      "default": "Shop now"
+    },
+    {
+      "type": "url",
+      "id": "tile_1_link",
+      "label": "Link"
+    },
+    {
+      "type": "header",
+      "content": "Tile 2"
+    },
+    {
+      "type": "text",
+      "id": "tile_2_handle",
+      "label": "Menu item handle"
+    },
+    {
+      "type": "image_picker",
+      "id": "tile_2_image",
+      "label": "Image"
+    },
+    {
+      "type": "select",
+      "id": "tile_2_aspect_ratio",
+      "label": "Aspect ratio",
+      "default": "3 / 4",
+      "options": [
+        {
+          "value": "3 / 4",
+          "label": "3:4"
+        },
+        {
+          "value": "1 / 1",
+          "label": "1:1"
+        },
+        {
+          "value": "4 / 5",
+          "label": "4:5"
+        },
+        {
+          "value": "16 / 9",
+          "label": "16:9"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "tile_2_title",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "tile_2_button_label",
+      "label": "Button label",
+      "default": "Shop now"
+    },
+    {
+      "type": "url",
+      "id": "tile_2_link",
+      "label": "Link"
+    },
+    {
+      "type": "header",
+      "content": "Tile 3"
+    },
+    {
+      "type": "text",
+      "id": "tile_3_handle",
+      "label": "Menu item handle"
+    },
+    {
+      "type": "image_picker",
+      "id": "tile_3_image",
+      "label": "Image"
+    },
+    {
+      "type": "select",
+      "id": "tile_3_aspect_ratio",
+      "label": "Aspect ratio",
+      "default": "3 / 4",
+      "options": [
+        {
+          "value": "3 / 4",
+          "label": "3:4"
+        },
+        {
+          "value": "1 / 1",
+          "label": "1:1"
+        },
+        {
+          "value": "4 / 5",
+          "label": "4:5"
+        },
+        {
+          "value": "16 / 9",
+          "label": "16:9"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "tile_3_title",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "tile_3_button_label",
+      "label": "Button label",
+      "default": "Shop now"
+    },
+    {
+      "type": "url",
+      "id": "tile_3_link",
+      "label": "Link"
+    },
+    {
+      "type": "header",
+      "content": "Tile 4"
+    },
+    {
+      "type": "text",
+      "id": "tile_4_handle",
+      "label": "Menu item handle"
+    },
+    {
+      "type": "image_picker",
+      "id": "tile_4_image",
+      "label": "Image"
+    },
+    {
+      "type": "select",
+      "id": "tile_4_aspect_ratio",
+      "label": "Aspect ratio",
+      "default": "3 / 4",
+      "options": [
+        {
+          "value": "3 / 4",
+          "label": "3:4"
+        },
+        {
+          "value": "1 / 1",
+          "label": "1:1"
+        },
+        {
+          "value": "4 / 5",
+          "label": "4:5"
+        },
+        {
+          "value": "16 / 9",
+          "label": "16:9"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "tile_4_title",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "tile_4_button_label",
+      "label": "Button label",
+      "default": "Shop now"
+    },
+    {
+      "type": "url",
+      "id": "tile_4_link",
+      "label": "Link"
+    }
+  ]
+}
+{% endschema %}
