@@ -108,9 +108,26 @@
               },
               "blocks": {}
             },
+            "revra_product_booking_43bfmH": {
+              "type": "shopify://apps/revra/blocks/product-booking/01a234a5-4b42-7bc7-b58e-2fc40061af0b",
+              "settings": {
+                "heading": "Book an appointment",
+                "business_name": "",
+                "accent": "#FF5500",
+                "surface": "#FFFFFF",
+                "ink": "#171717",
+                "border": "#DDDDDD",
+                "radius": 2,
+                "selection": "fill",
+                "continue_label": "Continue",
+                "booking_path": "/apps/revra-booking",
+                "booking_only": false
+              }
+            },
             "product_buy_buttons_QiFhUb": {
               "type": "product-buy-buttons",
               "name": "Buy buttons",
+              "disabled": true,
               "settings": {
                 "label": "Add to bag",
                 "sold_out": "Sold out",
@@ -125,6 +142,7 @@
             "product_price_MjfYAp",
             "product_description_eGBBLL",
             "product_variants_8MGDR4",
+            "revra_product_booking_43bfmH",
             "product_buy_buttons_QiFhUb"
           ]
         }
