@@ -11,20 +11,20 @@
   "name": "Overlay group",
   "type": "aside",
   "sections": {
+    "search-overlay": {
+      "type": "search-overlay",
+      "settings": {}
+    },
     "cart-drawer": {
       "type": "cart-drawer",
       "settings": {
-        "enabled": true,
         "color_scheme": "",
         "width": 480,
         "padding": 24,
-        "auto_add": true,
         "heading": "Shopping bag",
         "empty": "Your shopping bag is empty.",
         "checkout": "Checkout",
-        "thumb": 90,
-        "shipping": false,
-        "threshold": 300
+        "thumb": 90
       }
     },
     "newsletter-popup": {
@@ -85,6 +85,7 @@
   "order": [
     "cart-drawer",
     "newsletter-popup",
-    "shop-gate-popup"
+    "shop-gate-popup",
+    "search-overlay"
   ]
 }
