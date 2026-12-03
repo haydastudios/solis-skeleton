@@ -147,6 +147,418 @@
       },
       {
         "type": "header",
+        "content": "Custom fonts"
+      },
+      {
+        "type": "checkbox",
+        "id": "custom_font_enabled",
+        "label": "Enable custom fonts",
+        "default": false
+      },
+      {
+        "type": "paragraph",
+        "content": "Upload licensed webfont files under Content > Files, then paste the direct HTTPS URLs below. One format is enough; WOFF2 is preferred. Empty roles use their Shopify font.",
+        "visible_if": "{{ settings.custom_font_enabled }}"
+      },
+      {
+        "type": "text",
+        "id": "custom_font_stylesheet_url",
+        "label": "External stylesheet URL (optional)",
+        "info": "Adobe Fonts or other HTTPS font CSS. Set an external family name below to use it.",
+        "visible_if": "{{ settings.custom_font_enabled }}"
+      },
+      {
+        "type": "text",
+        "id": "custom_font_heading_woff2",
+        "label": "Heading — WOFF2 URL",
+        "visible_if": "{{ settings.custom_font_enabled }}"
+      },
+      {
+        "type": "text",
+        "id": "custom_font_heading_woff",
+        "label": "Heading — WOFF URL",
+        "visible_if": "{{ settings.custom_font_enabled }}"
+      },
+      {
+        "type": "text",
+        "id": "custom_font_heading_ttf",
+        "label": "Heading — TTF URL",
+        "visible_if": "{{ settings.custom_font_enabled }}"
+      },
+      {
+        "type": "text",
+        "id": "custom_font_heading_family",
+        "label": "Heading — external family name",
+        "info": "Optional. Exact CSS family name for an external stylesheet; ignored when file URLs are provided.",
+        "visible_if": "{{ settings.custom_font_enabled }}"
+      },
+      {
+        "type": "checkbox",
+        "id": "custom_font_heading_variable",
+        "label": "Heading — variable font",
+        "info": "Enable only if the uploaded font supports a weight range of 100–900.",
+        "default": false,
+        "visible_if": "{{ settings.custom_font_enabled }}"
+      },
+      {
+        "type": "select",
+        "id": "custom_font_heading_weight",
+        "label": "Heading — static file weight",
+        "default": "400",
+        "options": [
+          {
+            "value": "100",
+            "label": "100"
+          },
+          {
+            "value": "200",
+            "label": "200"
+          },
+          {
+            "value": "300",
+            "label": "300"
+          },
+          {
+            "value": "400",
+            "label": "400"
+          },
+          {
+            "value": "500",
+            "label": "500"
+          },
+          {
+            "value": "600",
+            "label": "600"
+          },
+          {
+            "value": "700",
+            "label": "700"
+          },
+          {
+            "value": "800",
+            "label": "800"
+          },
+          {
+            "value": "900",
+            "label": "900"
+          }
+        ],
+        "visible_if": "{{ settings.custom_font_enabled and settings.custom_font_heading_variable == false }}"
+      },
+      {
+        "type": "text",
+        "id": "custom_font_subheading_woff2",
+        "label": "Subheading — WOFF2 URL",
+        "visible_if": "{{ settings.custom_font_enabled }}"
+      },
+      {
+        "type": "text",
+        "id": "custom_font_subheading_woff",
+        "label": "Subheading — WOFF URL",
+        "visible_if": "{{ settings.custom_font_enabled }}"
+      },
+      {
+        "type": "text",
+        "id": "custom_font_subheading_ttf",
+        "label": "Subheading — TTF URL",
+        "visible_if": "{{ settings.custom_font_enabled }}"
+      },
+      {
+        "type": "text",
+        "id": "custom_font_subheading_family",
+        "label": "Subheading — external family name",
+        "info": "Optional. Exact CSS family name for an external stylesheet; ignored when file URLs are provided.",
+        "visible_if": "{{ settings.custom_font_enabled }}"
+      },
+      {
+        "type": "checkbox",
+        "id": "custom_font_subheading_variable",
+        "label": "Subheading — variable font",
+        "info": "Enable only if the uploaded font supports a weight range of 100–900.",
+        "default": false,
+        "visible_if": "{{ settings.custom_font_enabled }}"
+      },
+      {
+        "type": "select",
+        "id": "custom_font_subheading_weight",
+        "label": "Subheading — static file weight",
+        "default": "400",
+        "options": [
+          {
+            "value": "100",
+            "label": "100"
+          },
+          {
+            "value": "200",
+            "label": "200"
+          },
+          {
+            "value": "300",
+            "label": "300"
+          },
+          {
+            "value": "400",
+            "label": "400"
+          },
+          {
+            "value": "500",
+            "label": "500"
+          },
+          {
+            "value": "600",
+            "label": "600"
+          },
+          {
+            "value": "700",
+            "label": "700"
+          },
+          {
+            "value": "800",
+            "label": "800"
+          },
+          {
+            "value": "900",
+            "label": "900"
+          }
+        ],
+        "visible_if": "{{ settings.custom_font_enabled and settings.custom_font_subheading_variable == false }}"
+      },
+      {
+        "type": "text",
+        "id": "custom_font_body_woff2",
+        "label": "Body — WOFF2 URL",
+        "visible_if": "{{ settings.custom_font_enabled }}"
+      },
+      {
+        "type": "text",
+        "id": "custom_font_body_woff",
+        "label": "Body — WOFF URL",
+        "visible_if": "{{ settings.custom_font_enabled }}"
+      },
+      {
+        "type": "text",
+        "id": "custom_font_body_ttf",
+        "label": "Body — TTF URL",
+        "visible_if": "{{ settings.custom_font_enabled }}"
+      },
+      {
+        "type": "text",
+        "id": "custom_font_body_family",
+        "label": "Body — external family name",
+        "info": "Optional. Exact CSS family name for an external stylesheet; ignored when file URLs are provided.",
+        "visible_if": "{{ settings.custom_font_enabled }}"
+      },
+      {
+        "type": "checkbox",
+        "id": "custom_font_body_variable",
+        "label": "Body — variable font",
+        "info": "Enable only if the uploaded font supports a weight range of 100–900.",
+        "default": false,
+        "visible_if": "{{ settings.custom_font_enabled }}"
+      },
+      {
+        "type": "select",
+        "id": "custom_font_body_weight",
+        "label": "Body — static file weight",
+        "default": "400",
+        "options": [
+          {
+            "value": "100",
+            "label": "100"
+          },
+          {
+            "value": "200",
+            "label": "200"
+          },
+          {
+            "value": "300",
+            "label": "300"
+          },
+          {
+            "value": "400",
+            "label": "400"
+          },
+          {
+            "value": "500",
+            "label": "500"
+          },
+          {
+            "value": "600",
+            "label": "600"
+          },
+          {
+            "value": "700",
+            "label": "700"
+          },
+          {
+            "value": "800",
+            "label": "800"
+          },
+          {
+            "value": "900",
+            "label": "900"
+          }
+        ],
+        "visible_if": "{{ settings.custom_font_enabled and settings.custom_font_body_variable == false }}"
+      },
+      {
+        "type": "text",
+        "id": "custom_font_button_woff2",
+        "label": "Button — WOFF2 URL",
+        "visible_if": "{{ settings.custom_font_enabled }}"
+      },
+      {
+        "type": "text",
+        "id": "custom_font_button_woff",
+        "label": "Button — WOFF URL",
+        "visible_if": "{{ settings.custom_font_enabled }}"
+      },
+      {
+        "type": "text",
+        "id": "custom_font_button_ttf",
+        "label": "Button — TTF URL",
+        "visible_if": "{{ settings.custom_font_enabled }}"
+      },
+      {
+        "type": "text",
+        "id": "custom_font_button_family",
+        "label": "Button — external family name",
+        "info": "Optional. Exact CSS family name for an external stylesheet; ignored when file URLs are provided.",
+        "visible_if": "{{ settings.custom_font_enabled }}"
+      },
+      {
+        "type": "checkbox",
+        "id": "custom_font_button_variable",
+        "label": "Button — variable font",
+        "info": "Enable only if the uploaded font supports a weight range of 100–900.",
+        "default": false,
+        "visible_if": "{{ settings.custom_font_enabled }}"
+      },
+      {
+        "type": "select",
+        "id": "custom_font_button_weight",
+        "label": "Button — static file weight",
+        "default": "400",
+        "options": [
+          {
+            "value": "100",
+            "label": "100"
+          },
+          {
+            "value": "200",
+            "label": "200"
+          },
+          {
+            "value": "300",
+            "label": "300"
+          },
+          {
+            "value": "400",
+            "label": "400"
+          },
+          {
+            "value": "500",
+            "label": "500"
+          },
+          {
+            "value": "600",
+            "label": "600"
+          },
+          {
+            "value": "700",
+            "label": "700"
+          },
+          {
+            "value": "800",
+            "label": "800"
+          },
+          {
+            "value": "900",
+            "label": "900"
+          }
+        ],
+        "visible_if": "{{ settings.custom_font_enabled and settings.custom_font_button_variable == false }}"
+      },
+      {
+        "type": "text",
+        "id": "custom_font_accent_woff2",
+        "label": "Accent — WOFF2 URL",
+        "visible_if": "{{ settings.custom_font_enabled }}"
+      },
+      {
+        "type": "text",
+        "id": "custom_font_accent_woff",
+        "label": "Accent — WOFF URL",
+        "visible_if": "{{ settings.custom_font_enabled }}"
+      },
+      {
+        "type": "text",
+        "id": "custom_font_accent_ttf",
+        "label": "Accent — TTF URL",
+        "visible_if": "{{ settings.custom_font_enabled }}"
+      },
+      {
+        "type": "text",
+        "id": "custom_font_accent_family",
+        "label": "Accent — external family name",
+        "info": "Optional. Exact CSS family name for an external stylesheet; ignored when file URLs are provided.",
+        "visible_if": "{{ settings.custom_font_enabled }}"
+      },
+      {
+        "type": "checkbox",
+        "id": "custom_font_accent_variable",
+        "label": "Accent — variable font",
+        "info": "Enable only if the uploaded font supports a weight range of 100–900.",
+        "default": false,
+        "visible_if": "{{ settings.custom_font_enabled }}"
+      },
+      {
+        "type": "select",
+        "id": "custom_font_accent_weight",
+        "label": "Accent — static file weight",
+        "default": "400",
+        "options": [
+          {
+            "value": "100",
+            "label": "100"
+          },
+          {
+            "value": "200",
+            "label": "200"
+          },
+          {
+            "value": "300",
+            "label": "300"
+          },
+          {
+            "value": "400",
+            "label": "400"
+          },
+          {
+            "value": "500",
+            "label": "500"
+          },
+          {
+            "value": "600",
+            "label": "600"
+          },
+          {
+            "value": "700",
+            "label": "700"
+          },
+          {
+            "value": "800",
+            "label": "800"
+          },
+          {
+            "value": "900",
+            "label": "900"
+          }
+        ],
+        "visible_if": "{{ settings.custom_font_enabled and settings.custom_font_accent_variable == false }}"
+      },
+      {
+        "type": "header",
         "content": "Paragraph"
       },
       {
@@ -976,95 +1388,6 @@
             "label": "Lowercase"
           }
         ]
-      }
-    ]
-  },
-  {
-    "name": "Custom fonts",
-    "settings": [
-      {
-        "type": "paragraph",
-        "content": "Use a font outside Shopify's library. Provide your own hosted font file (woff2) or an external stylesheet (e.g. Adobe Fonts). Make sure you hold a license to use the font on this store."
-      },
-      {
-        "type": "checkbox",
-        "id": "custom_font_enabled",
-        "label": "Enable custom font",
-        "default": false
-      },
-      {
-        "type": "text",
-        "id": "custom_font_name",
-        "label": "Font family name",
-        "info": "The exact family name, e.g. Le Havre Rounded"
-      },
-      {
-        "type": "select",
-        "id": "custom_font_apply_to",
-        "label": "Apply to",
-        "default": "headings",
-        "options": [
-          {
-            "value": "headings",
-            "label": "Headings"
-          },
-          {
-            "value": "body",
-            "label": "Body"
-          },
-          {
-            "value": "both",
-            "label": "Headings and body"
-          },
-          {
-            "value": "accent",
-            "label": "Accent"
-          }
-        ]
-      },
-      {
-        "type": "header",
-        "content": "Option A \u2014 Hosted font file"
-      },
-      {
-        "type": "text",
-        "id": "custom_font_url",
-        "label": "Font file URL (woff2)",
-        "info": "Direct link to a .woff2 file. Self-host by uploading to Assets and pasting its URL, or use an external host."
-      },
-      {
-        "type": "select",
-        "id": "custom_font_format",
-        "label": "Format",
-        "default": "woff2",
-        "options": [
-          {
-            "value": "woff2",
-            "label": "woff2"
-          },
-          {
-            "value": "woff",
-            "label": "woff"
-          },
-          {
-            "value": "truetype",
-            "label": "truetype (ttf)"
-          },
-          {
-            "value": "opentype",
-            "label": "opentype (otf)"
-          }
-        ]
-      },
-      {
-        "type": "header",
-        "content": "Option B \u2014 External stylesheet"
-      },
-      {
-        "type": "text",
-        "id": "custom_font_stylesheet_url",
-        "label": "Stylesheet URL",
-        "info": "For Adobe Fonts / Google Fonts CSS links. The page loads this stylesheet; set the family name above to match."
       }
     ]
   },
