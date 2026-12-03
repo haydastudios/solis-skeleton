@@ -33,7 +33,7 @@
       ],
       "settings": {
         "show_title": true,
-        "show_description": false,
+        "show_description": true,
         "title_font": "body",
         "title_size": 22,
         "title_weight": "400",
@@ -47,7 +47,7 @@
         "mobile_columns": "2",
         "per_page": 24,
         "max_width": 2400,
-        "column_gap": 8,
+        "column_gap": 0,
         "row_gap": 28,
         "mobile_gap": 8,
         "gutter": 24,
