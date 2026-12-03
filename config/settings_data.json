@@ -126,7 +126,7 @@
     "color_schemes": {
       "scheme-1": {
         "settings": {
-          "background": "#f6f5f0",
+          "background": "#FFFFFF",
           "foreground": "#000000cf",
           "button": "#1a1a1a",
           "button_label": "#ffffff",
