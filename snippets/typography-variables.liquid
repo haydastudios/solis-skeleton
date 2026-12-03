@@ -1,0 +1,187 @@
+{% style %}
+  {% assign body_font = settings.type_body_font %}
+  {% assign sub_font = settings.type_subheading_font %}
+  {% assign head_font = settings.type_heading_font %}
+  {% assign accent_font = settings.type_accent_font %}
+  {% assign button_font = settings.type_button_font %}
+
+  {{ body_font | font_face: font_display: 'swap' }}
+  {{ body_font | font_modify: 'weight', 'bold' | font_face: font_display: 'swap' }}
+  {{ body_font | font_modify: 'style', 'italic' | font_face: font_display: 'swap' }}
+  {{ sub_font | font_face: font_display: 'swap' }}
+  {{ sub_font | font_modify: 'weight', 'bold' | font_face: font_display: 'swap' }}
+  {{ head_font | font_face: font_display: 'swap' }}
+  {{ head_font | font_modify: 'weight', 'bold' | font_face: font_display: 'swap' }}
+  {{ accent_font | font_face: font_display: 'swap' }}
+  {{ button_font | font_face: font_display: 'swap' }}
+  {{ button_font | font_modify: 'weight', 'bold' | font_face: font_display: 'swap' }}
+
+  :root {
+    /* Font families */
+    --font-body--fallback-family: {{ body_font.family }}, {{ body_font.fallback_families }};
+    --font-body--family: var(--font-body--fallback-family);
+    --font-body--style: {{ body_font.style }};
+    --font-body--weight: {{ body_font.weight }};
+
+    --font-subheading--fallback-family: {{ sub_font.family }}, {{ sub_font.fallback_families }};
+    --font-subheading--family: var(--font-subheading--fallback-family);
+    --font-subheading--style: {{ sub_font.style }};
+    --font-subheading--weight: {{ sub_font.weight }};
+
+    --font-heading--fallback-family: {{ head_font.family }}, {{ head_font.fallback_families }};
+    --font-heading--family: var(--font-heading--fallback-family);
+    --font-heading--style: {{ head_font.style }};
+    --font-heading--weight: {{ head_font.weight }};
+
+    --font-accent--fallback-family: {{ accent_font.family }}, {{ accent_font.fallback_families }};
+    --font-accent--family: var(--font-accent--fallback-family);
+    --font-accent--style: {{ accent_font.style }};
+    --font-accent--weight: {{ accent_font.weight }};
+
+    --font-button--fallback-family: {{ button_font.family }}, {{ button_font.fallback_families }};
+    --font-button--family: var(--font-button--fallback-family);
+    --font-button--style: {{ button_font.style }};
+    --font-button--weight: {{ button_font.weight }};
+
+    /* Alias for Skeleton's base CSS */
+    --font-primary--family: var(--font-body--family);
+    --font-primary--style: var(--font-body--style);
+    --font-primary--weight: var(--font-body--weight);
+
+    /* Paragraph */
+    --paragraph-size: {{ settings.type_size_paragraph }};
+    --paragraph-line-height: {{ settings.type_line_height_paragraph }};
+    --paragraph-letter-spacing: {{ settings.type_letter_spacing_paragraph }};
+    --paragraph-case: {{ settings.type_case_paragraph }};
+
+    /* Heading type scale (role value matches the family var suffix) */
+    --h1-font-family: var(--font-{{ settings.type_font_h1 }}--family);
+    --h1-size: {{ settings.type_size_h1 }};
+    --h1-line-height: {{ settings.type_line_height_h1 }};
+    --h1-letter-spacing: {{ settings.type_letter_spacing_h1 }};
+    --h1-case: {{ settings.type_case_h1 }};
+
+    --h2-font-family: var(--font-{{ settings.type_font_h2 }}--family);
+    --h2-size: {{ settings.type_size_h2 }};
+    --h2-line-height: {{ settings.type_line_height_h2 }};
+    --h2-letter-spacing: {{ settings.type_letter_spacing_h2 }};
+    --h2-case: {{ settings.type_case_h2 }};
+
+    --h3-font-family: var(--font-{{ settings.type_font_h3 }}--family);
+    --h3-size: {{ settings.type_size_h3 }};
+    --h3-line-height: {{ settings.type_line_height_h3 }};
+    --h3-letter-spacing: {{ settings.type_letter_spacing_h3 }};
+    --h3-case: {{ settings.type_case_h3 }};
+
+    --h4-font-family: var(--font-{{ settings.type_font_h4 }}--family);
+    --h4-size: {{ settings.type_size_h4 }};
+    --h4-line-height: {{ settings.type_line_height_h4 }};
+    --h4-letter-spacing: {{ settings.type_letter_spacing_h4 }};
+    --h4-case: {{ settings.type_case_h4 }};
+
+    --h5-font-family: var(--font-{{ settings.type_font_h5 }}--family);
+    --h5-size: {{ settings.type_size_h5 }};
+    --h5-line-height: {{ settings.type_line_height_h5 }};
+    --h5-letter-spacing: {{ settings.type_letter_spacing_h5 }};
+    --h5-case: {{ settings.type_case_h5 }};
+
+    --h6-font-family: var(--font-{{ settings.type_font_h6 }}--family);
+    --h6-size: {{ settings.type_size_h6 }};
+    --h6-line-height: {{ settings.type_line_height_h6 }};
+    --h6-letter-spacing: {{ settings.type_letter_spacing_h6 }};
+    --h6-case: {{ settings.type_case_h6 }};
+
+    --button-primary-font: var(--font-{{ settings.type_font_button_primary }}--family);
+    --button-primary-case: {{ settings.button_text_case_primary }};
+    --button-secondary-font: var(--font-{{ settings.type_font_button_secondary }}--family);
+    --button-secondary-case: {{ settings.button_text_case_secondary }};
+  }
+
+  {% assign font_roles = 'heading,subheading,body,button,accent' | split: ',' %}
+  {% assign font_formats = 'woff2,woff,ttf' | split: ',' %}
+  {% assign css_backslash = '%5C' | url_decode %}
+  {% if settings.custom_font_enabled %}
+    {% for role in font_roles %}
+      {% assign prefix = 'custom_font_' | append: role %}
+      {% assign family_key = prefix | append: '_family' %}
+      {% assign variable_key = prefix | append: '_variable' %}
+      {% assign weight_key = prefix | append: '_weight' %}
+      {% assign external_family = settings[family_key] | strip | remove: '"' | remove: '<' | remove: '>' | remove: css_backslash %}
+      {% assign source_count = 0 %}
+      {% capture sources %}
+        {%- for extension in font_formats -%}
+          {%- assign url_key = prefix | append: '_' | append: extension -%}
+          {%- assign font_url = settings[url_key] | strip -%}
+          {%- assign protocol = font_url | slice: 0, 8 -%}
+          {%- if protocol == 'https://' -%}
+            {%- assign safe_url = font_url | replace: '"', '%22' | replace: '<', '%3C' | replace: '>', '%3E' | replace: css_backslash, '%5C' | replace: ' ', '%20' | strip_newlines -%}
+            {%- assign css_format = extension -%}
+            {%- if extension == 'ttf' -%}{%- assign css_format = 'truetype' -%}{%- endif -%}
+            {%- if source_count > 0 -%}, {% endif -%}
+            url("{{ safe_url }}") format("{{ css_format }}")
+            {%- assign source_count = source_count | plus: 1 -%}
+          {%- endif -%}
+        {%- endfor -%}
+      {% endcapture %}
+      {% if source_count > 0 %}
+        @font-face {
+          font-family: "Solis Custom {{ role | capitalize }}";
+          src: {{ sources | strip }};
+          font-style: normal;
+          font-weight: {% if settings[variable_key] %}100 900{% else %}{{ settings[weight_key] | default: '400' }}{% endif %};
+          font-display: swap;
+        }
+        :root {
+          --font-{{ role }}--family: "Solis Custom {{ role | capitalize }}", var(--font-{{ role }}--fallback-family);
+          --font-{{ role }}--style: normal;
+          {% unless settings[variable_key] %}--font-{{ role }}--weight: {{ settings[weight_key] | default: '400' }};{% endunless %}
+        }
+      {% elsif external_family != blank %}
+        :root {
+          --font-{{ role }}--family: "{{ external_family | strip_newlines }}", var(--font-{{ role }}--fallback-family);
+        }
+      {% endif %}
+    {% endfor %}
+  {% endif %}
+
+  body {
+    font-family: var(--font-body--family);
+    font-style: var(--font-body--style);
+    font-weight: var(--font-body--weight);
+  }
+  p, .rte {
+    font-size: var(--paragraph-size);
+    line-height: var(--paragraph-line-height);
+    letter-spacing: var(--paragraph-letter-spacing);
+    text-transform: var(--paragraph-case);
+  }
+  h1, .h1 { font-family: var(--h1-font-family); font-size: var(--h1-size); line-height: var(--h1-line-height); letter-spacing: var(--h1-letter-spacing); text-transform: var(--h1-case); }
+  h2, .h2 { font-family: var(--h2-font-family); font-size: var(--h2-size); line-height: var(--h2-line-height); letter-spacing: var(--h2-letter-spacing); text-transform: var(--h2-case); }
+  h3, .h3 { font-family: var(--h3-font-family); font-size: var(--h3-size); line-height: var(--h3-line-height); letter-spacing: var(--h3-letter-spacing); text-transform: var(--h3-case); }
+  h4, .h4 { font-family: var(--h4-font-family); font-size: var(--h4-size); line-height: var(--h4-line-height); letter-spacing: var(--h4-letter-spacing); text-transform: var(--h4-case); }
+  h5, .h5 { font-family: var(--h5-font-family); font-size: var(--h5-size); line-height: var(--h5-line-height); letter-spacing: var(--h5-letter-spacing); text-transform: var(--h5-case); }
+  h6, .h6 { font-family: var(--h6-font-family); font-size: var(--h6-size); line-height: var(--h6-line-height); letter-spacing: var(--h6-letter-spacing); text-transform: var(--h6-case); }
+
+  /* Developer font overrides: add licensed font-face declarations here, then
+     override the existing role variables. Example (uncomment and edit):
+
+     @font-face {
+       font-family: "Studio Serif";
+       src: url("https://cdn.shopify.com/.../studio-serif.woff2") format("woff2");
+       font-weight: 400;
+       font-style: normal;
+       font-display: swap;
+     }
+     :root {
+       --font-heading--family: "Studio Serif", var(--font-heading--fallback-family);
+     }
+
+     Existing heading presets, blocks and buttons consume these role variables.
+     Add separate font-face rules for additional weights and italics if needed.
+  */
+  .font-body { font-family: var(--font-body--family); }
+  .font-heading { font-family: var(--font-heading--family); }
+  .font-subheading { font-family: var(--font-subheading--family); }
+  .font-button { font-family: var(--font-button--family); }
+  .font-accent { font-family: var(--font-accent--family); }
+{% endstyle %}
