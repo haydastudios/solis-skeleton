@@ -49,6 +49,7 @@
     --font-primary--weight: var(--font-body--weight);
 
     /* Paragraph */
+    --paragraph-font-family: var(--font-{{ settings.type_font_paragraph | default: 'body' }}--family);
     --paragraph-size: {{ settings.type_size_paragraph }};
     --paragraph-line-height: {{ settings.type_line_height_paragraph }};
     --paragraph-letter-spacing: {{ settings.type_letter_spacing_paragraph }};
@@ -92,8 +93,12 @@
     --h6-case: {{ settings.type_case_h6 }};
 
     --button-primary-font: var(--font-{{ settings.type_font_button_primary }}--family);
+    --button-primary-size: {{ settings.type_size_button_primary | default: '0.9375rem' }};
+    --button-primary-letter-spacing: {{ settings.type_letter_spacing_button_primary | default: '0' }};
     --button-primary-case: {{ settings.button_text_case_primary }};
     --button-secondary-font: var(--font-{{ settings.type_font_button_secondary }}--family);
+    --button-secondary-size: {{ settings.type_size_button_secondary | default: '0.9375rem' }};
+    --button-secondary-letter-spacing: {{ settings.type_letter_spacing_button_secondary | default: '0' }};
     --button-secondary-case: {{ settings.button_text_case_secondary }};
   }
 
@@ -150,10 +155,18 @@
     font-weight: var(--font-body--weight);
   }
   p, .rte {
+    font-family: var(--paragraph-font-family);
     font-size: var(--paragraph-size);
     line-height: var(--paragraph-line-height);
     letter-spacing: var(--paragraph-letter-spacing);
     text-transform: var(--paragraph-case);
+  }
+  .solis-text.rte p, .solis-p-text .rte, .solis-p-text .rte p, .sc-card-part p {
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
   }
   h1, .h1 { font-family: var(--h1-font-family); font-size: var(--h1-size); line-height: var(--h1-line-height); letter-spacing: var(--h1-letter-spacing); text-transform: var(--h1-case); }
   h2, .h2 { font-family: var(--h2-font-family); font-size: var(--h2-size); line-height: var(--h2-line-height); letter-spacing: var(--h2-letter-spacing); text-transform: var(--h2-case); }
