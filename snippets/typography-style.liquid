@@ -13,7 +13,7 @@
 {%- liquid
   case preset
     when 'paragraph'
-      echo 'font-family:var(--font-body--family);'
+      echo 'font-family:var(--paragraph-font-family,var(--font-body--family));'
       echo 'font-size:var(--paragraph-size);'
       echo 'line-height:var(--paragraph-line-height);'
       echo 'letter-spacing:var(--paragraph-letter-spacing);'
