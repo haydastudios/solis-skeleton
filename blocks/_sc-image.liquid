@@ -1,0 +1,184 @@
+{% liquid
+ assign product = closest.product
+ assign ratio = block.settings.ratio
+ if ratio == 'inherit'
+   assign ratio = section.settings.ratio | default: '3/4'
+ endif
+ assign fit = block.settings.fit
+ if fit == 'inherit'
+   assign fit = section.settings.fit | default: 'cover'
+ endif
+ assign hover_image = block.settings.hover_image
+ assign show_badges = block.settings.show_badges
+%}
+<div class="sc-image-part" style="padding:{{ block.settings.padding_top }}px {{ block.settings.padding_right }}px {{ block.settings.padding_bottom }}px {{ block.settings.padding_left }}px;" {{ block.shopify_attributes }}>
+<a class="sc-media{% if ratio == 'auto' %} sc-media-auto{% endif %}" href="{{ product.url }}" aria-label="{{ product.title | escape }}" style="--sc-ratio:{{ ratio }};--sc-fit:{{ fit }};border-radius:{{ block.settings.corner_radius }}px;{% if block.settings.border_style == 'solid' %}border:{{ block.settings.border_width }}px solid currentColor;{% endif %}">
+              {% if product.featured_image != blank %}
+                {% assign loading = 'lazy' %}
+                {{ product.featured_image | image_url: width: 1400 | image_tag: widths: '240, 360, 480, 600, 800, 1000, 1400', sizes: '(min-width: 990px) 33vw, 50vw', loading: loading, class: 'sc-primary' }}
+                {% if hover_image and product.images.size > 1 %}{{ product.images[1] | image_url: width: 1200 | image_tag: widths: '360, 600, 900, 1200', sizes: '(min-width: 990px) 33vw, 50vw', loading: 'lazy', class: 'sc-secondary' }}{% endif %}
+              {% else %}{{ 'product-1' | placeholder_svg_tag }}{% endif %}
+              {% if show_badges %}{% unless product.available %}<span class="sc-badge">Sold out</span>{% else %}{% if product.compare_at_price > product.price %}<span class="sc-badge">Sale</span>{% endif %}{% endunless %}{% endif %}
+            </a>
+</div>
+{% schema %}
+{
+  "name": "Product image",
+  "tag": null,
+  "settings": [
+    {
+      "type": "select",
+      "id": "ratio",
+      "label": "Image ratio",
+      "options": [
+        {
+          "value": "inherit",
+          "label": "Section default"
+        },
+        {
+          "value": "auto",
+          "label": "Original"
+        },
+        {
+          "value": "1/1",
+          "label": "Square"
+        },
+        {
+          "value": "3/4",
+          "label": "Portrait"
+        },
+        {
+          "value": "4/5",
+          "label": "4:5"
+        },
+        {
+          "value": "4/3",
+          "label": "Landscape"
+        }
+      ],
+      "default": "inherit"
+    },
+    {
+      "type": "select",
+      "id": "fit",
+      "label": "Image fit",
+      "options": [
+        {
+          "value": "inherit",
+          "label": "Section default"
+        },
+        {
+          "value": "cover",
+          "label": "Cover"
+        },
+        {
+          "value": "contain",
+          "label": "Contain"
+        }
+      ],
+      "default": "inherit"
+    },
+    {
+      "type": "checkbox",
+      "id": "hover_image",
+      "label": "Second image on hover",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_badges",
+      "label": "Show badges",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Borders"
+    },
+    {
+      "type": "select",
+      "id": "border_style",
+      "label": "Style",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "solid",
+          "label": "Solid"
+        }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "range",
+      "id": "border_width",
+      "label": "Width",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "default": 1,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "corner_radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top",
+      "min": 0,
+      "max": 80,
+      "step": 1,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom",
+      "min": 0,
+      "max": 80,
+      "step": 1,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_left",
+      "label": "Left",
+      "min": 0,
+      "max": 80,
+      "step": 1,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_right",
+      "label": "Right",
+      "min": 0,
+      "max": 80,
+      "step": 1,
+      "default": 0,
+      "unit": "px"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product image"
+    }
+  ]
+}
+{% endschema %}
