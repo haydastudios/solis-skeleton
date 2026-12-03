@@ -1,327 +1,124 @@
-{% assign card_product = closest.product %}
-{% assign font_size = block.settings.size | append: 'px' %}
-<div class="sc-card-part" style="{% render 'typography-style', preset: block.settings.preset, font: block.settings.font, size: font_size, line_height: block.settings.line_height, letter_spacing: block.settings.letter_spacing, text_case: block.settings.text_case, wrap: block.settings.wrap %}font-weight:{{ block.settings.weight }};text-align:{{ block.settings.alignment }};padding:{{ block.settings.padding_top }}px {{ block.settings.padding_right }}px {{ block.settings.padding_bottom }}px {{ block.settings.padding_left }}px;width:{% if block.settings.width == 'fit' %}fit-content{% else %}100%{% endif %};max-width:{% case block.settings.max_width %}{% when 'narrow' %}24ch{% when 'normal' %}40ch{% else %}100%{% endcase %};color:{% case block.settings.color %}{% when 'heading' %}var(--color-heading,var(--color-foreground,inherit)){% when 'link' %}var(--color-link,var(--color-foreground,inherit)){% else %}inherit{% endcase %};{% if block.settings.enable_background %}background:{{ block.settings.background }};border-radius:{{ block.settings.corner_radius }}px;{% endif %}" {{ block.shopify_attributes }}>
-{% case block.settings.source %}{% when 'vendor' %}{{ card_product.vendor | escape }}{% when 'type' %}{{ card_product.type | escape }}{% when 'custom' %}{{ block.settings.text }}{% endcase %}
+{% liquid
+ assign product = closest.product
+ assign ratio = block.settings.ratio
+ if ratio == 'inherit'
+   assign ratio = section.settings.ratio | default: '3/4'
+ endif
+ assign fit = block.settings.fit
+ if fit == 'inherit'
+   assign fit = section.settings.fit | default: 'cover'
+ endif
+ assign hover_image = block.settings.hover_image
+ assign show_badges = block.settings.show_badges
+%}
+<div class="sc-image-part" style="padding:{{ block.settings.padding_top }}px {{ block.settings.padding_right }}px {{ block.settings.padding_bottom }}px {{ block.settings.padding_left }}px;" {{ block.shopify_attributes }}>
+<a class="sc-media{% if ratio == 'auto' %} sc-media-auto{% endif %}" href="{{ product.url }}" aria-label="{{ product.title | escape }}" style="--sc-ratio:{{ ratio }};--sc-fit:{{ fit }};border-radius:{{ block.settings.corner_radius }}px;{% if block.settings.border_style == 'solid' %}border:{{ block.settings.border_width }}px solid currentColor;{% endif %}">
+              {% if product.featured_image != blank %}
+                {% assign loading = 'lazy' %}
+                {{ product.featured_image | image_url: width: 1400 | image_tag: widths: '240, 360, 480, 600, 800, 1000, 1400', sizes: '(min-width: 990px) 33vw, 50vw', loading: loading, class: 'sc-primary' }}
+                {% if hover_image and product.images.size > 1 %}{{ product.images[1] | image_url: width: 1200 | image_tag: widths: '360, 600, 900, 1200', sizes: '(min-width: 990px) 33vw, 50vw', loading: 'lazy', class: 'sc-secondary' }}{% endif %}
+              {% else %}{{ 'product-1' | placeholder_svg_tag }}{% endif %}
+              {% if show_badges %}{% unless product.available %}<span class="sc-badge">Sold out</span>{% else %}{% if product.compare_at_price > product.price %}<span class="sc-badge">Sale</span>{% endif %}{% endunless %}{% endif %}
+            </a>
 </div>
 {% schema %}
 {
-  "name": "Product text",
+  "name": "Product image",
   "tag": null,
   "settings": [
     {
       "type": "select",
-      "id": "source",
-      "label": "Content source",
-      "options": [
-        {
-          "value": "vendor",
-          "label": "Vendor"
-        },
-        {
-          "value": "type",
-          "label": "Product type"
-        },
-        {
-          "value": "custom",
-          "label": "Custom text / dynamic source"
-        }
-      ],
-      "default": "vendor"
-    },
-    {
-      "type": "richtext",
-      "id": "text",
-      "label": "Text"
-    },
-    {
-      "type": "header",
-      "content": "Layout"
-    },
-    {
-      "type": "select",
-      "id": "width",
-      "label": "Width",
-      "options": [
-        {
-          "value": "fit",
-          "label": "Fit"
-        },
-        {
-          "value": "fill",
-          "label": "Fill"
-        }
-      ],
-      "default": "fill"
-    },
-    {
-      "type": "select",
-      "id": "max_width",
-      "label": "Max width",
-      "options": [
-        {
-          "value": "narrow",
-          "label": "Narrow"
-        },
-        {
-          "value": "normal",
-          "label": "Normal"
-        },
-        {
-          "value": "none",
-          "label": "None"
-        }
-      ],
-      "default": "none"
-    },
-    {
-      "type": "header",
-      "content": "Typography"
-    },
-    {
-      "type": "select",
-      "id": "preset",
-      "label": "Typography preset",
-      "options": [
-        {
-          "value": "default",
-          "label": "Inherit card"
-        },
-        {
-          "value": "paragraph",
-          "label": "Paragraph"
-        },
-        {
-          "value": "h1",
-          "label": "Heading 1"
-        },
-        {
-          "value": "h2",
-          "label": "Heading 2"
-        },
-        {
-          "value": "h3",
-          "label": "Heading 3"
-        },
-        {
-          "value": "h4",
-          "label": "Heading 4"
-        },
-        {
-          "value": "h5",
-          "label": "Heading 5"
-        },
-        {
-          "value": "h6",
-          "label": "Heading 6"
-        },
-        {
-          "value": "custom",
-          "label": "Custom"
-        }
-      ],
-      "default": "default"
-    },
-    {
-      "type": "select",
-      "id": "font",
-      "label": "Font",
-      "options": [
-        {
-          "value": "body",
-          "label": "Body"
-        },
-        {
-          "value": "heading",
-          "label": "Heading"
-        },
-        {
-          "value": "subheading",
-          "label": "Subheading"
-        },
-        {
-          "value": "accent",
-          "label": "Accent"
-        }
-      ],
-      "default": "body"
-    },
-    {
-      "type": "range",
-      "id": "size",
-      "label": "Custom font size",
-      "min": 10,
-      "max": 48,
-      "step": 1,
-      "default": 13,
-      "unit": "px"
-    },
-    {
-      "type": "select",
-      "id": "weight",
-      "label": "Font weight",
+      "id": "ratio",
+      "label": "Image ratio",
       "options": [
         {
           "value": "inherit",
-          "label": "Inherit"
+          "label": "Section default"
         },
         {
-          "value": "400",
-          "label": "Regular"
+          "value": "auto",
+          "label": "Original"
         },
         {
-          "value": "500",
-          "label": "Medium"
+          "value": "1/1",
+          "label": "Square"
         },
         {
-          "value": "600",
-          "label": "Semibold"
+          "value": "3/4",
+          "label": "Portrait"
         },
         {
-          "value": "700",
-          "label": "Bold"
+          "value": "4/5",
+          "label": "4:5"
+        },
+        {
+          "value": "4/3",
+          "label": "Landscape"
         }
       ],
       "default": "inherit"
     },
     {
       "type": "select",
-      "id": "line_height",
-      "label": "Line height",
-      "options": [
-        {
-          "value": "tight",
-          "label": "Tight"
-        },
-        {
-          "value": "normal",
-          "label": "Normal"
-        },
-        {
-          "value": "loose",
-          "label": "Loose"
-        }
-      ],
-      "default": "normal"
-    },
-    {
-      "type": "select",
-      "id": "letter_spacing",
-      "label": "Letter spacing",
-      "options": [
-        {
-          "value": "tight",
-          "label": "Tight"
-        },
-        {
-          "value": "normal",
-          "label": "Normal"
-        },
-        {
-          "value": "loose",
-          "label": "Loose"
-        }
-      ],
-      "default": "normal"
-    },
-    {
-      "type": "select",
-      "id": "text_case",
-      "label": "Case",
-      "options": [
-        {
-          "value": "none",
-          "label": "Default"
-        },
-        {
-          "value": "uppercase",
-          "label": "Uppercase"
-        },
-        {
-          "value": "lowercase",
-          "label": "Lowercase"
-        }
-      ],
-      "default": "none"
-    },
-    {
-      "type": "select",
-      "id": "alignment",
-      "label": "Alignment",
+      "id": "fit",
+      "label": "Image fit",
       "options": [
         {
           "value": "inherit",
-          "label": "Inherit"
+          "label": "Section default"
         },
         {
-          "value": "left",
-          "label": "Left"
+          "value": "cover",
+          "label": "Cover"
         },
         {
-          "value": "center",
-          "label": "Center"
-        },
-        {
-          "value": "right",
-          "label": "Right"
+          "value": "contain",
+          "label": "Contain"
         }
       ],
       "default": "inherit"
-    },
-    {
-      "type": "select",
-      "id": "wrap",
-      "label": "Wrap",
-      "options": [
-        {
-          "value": "pretty",
-          "label": "Pretty"
-        },
-        {
-          "value": "balance",
-          "label": "Balance"
-        },
-        {
-          "value": "none",
-          "label": "None"
-        }
-      ],
-      "default": "pretty"
-    },
-    {
-      "type": "select",
-      "id": "color",
-      "label": "Color",
-      "options": [
-        {
-          "value": "text",
-          "label": "Text"
-        },
-        {
-          "value": "heading",
-          "label": "Heading"
-        },
-        {
-          "value": "link",
-          "label": "Link"
-        }
-      ],
-      "default": "text"
-    },
-    {
-      "type": "header",
-      "content": "Appearance"
     },
     {
       "type": "checkbox",
-      "id": "enable_background",
-      "label": "Background",
-      "default": false
+      "id": "hover_image",
+      "label": "Second image on hover",
+      "default": true
     },
     {
-      "type": "color",
-      "id": "background",
-      "label": "Background color",
-      "default": "#f5f4f0"
+      "type": "checkbox",
+      "id": "show_badges",
+      "label": "Show badges",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Borders"
+    },
+    {
+      "type": "select",
+      "id": "border_style",
+      "label": "Style",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "solid",
+          "label": "Solid"
+        }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "range",
+      "id": "border_width",
+      "label": "Width",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "default": 1,
+      "unit": "px"
     },
     {
       "type": "range",
@@ -340,9 +137,9 @@
     {
       "type": "range",
       "id": "padding_top",
-      "label": "Top padding",
+      "label": "Top",
       "min": 0,
-      "max": 32,
+      "max": 80,
       "step": 1,
       "default": 0,
       "unit": "px"
@@ -350,9 +147,9 @@
     {
       "type": "range",
       "id": "padding_bottom",
-      "label": "Bottom padding",
+      "label": "Bottom",
       "min": 0,
-      "max": 32,
+      "max": 80,
       "step": 1,
       "default": 0,
       "unit": "px"
@@ -380,7 +177,7 @@
   ],
   "presets": [
     {
-      "name": "Product text"
+      "name": "Product image"
     }
   ]
 }
