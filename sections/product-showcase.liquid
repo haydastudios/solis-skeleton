@@ -1,0 +1,288 @@
+{% liquid
+  assign s = section.settings
+  if s.source == 'collection'
+    assign products = s.collection.products
+  else
+    assign products = s.products
+  endif
+%}
+<div class="solis-showcase full-width color-{{ s.color_scheme }}" style="--showcase-columns:{{ s.columns }};--showcase-mobile:{{ s.mobile_columns }};--showcase-gap:{{ s.gap }}px;--showcase-gutter:{{ s.gutter }}px;--showcase-max:{{ s.max_width }}px;--showcase-top:{{ s.padding_top }}px;--showcase-bottom:{{ s.padding_bottom }}px;--sc-ratio:1/1;--sc-fit:cover;">
+  <div class="solis-showcase__inner">
+    <div class="solis-showcase__heading">{% content_for 'blocks' %}</div>
+    <div class="solis-showcase__grid{% if s.mobile_scroll %} solis-showcase__grid--scroll{% endif %}">
+      {% for item in products limit: s.limit %}
+        {% content_for 'block', type: '_sc-card', id: 'product-card', closest.product: item %}
+      {% else %}
+        {% if request.design_mode %}<p>Select a collection or products to display.</p>{% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% stylesheet %}
+.solis-showcase{padding:var(--showcase-top) var(--showcase-gutter) var(--showcase-bottom);}.solis-showcase__inner{max-width:var(--showcase-max);margin-inline:auto}.solis-showcase__heading:not(:empty){margin-bottom:24px}.solis-showcase__grid{display:grid;grid-template-columns:repeat(var(--showcase-columns),minmax(0,1fr));gap:var(--showcase-gap);align-items:start}@media(max-width:749px){.solis-showcase{padding-inline:min(var(--showcase-gutter),16px)}.solis-showcase__grid{grid-template-columns:repeat(var(--showcase-mobile),minmax(0,1fr))}.solis-showcase__grid--scroll{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:calc((100% - (var(--showcase-mobile) - 1)*var(--showcase-gap))/var(--showcase-mobile));overflow-x:auto;scroll-snap-type:x mandatory}.solis-showcase__grid--scroll>.sc-card{scroll-snap-align:start}}
+{% endstylesheet %}
+{% schema %}
+{
+  "name": "Product showcase",
+  "settings": [
+    {
+      "type": "select",
+      "id": "source",
+      "label": "Product source",
+      "options": [
+        {
+          "value": "collection",
+          "label": "Collection"
+        },
+        {
+          "value": "products",
+          "label": "Selected products"
+        }
+      ],
+      "default": "collection"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection",
+      "visible_if": "{{ section.settings.source == 'collection' }}"
+    },
+    {
+      "type": "product_list",
+      "id": "products",
+      "label": "Products",
+      "limit": 24,
+      "visible_if": "{{ section.settings.source == 'products' }}"
+    },
+    {
+      "type": "range",
+      "id": "limit",
+      "label": "Products to display",
+      "min": 2,
+      "max": 24,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "Desktop columns",
+      "min": 2,
+      "max": 6,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "select",
+      "id": "mobile_columns",
+      "label": "Mobile columns",
+      "options": [
+        {
+          "value": "1",
+          "label": "One"
+        },
+        {
+          "value": "2",
+          "label": "Two"
+        }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "checkbox",
+      "id": "mobile_scroll",
+      "label": "Horizontal scrolling on mobile",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "Grid gap",
+      "min": 0,
+      "max": 48,
+      "step": 1,
+      "default": 8,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "gutter",
+      "label": "Side padding",
+      "min": 0,
+      "max": 80,
+      "step": 1,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Maximum width",
+      "min": 800,
+      "max": 2400,
+      "step": 100,
+      "default": 1600,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 40,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 40,
+      "unit": "px"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "_sc-card"
+    },
+    {
+      "type": "heading"
+    },
+    {
+      "type": "text"
+    },
+    {
+      "type": "button"
+    },
+    {
+      "type": "container"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured collection",
+      "settings": {
+        "source": "collection"
+      },
+      "blocks": [
+        {
+          "type": "heading"
+        },
+        {
+          "type": "_sc-card",
+          "id": "product-card",
+          "static": true,
+          "settings": {
+            "gap": 5
+          },
+          "blocks": [
+            {
+              "type": "_sc-image",
+              "settings": {
+                "ratio": "1/1"
+              }
+            },
+            {
+              "type": "_sc-text",
+              "settings": {
+                "source": "vendor",
+                "preset": "custom",
+                "font": "body",
+                "size": 12,
+                "text_case": "uppercase",
+                "padding_top": 8
+              }
+            },
+            {
+              "type": "_sc-title",
+              "settings": {
+                "preset": "custom",
+                "font": "heading",
+                "size": 18,
+                "line_height": "tight"
+              }
+            },
+            {
+              "type": "_sc-price",
+              "settings": {
+                "preset": "custom",
+                "font": "body",
+                "size": 14
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Product highlights",
+      "settings": {
+        "source": "products"
+      },
+      "blocks": [
+        {
+          "type": "heading"
+        },
+        {
+          "type": "_sc-card",
+          "id": "product-card",
+          "static": true,
+          "settings": {
+            "gap": 5
+          },
+          "blocks": [
+            {
+              "type": "_sc-image",
+              "settings": {
+                "ratio": "1/1"
+              }
+            },
+            {
+              "type": "_sc-text",
+              "settings": {
+                "source": "vendor",
+                "preset": "custom",
+                "font": "body",
+                "size": 12,
+                "text_case": "uppercase",
+                "padding_top": 8
+              }
+            },
+            {
+              "type": "_sc-title",
+              "settings": {
+                "preset": "custom",
+                "font": "heading",
+                "size": 18,
+                "line_height": "tight"
+              }
+            },
+            {
+              "type": "_sc-price",
+              "settings": {
+                "preset": "custom",
+                "font": "body",
+                "size": 14
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
