@@ -129,6 +129,18 @@
   @media(max-width:1000px) {.scart__form {grid-template-columns:minmax(0,1fr);gap:36px;}.scart__summary--sticky {position:static;}.scart__summary {max-width:480px;width:100%;justify-self:end;}}
   @media(max-width:600px) {.scart__inner {padding-left:min(var(--sc-pad),16px);padding-right:min(var(--sc-pad),16px);}.scart__heading {margin-bottom:24px;}.scart__labels {display:none;}.scart__item {grid-template-columns:minmax(0,1fr) auto;gap:14px;border-top:0;}.scart__item:first-of-type {border-top:1px solid currentColor;}.scart__product {grid-column:1/-1;grid-template-columns:min(var(--sc-image),100px) minmax(0,1fr);gap:14px;}.scart__quantity {width:94px;margin-left:calc(min(var(--sc-image),100px) + 14px);}.scart__line-total {align-self:center;}.scart__summary {max-width:none;}.scart__heading h1 {font-size:min(var(--sc-title),32px);}}
   @media(max-width:350px) {.scart__quantity {margin-left:0;}}
+
+@media (min-width: 1001px) {
+  .scart__labels {
+    line-height: 16px;
+    padding-bottom: 12px;
+  }
+
+  .scart__summary {
+    margin-top: 28px;
+  }
+}
+
 {% endstylesheet %}
 {% javascript %}
   document.addEventListener('click', function(event) {
