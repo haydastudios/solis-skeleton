@@ -563,29 +563,117 @@
       },
       {
         "type": "select",
+        "id": "type_font_paragraph",
+        "label": "Font",
+        "options": [
+          {
+            "value": "body",
+            "label": "Body",
+            "group": "Font roles"
+          },
+          {
+            "value": "subheading",
+            "label": "Subheading",
+            "group": "Font roles"
+          },
+          {
+            "value": "heading",
+            "label": "Heading",
+            "group": "Font roles"
+          },
+          {
+            "value": "accent",
+            "label": "Accent",
+            "group": "Font roles"
+          },
+          {
+            "value": "button",
+            "label": "Button",
+            "group": "Font roles"
+          }
+        ],
+        "default": "body"
+      },
+      {
+        "type": "select",
         "id": "type_size_paragraph",
         "label": "Size",
         "default": "0.875rem",
         "options": [
           {
+            "value": "0.625rem",
+            "label": "10 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "0.6875rem",
+            "label": "11 px",
+            "group": "Font sizes"
+          },
+          {
             "value": "0.75rem",
-            "label": "12"
+            "label": "12 px",
+            "group": "Font sizes"
           },
           {
             "value": "0.8125rem",
-            "label": "13"
+            "label": "13 px",
+            "group": "Font sizes"
           },
           {
             "value": "0.875rem",
-            "label": "14"
+            "label": "14 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "0.9375rem",
+            "label": "15 px",
+            "group": "Font sizes"
           },
           {
             "value": "1rem",
-            "label": "16"
+            "label": "16 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "1.0625rem",
+            "label": "17 px",
+            "group": "Font sizes"
           },
           {
             "value": "1.125rem",
-            "label": "18"
+            "label": "18 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "1.1875rem",
+            "label": "19 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "1.25rem",
+            "label": "20 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "1.3125rem",
+            "label": "21 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "1.375rem",
+            "label": "22 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "1.4375rem",
+            "label": "23 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "1.5rem",
+            "label": "24 px",
+            "group": "Font sizes"
           }
         ]
       },
@@ -605,11 +693,11 @@
           },
           {
             "value": "1.6",
-            "label": "Relaxed"
+            "label": "Loose"
           },
           {
             "value": "1.8",
-            "label": "Loose"
+            "label": "Max"
           }
         ]
       },
@@ -646,6 +734,10 @@
           {
             "value": "uppercase",
             "label": "Uppercase"
+          },
+          {
+            "value": "lowercase",
+            "label": "Lowercase"
           }
         ]
       },
@@ -661,19 +753,28 @@
         "options": [
           {
             "value": "body",
-            "label": "Body"
+            "label": "Body",
+            "group": "Font roles"
           },
           {
             "value": "subheading",
-            "label": "Subheading"
+            "label": "Subheading",
+            "group": "Font roles"
           },
           {
             "value": "heading",
-            "label": "Heading"
+            "label": "Heading",
+            "group": "Font roles"
           },
           {
             "value": "accent",
-            "label": "Accent"
+            "label": "Accent",
+            "group": "Font roles"
+          },
+          {
+            "value": "button",
+            "label": "Button",
+            "group": "Font roles"
           }
         ]
       },
@@ -684,32 +785,139 @@
         "default": "4.5rem",
         "options": [
           {
+            "value": "0.625rem",
+            "label": "10 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "0.6875rem",
+            "label": "11 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "0.75rem",
+            "label": "12 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "0.8125rem",
+            "label": "13 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "0.875rem",
+            "label": "14 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "0.9375rem",
+            "label": "15 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "1rem",
+            "label": "16 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "1.125rem",
+            "label": "18 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "1.25rem",
+            "label": "20 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "1.375rem",
+            "label": "22 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "1.5rem",
+            "label": "24 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "1.625rem",
+            "label": "26 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "1.75rem",
+            "label": "28 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "1.875rem",
+            "label": "30 px",
+            "group": "Font sizes"
+          },
+          {
             "value": "2rem",
-            "label": "32"
+            "label": "32 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "2.25rem",
+            "label": "36 px",
+            "group": "Font sizes"
           },
           {
             "value": "2.5rem",
-            "label": "40"
+            "label": "40 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "2.75rem",
+            "label": "44 px",
+            "group": "Font sizes"
           },
           {
             "value": "3rem",
-            "label": "48"
+            "label": "48 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "3.25rem",
+            "label": "52 px",
+            "group": "Font sizes"
           },
           {
             "value": "3.5rem",
-            "label": "56"
+            "label": "56 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "3.75rem",
+            "label": "60 px",
+            "group": "Font sizes"
           },
           {
             "value": "4rem",
-            "label": "64"
+            "label": "64 px",
+            "group": "Font sizes"
           },
           {
             "value": "4.5rem",
-            "label": "72"
+            "label": "72 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "5rem",
+            "label": "80 px",
+            "group": "Font sizes"
           },
           {
             "value": "5.5rem",
-            "label": "88"
+            "label": "88 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "6rem",
+            "label": "96 px",
+            "group": "Font sizes"
           }
         ]
       },
@@ -721,7 +929,7 @@
         "options": [
           {
             "value": "0.95",
-            "label": "Tightest"
+            "label": "Min"
           },
           {
             "value": "1.05",
@@ -733,7 +941,7 @@
           },
           {
             "value": "1.4",
-            "label": "Relaxed"
+            "label": "Loose"
           }
         ]
       },
@@ -745,7 +953,7 @@
         "options": [
           {
             "value": "-0.04em",
-            "label": "Tighter"
+            "label": "Min"
           },
           {
             "value": "-0.02em",
@@ -761,7 +969,7 @@
           },
           {
             "value": "0.08em",
-            "label": "Wider"
+            "label": "Max"
           }
         ]
       },
@@ -797,19 +1005,28 @@
         "options": [
           {
             "value": "body",
-            "label": "Body"
+            "label": "Body",
+            "group": "Font roles"
           },
           {
             "value": "subheading",
-            "label": "Subheading"
+            "label": "Subheading",
+            "group": "Font roles"
           },
           {
             "value": "heading",
-            "label": "Heading"
+            "label": "Heading",
+            "group": "Font roles"
           },
           {
             "value": "accent",
-            "label": "Accent"
+            "label": "Accent",
+            "group": "Font roles"
+          },
+          {
+            "value": "button",
+            "label": "Button",
+            "group": "Font roles"
           }
         ]
       },
@@ -820,28 +1037,139 @@
         "default": "3rem",
         "options": [
           {
+            "value": "0.625rem",
+            "label": "10 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "0.6875rem",
+            "label": "11 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "0.75rem",
+            "label": "12 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "0.8125rem",
+            "label": "13 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "0.875rem",
+            "label": "14 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "0.9375rem",
+            "label": "15 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "1rem",
+            "label": "16 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "1.125rem",
+            "label": "18 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "1.25rem",
+            "label": "20 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "1.375rem",
+            "label": "22 px",
+            "group": "Font sizes"
+          },
+          {
             "value": "1.5rem",
-            "label": "24"
+            "label": "24 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "1.625rem",
+            "label": "26 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "1.75rem",
+            "label": "28 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "1.875rem",
+            "label": "30 px",
+            "group": "Font sizes"
           },
           {
             "value": "2rem",
-            "label": "32"
+            "label": "32 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "2.25rem",
+            "label": "36 px",
+            "group": "Font sizes"
           },
           {
             "value": "2.5rem",
-            "label": "40"
+            "label": "40 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "2.75rem",
+            "label": "44 px",
+            "group": "Font sizes"
           },
           {
             "value": "3rem",
-            "label": "48"
+            "label": "48 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "3.25rem",
+            "label": "52 px",
+            "group": "Font sizes"
           },
           {
             "value": "3.5rem",
-            "label": "56"
+            "label": "56 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "3.75rem",
+            "label": "60 px",
+            "group": "Font sizes"
           },
           {
             "value": "4rem",
-            "label": "64"
+            "label": "64 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "4.5rem",
+            "label": "72 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "5rem",
+            "label": "80 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "5.5rem",
+            "label": "88 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "6rem",
+            "label": "96 px",
+            "group": "Font sizes"
           }
         ]
       },
@@ -853,7 +1181,7 @@
         "options": [
           {
             "value": "0.95",
-            "label": "Tightest"
+            "label": "Min"
           },
           {
             "value": "1.05",
@@ -865,7 +1193,7 @@
           },
           {
             "value": "1.4",
-            "label": "Relaxed"
+            "label": "Loose"
           }
         ]
       },
@@ -877,7 +1205,7 @@
         "options": [
           {
             "value": "-0.04em",
-            "label": "Tighter"
+            "label": "Min"
           },
           {
             "value": "-0.02em",
@@ -893,7 +1221,7 @@
           },
           {
             "value": "0.08em",
-            "label": "Wider"
+            "label": "Max"
           }
         ]
       },
@@ -929,19 +1257,28 @@
         "options": [
           {
             "value": "body",
-            "label": "Body"
+            "label": "Body",
+            "group": "Font roles"
           },
           {
             "value": "subheading",
-            "label": "Subheading"
+            "label": "Subheading",
+            "group": "Font roles"
           },
           {
             "value": "heading",
-            "label": "Heading"
+            "label": "Heading",
+            "group": "Font roles"
           },
           {
             "value": "accent",
-            "label": "Accent"
+            "label": "Accent",
+            "group": "Font roles"
+          },
+          {
+            "value": "button",
+            "label": "Button",
+            "group": "Font roles"
           }
         ]
       },
@@ -952,24 +1289,139 @@
         "default": "2rem",
         "options": [
           {
+            "value": "0.625rem",
+            "label": "10 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "0.6875rem",
+            "label": "11 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "0.75rem",
+            "label": "12 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "0.8125rem",
+            "label": "13 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "0.875rem",
+            "label": "14 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "0.9375rem",
+            "label": "15 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "1rem",
+            "label": "16 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "1.125rem",
+            "label": "18 px",
+            "group": "Font sizes"
+          },
+          {
             "value": "1.25rem",
-            "label": "20"
+            "label": "20 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "1.375rem",
+            "label": "22 px",
+            "group": "Font sizes"
           },
           {
             "value": "1.5rem",
-            "label": "24"
+            "label": "24 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "1.625rem",
+            "label": "26 px",
+            "group": "Font sizes"
           },
           {
             "value": "1.75rem",
-            "label": "28"
+            "label": "28 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "1.875rem",
+            "label": "30 px",
+            "group": "Font sizes"
           },
           {
             "value": "2rem",
-            "label": "32"
+            "label": "32 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "2.25rem",
+            "label": "36 px",
+            "group": "Font sizes"
           },
           {
             "value": "2.5rem",
-            "label": "40"
+            "label": "40 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "2.75rem",
+            "label": "44 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "3rem",
+            "label": "48 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "3.25rem",
+            "label": "52 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "3.5rem",
+            "label": "56 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "3.75rem",
+            "label": "60 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "4rem",
+            "label": "64 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "4.5rem",
+            "label": "72 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "5rem",
+            "label": "80 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "5.5rem",
+            "label": "88 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "6rem",
+            "label": "96 px",
+            "group": "Font sizes"
           }
         ]
       },
@@ -981,7 +1433,7 @@
         "options": [
           {
             "value": "1",
-            "label": "Tightest"
+            "label": "Min"
           },
           {
             "value": "1.1",
@@ -993,7 +1445,7 @@
           },
           {
             "value": "1.4",
-            "label": "Relaxed"
+            "label": "Loose"
           }
         ]
       },
@@ -1017,7 +1469,7 @@
           },
           {
             "value": "0.08em",
-            "label": "Wider"
+            "label": "Max"
           }
         ]
       },
@@ -1053,19 +1505,28 @@
         "options": [
           {
             "value": "body",
-            "label": "Body"
+            "label": "Body",
+            "group": "Font roles"
           },
           {
             "value": "subheading",
-            "label": "Subheading"
+            "label": "Subheading",
+            "group": "Font roles"
           },
           {
             "value": "heading",
-            "label": "Heading"
+            "label": "Heading",
+            "group": "Font roles"
           },
           {
             "value": "accent",
-            "label": "Accent"
+            "label": "Accent",
+            "group": "Font roles"
+          },
+          {
+            "value": "button",
+            "label": "Button",
+            "group": "Font roles"
           }
         ]
       },
@@ -1076,20 +1537,139 @@
         "default": "1.5rem",
         "options": [
           {
+            "value": "0.625rem",
+            "label": "10 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "0.6875rem",
+            "label": "11 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "0.75rem",
+            "label": "12 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "0.8125rem",
+            "label": "13 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "0.875rem",
+            "label": "14 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "0.9375rem",
+            "label": "15 px",
+            "group": "Font sizes"
+          },
+          {
             "value": "1rem",
-            "label": "16"
+            "label": "16 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "1.125rem",
+            "label": "18 px",
+            "group": "Font sizes"
           },
           {
             "value": "1.25rem",
-            "label": "20"
+            "label": "20 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "1.375rem",
+            "label": "22 px",
+            "group": "Font sizes"
           },
           {
             "value": "1.5rem",
-            "label": "24"
+            "label": "24 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "1.625rem",
+            "label": "26 px",
+            "group": "Font sizes"
           },
           {
             "value": "1.75rem",
-            "label": "28"
+            "label": "28 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "1.875rem",
+            "label": "30 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "2rem",
+            "label": "32 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "2.25rem",
+            "label": "36 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "2.5rem",
+            "label": "40 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "2.75rem",
+            "label": "44 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "3rem",
+            "label": "48 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "3.25rem",
+            "label": "52 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "3.5rem",
+            "label": "56 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "3.75rem",
+            "label": "60 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "4rem",
+            "label": "64 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "4.5rem",
+            "label": "72 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "5rem",
+            "label": "80 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "5.5rem",
+            "label": "88 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "6rem",
+            "label": "96 px",
+            "group": "Font sizes"
           }
         ]
       },
@@ -1109,7 +1689,7 @@
           },
           {
             "value": "1.4",
-            "label": "Relaxed"
+            "label": "Loose"
           }
         ]
       },
@@ -1133,7 +1713,7 @@
           },
           {
             "value": "0.08em",
-            "label": "Wider"
+            "label": "Max"
           }
         ]
       },
@@ -1169,19 +1749,28 @@
         "options": [
           {
             "value": "body",
-            "label": "Body"
+            "label": "Body",
+            "group": "Font roles"
           },
           {
             "value": "subheading",
-            "label": "Subheading"
+            "label": "Subheading",
+            "group": "Font roles"
           },
           {
             "value": "heading",
-            "label": "Heading"
+            "label": "Heading",
+            "group": "Font roles"
           },
           {
             "value": "accent",
-            "label": "Accent"
+            "label": "Accent",
+            "group": "Font roles"
+          },
+          {
+            "value": "button",
+            "label": "Button",
+            "group": "Font roles"
           }
         ]
       },
@@ -1192,20 +1781,139 @@
         "default": "1.125rem",
         "options": [
           {
+            "value": "0.625rem",
+            "label": "10 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "0.6875rem",
+            "label": "11 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "0.75rem",
+            "label": "12 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "0.8125rem",
+            "label": "13 px",
+            "group": "Font sizes"
+          },
+          {
             "value": "0.875rem",
-            "label": "14"
+            "label": "14 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "0.9375rem",
+            "label": "15 px",
+            "group": "Font sizes"
           },
           {
             "value": "1rem",
-            "label": "16"
+            "label": "16 px",
+            "group": "Font sizes"
           },
           {
             "value": "1.125rem",
-            "label": "18"
+            "label": "18 px",
+            "group": "Font sizes"
           },
           {
             "value": "1.25rem",
-            "label": "20"
+            "label": "20 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "1.375rem",
+            "label": "22 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "1.5rem",
+            "label": "24 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "1.625rem",
+            "label": "26 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "1.75rem",
+            "label": "28 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "1.875rem",
+            "label": "30 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "2rem",
+            "label": "32 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "2.25rem",
+            "label": "36 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "2.5rem",
+            "label": "40 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "2.75rem",
+            "label": "44 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "3rem",
+            "label": "48 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "3.25rem",
+            "label": "52 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "3.5rem",
+            "label": "56 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "3.75rem",
+            "label": "60 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "4rem",
+            "label": "64 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "4.5rem",
+            "label": "72 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "5rem",
+            "label": "80 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "5.5rem",
+            "label": "88 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "6rem",
+            "label": "96 px",
+            "group": "Font sizes"
           }
         ]
       },
@@ -1225,7 +1933,7 @@
           },
           {
             "value": "1.5",
-            "label": "Relaxed"
+            "label": "Loose"
           }
         ]
       },
@@ -1249,7 +1957,7 @@
           },
           {
             "value": "0.08em",
-            "label": "Wider"
+            "label": "Max"
           }
         ]
       },
@@ -1285,19 +1993,28 @@
         "options": [
           {
             "value": "body",
-            "label": "Body"
+            "label": "Body",
+            "group": "Font roles"
           },
           {
             "value": "subheading",
-            "label": "Subheading"
+            "label": "Subheading",
+            "group": "Font roles"
           },
           {
             "value": "heading",
-            "label": "Heading"
+            "label": "Heading",
+            "group": "Font roles"
           },
           {
             "value": "accent",
-            "label": "Accent"
+            "label": "Accent",
+            "group": "Font roles"
+          },
+          {
+            "value": "button",
+            "label": "Button",
+            "group": "Font roles"
           }
         ]
       },
@@ -1308,20 +2025,139 @@
         "default": "1rem",
         "options": [
           {
+            "value": "0.625rem",
+            "label": "10 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "0.6875rem",
+            "label": "11 px",
+            "group": "Font sizes"
+          },
+          {
             "value": "0.75rem",
-            "label": "12"
+            "label": "12 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "0.8125rem",
+            "label": "13 px",
+            "group": "Font sizes"
           },
           {
             "value": "0.875rem",
-            "label": "14"
+            "label": "14 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "0.9375rem",
+            "label": "15 px",
+            "group": "Font sizes"
           },
           {
             "value": "1rem",
-            "label": "16"
+            "label": "16 px",
+            "group": "Font sizes"
           },
           {
             "value": "1.125rem",
-            "label": "18"
+            "label": "18 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "1.25rem",
+            "label": "20 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "1.375rem",
+            "label": "22 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "1.5rem",
+            "label": "24 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "1.625rem",
+            "label": "26 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "1.75rem",
+            "label": "28 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "1.875rem",
+            "label": "30 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "2rem",
+            "label": "32 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "2.25rem",
+            "label": "36 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "2.5rem",
+            "label": "40 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "2.75rem",
+            "label": "44 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "3rem",
+            "label": "48 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "3.25rem",
+            "label": "52 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "3.5rem",
+            "label": "56 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "3.75rem",
+            "label": "60 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "4rem",
+            "label": "64 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "4.5rem",
+            "label": "72 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "5rem",
+            "label": "80 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "5.5rem",
+            "label": "88 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "6rem",
+            "label": "96 px",
+            "group": "Font sizes"
           }
         ]
       },
@@ -1341,7 +2177,7 @@
           },
           {
             "value": "1.5",
-            "label": "Relaxed"
+            "label": "Loose"
           }
         ]
       },
@@ -1361,11 +2197,11 @@
           },
           {
             "value": "0.08em",
-            "label": "Wider"
+            "label": "Max"
           },
           {
             "value": "0.12em",
-            "label": "Widest"
+            "label": "XL"
           }
         ]
       },
@@ -1603,25 +2439,133 @@
         "options": [
           {
             "value": "body",
-            "label": "Body"
+            "label": "Body",
+            "group": "Font roles"
           },
           {
             "value": "subheading",
-            "label": "Subheading"
+            "label": "Subheading",
+            "group": "Font roles"
           },
           {
             "value": "heading",
-            "label": "Heading"
+            "label": "Heading",
+            "group": "Font roles"
           },
           {
             "value": "accent",
-            "label": "Accent"
+            "label": "Accent",
+            "group": "Font roles"
           },
           {
             "value": "button",
-            "label": "Button (custom)"
+            "label": "Button",
+            "group": "Font roles"
           }
         ]
+      },
+      {
+        "type": "select",
+        "id": "type_size_button_primary",
+        "label": "Size",
+        "options": [
+          {
+            "value": "0.625rem",
+            "label": "10 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "0.6875rem",
+            "label": "11 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "0.75rem",
+            "label": "12 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "0.8125rem",
+            "label": "13 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "0.875rem",
+            "label": "14 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "0.9375rem",
+            "label": "15 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "1rem",
+            "label": "16 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "1.0625rem",
+            "label": "17 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "1.125rem",
+            "label": "18 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "1.1875rem",
+            "label": "19 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "1.25rem",
+            "label": "20 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "1.3125rem",
+            "label": "21 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "1.375rem",
+            "label": "22 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "1.4375rem",
+            "label": "23 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "1.5rem",
+            "label": "24 px",
+            "group": "Font sizes"
+          }
+        ],
+        "default": "0.9375rem"
+      },
+      {
+        "type": "select",
+        "id": "type_letter_spacing_button_primary",
+        "label": "Letter spacing",
+        "options": [
+          {
+            "value": "-0.02em",
+            "label": "Tight"
+          },
+          {
+            "value": "0",
+            "label": "Normal"
+          },
+          {
+            "value": "0.04em",
+            "label": "Wide"
+          }
+        ],
+        "default": "0"
       },
       {
         "type": "select",
@@ -1636,6 +2580,10 @@
           {
             "value": "uppercase",
             "label": "Uppercase"
+          },
+          {
+            "value": "lowercase",
+            "label": "Lowercase"
           }
         ]
       },
@@ -1671,25 +2619,133 @@
         "options": [
           {
             "value": "body",
-            "label": "Body"
+            "label": "Body",
+            "group": "Font roles"
           },
           {
             "value": "subheading",
-            "label": "Subheading"
+            "label": "Subheading",
+            "group": "Font roles"
           },
           {
             "value": "heading",
-            "label": "Heading"
+            "label": "Heading",
+            "group": "Font roles"
           },
           {
             "value": "accent",
-            "label": "Accent"
+            "label": "Accent",
+            "group": "Font roles"
           },
           {
             "value": "button",
-            "label": "Button (custom)"
+            "label": "Button",
+            "group": "Font roles"
           }
         ]
+      },
+      {
+        "type": "select",
+        "id": "type_size_button_secondary",
+        "label": "Size",
+        "options": [
+          {
+            "value": "0.625rem",
+            "label": "10 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "0.6875rem",
+            "label": "11 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "0.75rem",
+            "label": "12 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "0.8125rem",
+            "label": "13 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "0.875rem",
+            "label": "14 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "0.9375rem",
+            "label": "15 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "1rem",
+            "label": "16 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "1.0625rem",
+            "label": "17 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "1.125rem",
+            "label": "18 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "1.1875rem",
+            "label": "19 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "1.25rem",
+            "label": "20 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "1.3125rem",
+            "label": "21 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "1.375rem",
+            "label": "22 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "1.4375rem",
+            "label": "23 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "1.5rem",
+            "label": "24 px",
+            "group": "Font sizes"
+          }
+        ],
+        "default": "0.9375rem"
+      },
+      {
+        "type": "select",
+        "id": "type_letter_spacing_button_secondary",
+        "label": "Letter spacing",
+        "options": [
+          {
+            "value": "-0.02em",
+            "label": "Tight"
+          },
+          {
+            "value": "0",
+            "label": "Normal"
+          },
+          {
+            "value": "0.04em",
+            "label": "Wide"
+          }
+        ],
+        "default": "0"
       },
       {
         "type": "select",
@@ -1704,6 +2760,10 @@
           {
             "value": "uppercase",
             "label": "Uppercase"
+          },
+          {
+            "value": "lowercase",
+            "label": "Lowercase"
           }
         ]
       },
