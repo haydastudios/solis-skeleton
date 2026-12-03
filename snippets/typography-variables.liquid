@@ -100,6 +100,16 @@
     --button-secondary-size: {{ settings.type_size_button_secondary | default: '0.9375rem' }};
     --button-secondary-letter-spacing: {{ settings.type_letter_spacing_button_secondary | default: '0' }};
     --button-secondary-case: {{ settings.button_text_case_secondary }};
+
+    --button-link-font: var(--font-{{ settings.type_font_button_link | default: 'body' }}--family);
+    --button-link-size: {{ settings.type_size_button_link | default: '0.875rem' }};
+    --button-link-letter-spacing: {{ settings.type_letter_spacing_button_link | default: '0.04em' }};
+    --button-link-case: {{ settings.button_text_case_link | default: 'uppercase' }};
+    --button-link-offset: {{ settings.button_link_underline_offset | default: 8 }}px;
+    --button-link-thickness: {{ settings.button_link_underline_thickness | default: 1 }}px;
+    --button-link-arrow-size: {{ settings.button_link_arrow_size | default: 14 }}px;
+    --button-link-arrow-mask: var(--solis-arrow-{{ settings.button_link_arrow | default: 'none' }});
+    --button-link-arrow-display: {% if settings.button_link_arrow == blank or settings.button_link_arrow == 'none' %}none{% else %}inline-block{% endif %};
   }
 
   {% assign font_roles = 'heading,subheading,body,button,accent' | split: ',' %}
