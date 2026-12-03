@@ -170,40 +170,40 @@
       {
         "type": "text",
         "id": "custom_font_heading_woff2",
-        "label": "Heading — WOFF2 URL",
+        "label": "Heading \u2014 WOFF2 URL",
         "visible_if": "{{ settings.custom_font_enabled }}"
       },
       {
         "type": "text",
         "id": "custom_font_heading_woff",
-        "label": "Heading — WOFF URL",
+        "label": "Heading \u2014 WOFF URL",
         "visible_if": "{{ settings.custom_font_enabled }}"
       },
       {
         "type": "text",
         "id": "custom_font_heading_ttf",
-        "label": "Heading — TTF URL",
+        "label": "Heading \u2014 TTF URL",
         "visible_if": "{{ settings.custom_font_enabled }}"
       },
       {
         "type": "text",
         "id": "custom_font_heading_family",
-        "label": "Heading — external family name",
+        "label": "Heading \u2014 external family name",
         "info": "Optional. Exact CSS family name for an external stylesheet; ignored when file URLs are provided.",
         "visible_if": "{{ settings.custom_font_enabled }}"
       },
       {
         "type": "checkbox",
         "id": "custom_font_heading_variable",
-        "label": "Heading — variable font",
-        "info": "Enable only if the uploaded font supports a weight range of 100–900.",
+        "label": "Heading \u2014 variable font",
+        "info": "Enable only if the uploaded font supports a weight range of 100\u2013900.",
         "default": false,
         "visible_if": "{{ settings.custom_font_enabled }}"
       },
       {
         "type": "select",
         "id": "custom_font_heading_weight",
-        "label": "Heading — static file weight",
+        "label": "Heading \u2014 static file weight",
         "default": "400",
         "options": [
           {
@@ -248,40 +248,40 @@
       {
         "type": "text",
         "id": "custom_font_subheading_woff2",
-        "label": "Subheading — WOFF2 URL",
+        "label": "Subheading \u2014 WOFF2 URL",
         "visible_if": "{{ settings.custom_font_enabled }}"
       },
       {
         "type": "text",
         "id": "custom_font_subheading_woff",
-        "label": "Subheading — WOFF URL",
+        "label": "Subheading \u2014 WOFF URL",
         "visible_if": "{{ settings.custom_font_enabled }}"
       },
       {
         "type": "text",
         "id": "custom_font_subheading_ttf",
-        "label": "Subheading — TTF URL",
+        "label": "Subheading \u2014 TTF URL",
         "visible_if": "{{ settings.custom_font_enabled }}"
       },
       {
         "type": "text",
         "id": "custom_font_subheading_family",
-        "label": "Subheading — external family name",
+        "label": "Subheading \u2014 external family name",
         "info": "Optional. Exact CSS family name for an external stylesheet; ignored when file URLs are provided.",
         "visible_if": "{{ settings.custom_font_enabled }}"
       },
       {
         "type": "checkbox",
         "id": "custom_font_subheading_variable",
-        "label": "Subheading — variable font",
-        "info": "Enable only if the uploaded font supports a weight range of 100–900.",
+        "label": "Subheading \u2014 variable font",
+        "info": "Enable only if the uploaded font supports a weight range of 100\u2013900.",
         "default": false,
         "visible_if": "{{ settings.custom_font_enabled }}"
       },
       {
         "type": "select",
         "id": "custom_font_subheading_weight",
-        "label": "Subheading — static file weight",
+        "label": "Subheading \u2014 static file weight",
         "default": "400",
         "options": [
           {
@@ -326,40 +326,40 @@
       {
         "type": "text",
         "id": "custom_font_body_woff2",
-        "label": "Body — WOFF2 URL",
+        "label": "Body \u2014 WOFF2 URL",
         "visible_if": "{{ settings.custom_font_enabled }}"
       },
       {
         "type": "text",
         "id": "custom_font_body_woff",
-        "label": "Body — WOFF URL",
+        "label": "Body \u2014 WOFF URL",
         "visible_if": "{{ settings.custom_font_enabled }}"
       },
       {
         "type": "text",
         "id": "custom_font_body_ttf",
-        "label": "Body — TTF URL",
+        "label": "Body \u2014 TTF URL",
         "visible_if": "{{ settings.custom_font_enabled }}"
       },
       {
         "type": "text",
         "id": "custom_font_body_family",
-        "label": "Body — external family name",
+        "label": "Body \u2014 external family name",
         "info": "Optional. Exact CSS family name for an external stylesheet; ignored when file URLs are provided.",
         "visible_if": "{{ settings.custom_font_enabled }}"
       },
       {
         "type": "checkbox",
         "id": "custom_font_body_variable",
-        "label": "Body — variable font",
-        "info": "Enable only if the uploaded font supports a weight range of 100–900.",
+        "label": "Body \u2014 variable font",
+        "info": "Enable only if the uploaded font supports a weight range of 100\u2013900.",
         "default": false,
         "visible_if": "{{ settings.custom_font_enabled }}"
       },
       {
         "type": "select",
         "id": "custom_font_body_weight",
-        "label": "Body — static file weight",
+        "label": "Body \u2014 static file weight",
         "default": "400",
         "options": [
           {
@@ -404,40 +404,40 @@
       {
         "type": "text",
         "id": "custom_font_button_woff2",
-        "label": "Button — WOFF2 URL",
+        "label": "Button \u2014 WOFF2 URL",
         "visible_if": "{{ settings.custom_font_enabled }}"
       },
       {
         "type": "text",
         "id": "custom_font_button_woff",
-        "label": "Button — WOFF URL",
+        "label": "Button \u2014 WOFF URL",
         "visible_if": "{{ settings.custom_font_enabled }}"
       },
       {
         "type": "text",
         "id": "custom_font_button_ttf",
-        "label": "Button — TTF URL",
+        "label": "Button \u2014 TTF URL",
         "visible_if": "{{ settings.custom_font_enabled }}"
       },
       {
         "type": "text",
         "id": "custom_font_button_family",
-        "label": "Button — external family name",
+        "label": "Button \u2014 external family name",
         "info": "Optional. Exact CSS family name for an external stylesheet; ignored when file URLs are provided.",
         "visible_if": "{{ settings.custom_font_enabled }}"
       },
       {
         "type": "checkbox",
         "id": "custom_font_button_variable",
-        "label": "Button — variable font",
-        "info": "Enable only if the uploaded font supports a weight range of 100–900.",
+        "label": "Button \u2014 variable font",
+        "info": "Enable only if the uploaded font supports a weight range of 100\u2013900.",
         "default": false,
         "visible_if": "{{ settings.custom_font_enabled }}"
       },
       {
         "type": "select",
         "id": "custom_font_button_weight",
-        "label": "Button — static file weight",
+        "label": "Button \u2014 static file weight",
         "default": "400",
         "options": [
           {
@@ -482,40 +482,40 @@
       {
         "type": "text",
         "id": "custom_font_accent_woff2",
-        "label": "Accent — WOFF2 URL",
+        "label": "Accent \u2014 WOFF2 URL",
         "visible_if": "{{ settings.custom_font_enabled }}"
       },
       {
         "type": "text",
         "id": "custom_font_accent_woff",
-        "label": "Accent — WOFF URL",
+        "label": "Accent \u2014 WOFF URL",
         "visible_if": "{{ settings.custom_font_enabled }}"
       },
       {
         "type": "text",
         "id": "custom_font_accent_ttf",
-        "label": "Accent — TTF URL",
+        "label": "Accent \u2014 TTF URL",
         "visible_if": "{{ settings.custom_font_enabled }}"
       },
       {
         "type": "text",
         "id": "custom_font_accent_family",
-        "label": "Accent — external family name",
+        "label": "Accent \u2014 external family name",
         "info": "Optional. Exact CSS family name for an external stylesheet; ignored when file URLs are provided.",
         "visible_if": "{{ settings.custom_font_enabled }}"
       },
       {
         "type": "checkbox",
         "id": "custom_font_accent_variable",
-        "label": "Accent — variable font",
-        "info": "Enable only if the uploaded font supports a weight range of 100–900.",
+        "label": "Accent \u2014 variable font",
+        "info": "Enable only if the uploaded font supports a weight range of 100\u2013900.",
         "default": false,
         "visible_if": "{{ settings.custom_font_enabled }}"
       },
       {
         "type": "select",
         "id": "custom_font_accent_weight",
-        "label": "Accent — static file weight",
+        "label": "Accent \u2014 static file weight",
         "default": "400",
         "options": [
           {
@@ -2766,6 +2766,225 @@
             "label": "Lowercase"
           }
         ]
+      },
+      {
+        "type": "header",
+        "content": "Link button"
+      },
+      {
+        "type": "select",
+        "id": "type_font_button_link",
+        "label": "Font",
+        "default": "body",
+        "options": [
+          {
+            "value": "body",
+            "label": "Body",
+            "group": "Font roles"
+          },
+          {
+            "value": "subheading",
+            "label": "Subheading",
+            "group": "Font roles"
+          },
+          {
+            "value": "heading",
+            "label": "Heading",
+            "group": "Font roles"
+          },
+          {
+            "value": "accent",
+            "label": "Accent",
+            "group": "Font roles"
+          },
+          {
+            "value": "button",
+            "label": "Button",
+            "group": "Font roles"
+          }
+        ]
+      },
+      {
+        "type": "select",
+        "id": "type_size_button_link",
+        "label": "Size",
+        "options": [
+          {
+            "value": "0.625rem",
+            "label": "10 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "0.6875rem",
+            "label": "11 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "0.75rem",
+            "label": "12 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "0.8125rem",
+            "label": "13 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "0.875rem",
+            "label": "14 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "0.9375rem",
+            "label": "15 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "1rem",
+            "label": "16 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "1.0625rem",
+            "label": "17 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "1.125rem",
+            "label": "18 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "1.1875rem",
+            "label": "19 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "1.25rem",
+            "label": "20 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "1.3125rem",
+            "label": "21 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "1.375rem",
+            "label": "22 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "1.4375rem",
+            "label": "23 px",
+            "group": "Font sizes"
+          },
+          {
+            "value": "1.5rem",
+            "label": "24 px",
+            "group": "Font sizes"
+          }
+        ],
+        "default": "0.875rem"
+      },
+      {
+        "type": "select",
+        "id": "type_letter_spacing_button_link",
+        "label": "Letter spacing",
+        "options": [
+          {
+            "value": "-0.02em",
+            "label": "Tight"
+          },
+          {
+            "value": "0",
+            "label": "Normal"
+          },
+          {
+            "value": "0.04em",
+            "label": "Wide"
+          }
+        ],
+        "default": "0.04em"
+      },
+      {
+        "type": "select",
+        "id": "button_text_case_link",
+        "label": "Case",
+        "default": "uppercase",
+        "options": [
+          {
+            "value": "none",
+            "label": "Default"
+          },
+          {
+            "value": "uppercase",
+            "label": "Uppercase"
+          },
+          {
+            "value": "lowercase",
+            "label": "Lowercase"
+          }
+        ]
+      },
+      {
+        "type": "range",
+        "id": "button_link_underline_offset",
+        "label": "Underline spacing",
+        "min": 2,
+        "max": 20,
+        "step": 1,
+        "unit": "px",
+        "default": 8
+      },
+      {
+        "type": "range",
+        "id": "button_link_underline_thickness",
+        "label": "Underline thickness",
+        "min": 1,
+        "max": 3,
+        "step": 1,
+        "unit": "px",
+        "default": 1
+      },
+      {
+        "type": "select",
+        "id": "button_link_arrow",
+        "label": "Arrow",
+        "options": [
+          {
+            "value": "none",
+            "label": "None"
+          },
+          {
+            "value": "right",
+            "label": "Straight arrow"
+          },
+          {
+            "value": "long",
+            "label": "Long arrow"
+          },
+          {
+            "value": "diagonal",
+            "label": "Diagonal arrow"
+          },
+          {
+            "value": "chevron",
+            "label": "Chevron"
+          }
+        ],
+        "default": "none"
+      },
+      {
+        "type": "range",
+        "id": "button_link_arrow_size",
+        "label": "Arrow size",
+        "min": 10,
+        "max": 24,
+        "step": 1,
+        "unit": "px",
+        "default": 14,
+        "visible_if": "{{ settings.button_link_arrow != 'none' }}"
       },
       {
         "type": "header",
