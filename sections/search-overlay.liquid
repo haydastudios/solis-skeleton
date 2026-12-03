@@ -1,0 +1,25 @@
+<dialog class="sov ss-overlay {% if section.settings.presentation == 'drawer' %}sov--drawer{% else %}ss-fullscreen{% endif %} color-{{ section.settings.color_scheme }}" data-ss-overlay data-search-url="{{ routes.search_url }}" data-predictive-url="{{ routes.predictive_search_url }}" data-limit="{{ section.settings.limit }}" aria-labelledby="SSHeading-{{ section.id }}" style="--sov-width:{{ section.settings.width }}px;--sov-pad:{{ section.settings.padding }}px;--ss-cols:{{ section.settings.columns }};--ss-image-radius:{{ settings.product_corner_radius }}px;--ss-card-radius:{{ settings.card_corner_radius }}px;--ss-title-case:{{ settings.card_title_case }};">
+  <div class="sov__inner ss-inner">
+    <header class="sov__head"><h2 id="SSHeading-{{ section.id }}">{{ section.settings.heading | escape }}</h2><button type="button" data-sov-close class="sov__close" aria-label="Close search">×</button></header>
+    <form action="{{ routes.search_url }}" method="get" role="search" class="ss-query">
+      <label class="ss-hidden" for="SSInput-{{ section.id }}">Search</label>
+      <input id="SSInput-{{ section.id }}" type="search" name="q" placeholder="{{ section.settings.placeholder | escape }}" autocomplete="off" required data-ss-input>
+      <input type="hidden" name="options[prefix]" value="last">
+      <button class="sov__plain" type="submit">Search ↗</button>
+    </form>
+    <p data-ss-status role="status" class="ss-status"></p>
+    <div data-ss-empty>
+      {% if section.settings.suggestions_menu != blank %}<h3 class="ss-label">Suggested searches</h3><ul class="ss-links">{% for link in section.settings.suggestions_menu.links %}<li><a href="{{ link.url }}">{{ link.title | escape }} <span aria-hidden="true">↗</span></a></li>{% endfor %}</ul>{% endif %}
+      {% if settings.empty_state_collection != blank %}<h3 class="ss-label">{{ settings.empty_state_collection.title | escape }}</h3><div class="ss-suggestions">{% for product in settings.empty_state_collection.products limit: section.settings.limit %}{% render 'solis-search-suggestion', suggestion: product %}{% endfor %}</div>{% endif %}
+      {% content_for 'blocks' %}
+    </div>
+    <div data-ss-results hidden></div>
+    <a class="button button--primary sov__button" data-ss-all hidden href="{{ routes.search_url }}">View all results</a>
+  </div>
+</dialog>
+{% stylesheet %}
+.ss-overlay.ss-fullscreen{width:100%;height:100dvh;max-height:100dvh;margin:0;inset:0}.ss-fullscreen .ss-inner{max-width:1100px;margin:auto}.ss-query{display:flex;align-items:center;gap:12px;border-bottom:1px solid currentColor}.ss-query input{flex:1;min-width:0;padding:12px 0;border:0;background:transparent;color:inherit;font:inherit;font-size:16px}.ss-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.ss-label{font:inherit;font-size:11px;text-transform:uppercase;letter-spacing:.06em;margin:20px 0 12px}.ss-suggestions{display:grid;grid-template-columns:repeat(var(--ss-cols),minmax(0,1fr));gap:20px 10px}.ss-suggestion{display:flex;flex-direction:column;gap:4px;color:inherit;text-decoration:none;font-size:12px;min-width:0;border-radius:var(--ss-card-radius)}.ss-suggestion img,.ss-suggestion svg{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:var(--ss-image-radius)}.ss-suggestion-title{text-transform:var(--ss-title-case);overflow-wrap:anywhere}.ss-links{list-style:none;margin:0;padding:0}.ss-links a{display:flex;justify-content:space-between;gap:12px;color:inherit;text-decoration:none;border-bottom:1px solid color-mix(in srgb,currentColor 18%,transparent);padding:10px 0}.ss-status:empty,.ss-overlay [hidden]{display:none!important}.ss-overlay a:hover{text-decoration:underline;text-underline-offset:3px}@media(max-width:749px){.ss-suggestions{grid-template-columns:repeat(2,minmax(0,1fr))}}
+{% endstylesheet %}
+{% schema %}
+{"name":"Search overlay","settings":[{"type":"text","id":"heading","label":"Heading","default":"Search"},{"type":"text","id":"placeholder","label":"Placeholder","default":"What are you looking for?"},{"type":"select","id":"presentation","label":"Layout","options":[{"value":"drawer","label":"Drawer"},{"value":"fullscreen","label":"Full screen"}],"default":"drawer"},{"type":"range","id":"width","label":"Drawer width","min":360,"max":800,"step":20,"unit":"px","default":560},{"type":"range","id":"padding","label":"Padding","min":12,"max":60,"step":4,"unit":"px","default":28},{"type":"range","id":"columns","label":"Product columns","min":2,"max":4,"step":1,"default":2},{"type":"range","id":"limit","label":"Results per type","min":2,"max":10,"step":1,"default":4},{"type":"link_list","id":"suggestions_menu","label":"Suggested searches menu"},{"type":"color_scheme","id":"color_scheme","label":"Color scheme","default":"scheme-1"}],"blocks":[{"type":"@theme"},{"type":"@app"}],"presets":[{"name":"Search overlay"}]}
+{% endschema %}
