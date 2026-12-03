@@ -61,7 +61,7 @@ a:hover {
   justify-content: center;
   gap: 0.5rem;
   padding: 0.875rem 1.75rem;
-  font-size: 0.9375rem;
+  font-size: var(--button-primary-size, 0.9375rem);
   line-height: 1;
   text-align: center;
   cursor: pointer;
@@ -72,6 +72,8 @@ a:hover {
 
 .button--primary {
   font-family: var(--button-primary-font);
+  font-size: var(--button-primary-size, 0.9375rem);
+  letter-spacing: var(--button-primary-letter-spacing, 0);
   text-transform: var(--button-primary-case);
   background-color: var(--color-button);
   color: var(--color-button-label);
@@ -81,6 +83,8 @@ a:hover {
 
 .button--secondary {
   font-family: var(--button-secondary-font);
+  font-size: var(--button-secondary-size, 0.9375rem);
+  letter-spacing: var(--button-secondary-letter-spacing, 0);
   text-transform: var(--button-secondary-case);
   background-color: transparent;
   color: var(--color-secondary-button-label);
@@ -104,8 +108,9 @@ a:hover {
   border: 0;
   border-radius: 0;
   font-family: var(--button-primary-font);
-  font-size: 0.9375rem;
-  text-transform: uppercase;
+  font-size: var(--button-primary-size, 0.9375rem);
+  letter-spacing: var(--button-primary-letter-spacing, 0);
+  text-transform: var(--button-primary-case, uppercase);
   text-decoration: underline;
   text-underline-offset: 8px;
   color: var(--color-foreground);
@@ -241,4 +246,18 @@ select {
 /* prevent child layout control */
 .solis-block * {
   max-width: 100%;
+}
+
+/* Cart page actions use the shared button typography presets. */
+.scart .scart__button {
+  font-family: var(--button-primary-font);
+  font-size: var(--button-primary-size, 0.9375rem);
+  letter-spacing: var(--button-primary-letter-spacing, 0);
+  text-transform: var(--button-primary-case, none);
+}
+.scart .scart__outline {
+  font-family: var(--button-secondary-font);
+  font-size: var(--button-secondary-size, 0.9375rem);
+  letter-spacing: var(--button-secondary-letter-spacing, 0);
+  text-transform: var(--button-secondary-case, none);
 }
