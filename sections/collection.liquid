@@ -59,40 +59,20 @@
       {% endif %}
     {% endif %}
     {% if filter_count > 0 and section.settings.enable_filter %}<div class="sc-active">{% for filter in collection.filters %}{% for value in filter.active_values %}<a href="{{ value.url_to_remove }}">{{ value.label | escape }} ×</a>{% endfor %}{% if filter.type == 'price_range' %}{% if filter.min_value.value != nil or filter.max_value.value != nil %}<a href="{{ filter.url_to_remove }}">Price ×</a>{% endif %}{% endif %}{% endfor %}<a href="{{ collection.url }}?sort_by={{ sort_value | url_encode }}">Clear all</a></div>{% endif %}
+    {% capture editorial_markup %}{% content_for 'blocks' %}{% endcapture %}
+    {% assign editorial_tiles = editorial_markup | split: '<!--SC_TILE_START-->' %}
     {% paginate collection.products by section.settings.per_page %}
       <div class="sc-grid">
         {% for product in collection.products %}
           {% assign product_position = forloop.index %}
           {% if paginate.current_page == 1 and filter_count == 0 %}
-            {% for block in section.blocks %}
-              {% if block.type == 'editorial' and block.settings.position == product_position %}
-                {% assign editorial_image = block.settings.image %}
-                {% if editorial_image == blank and block.settings.use_collection_image %}{% assign editorial_image = collection.image %}{% endif %}
-                {% if editorial_image != blank %}
-                  <div class="sc-editorial sc-span-{{ block.settings.span }}" style="--sc-overlay:{{ block.settings.overlay | divided_by: 100.0 }};--sc-editorial-color:{{ block.settings.text_color }};--sc-editorial-align:{{ block.settings.alignment }};" {{ block.shopify_attributes }}>
-                    {% if block.settings.link != blank %}<a class="sc-editorial-link" href="{{ block.settings.link }}">{% endif %}
-                    {{ editorial_image | image_url: width: 2000 | image_tag: widths: '400, 600, 900, 1200, 1600, 2000', sizes: '(min-width: 750px) 50vw, 100vw', loading: 'lazy' }}
-                    {% if block.settings.heading != blank or block.settings.text != blank %}<div class="sc-editorial-copy">{% if block.settings.heading != blank %}<h2>{{ block.settings.heading | escape }}</h2>{% endif %}{{ block.settings.text }}</div>{% endif %}
-                    {% if block.settings.link != blank %}</a>{% endif %}
-                  </div>
-                {% endif %}
-              {% endif %}
+            {% for tile in editorial_tiles %}
+              {% assign parts = tile | split: '<!--SC_TILE_BODY-->' %}
+              {% assign tile_position = parts.first | strip | plus: 0 %}
+              {% if tile_position == product_position %}{{ parts[1] }}{% endif %}
             {% endfor %}
           {% endif %}
-          <article class="sc-card">
-            <a class="sc-media{% if section.settings.ratio == 'auto' %} sc-media-auto{% endif %}" href="{{ product.url }}" aria-label="{{ product.title | escape }}">
-              {% if product.featured_image != blank %}
-                {% assign loading = 'lazy' %}{% if forloop.index <= 4 %}{% assign loading = 'eager' %}{% endif %}
-                {{ product.featured_image | image_url: width: 1400 | image_tag: widths: '240, 360, 480, 600, 800, 1000, 1400', sizes: '(min-width: 990px) 33vw, 50vw', loading: loading, class: 'sc-primary' }}
-                {% if section.settings.hover_image and product.images.size > 1 %}{{ product.images[1] | image_url: width: 1200 | image_tag: widths: '360, 600, 900, 1200', sizes: '(min-width: 990px) 33vw, 50vw', loading: 'lazy', class: 'sc-secondary' }}{% endif %}
-              {% else %}{{ 'product-1' | placeholder_svg_tag }}{% endif %}
-              {% if section.settings.show_badges %}{% unless product.available %}<span class="sc-badge">Sold out</span>{% else %}{% if product.compare_at_price > product.price %}<span class="sc-badge">Sale</span>{% endif %}{% endunless %}{% endif %}
-            </a>
-            <div class="sc-card-info {% if section.settings.price_layout == 'inline' %}sc-inline{% endif %}">
-              <div class="sc-card-name">{% if section.settings.show_vendor %}<span class="sc-vendor">{{ product.vendor | escape }}</span>{% endif %}<a href="{{ product.url }}">{{ product.title | escape }}</a></div>
-              {% if section.settings.show_price %}<div class="sc-price">{% if product.price_varies %}From {% endif %}{{ product.price | money }}{% if product.compare_at_price > product.price and product.price_varies == false and product.compare_at_price_varies == false %} <s>{{ product.compare_at_price | money }}</s>{% endif %}</div>{% endif %}
-            </div>
-          </article>
+          {% content_for 'block', type: '_sc-card', id: 'product-card', closest.product: product %}
         {% else %}<p class="sc-empty">No products found. <a href="{{ collection.url }}">View all products</a></p>{% endfor %}
       </div>
       {% if paginate.pages > 1 %}<nav class="sc-pagination" aria-label="Pagination">{{ paginate | default_pagination }}</nav>{% endif %}
@@ -130,7 +110,6 @@
     }
   });
 {% endjavascript %}
-
 {% schema %}
 {
   "name": "Collection products",
@@ -561,97 +540,10 @@
   ],
   "blocks": [
     {
-      "type": "editorial",
-      "name": "Editorial image",
-      "settings": [
-        {
-          "type": "image_picker",
-          "id": "image",
-          "label": "Image"
-        },
-        {
-          "type": "checkbox",
-          "id": "use_collection_image",
-          "label": "Use collection image if no image selected",
-          "default": true
-        },
-        {
-          "type": "range",
-          "id": "position",
-          "label": "Insert before product",
-          "min": 1,
-          "max": 48,
-          "step": 1,
-          "default": 1
-        },
-        {
-          "type": "select",
-          "id": "span",
-          "label": "Size",
-          "options": [
-            {
-              "value": "1",
-              "label": "One product tile"
-            },
-            {
-              "value": "2",
-              "label": "Two columns \u00d7 two rows"
-            }
-          ],
-          "default": "2"
-        },
-        {
-          "type": "text",
-          "id": "heading",
-          "label": "Heading"
-        },
-        {
-          "type": "richtext",
-          "id": "text",
-          "label": "Text"
-        },
-        {
-          "type": "url",
-          "id": "link",
-          "label": "Link"
-        },
-        {
-          "type": "range",
-          "id": "overlay",
-          "label": "Overlay opacity",
-          "min": 0,
-          "max": 80,
-          "step": 5,
-          "default": 0,
-          "unit": "%"
-        },
-        {
-          "type": "color",
-          "id": "text_color",
-          "label": "Text color",
-          "default": "#ffffff"
-        },
-        {
-          "type": "select",
-          "id": "alignment",
-          "label": "Text alignment",
-          "options": [
-            {
-              "value": "left",
-              "label": "Left"
-            },
-            {
-              "value": "center",
-              "label": "Center"
-            },
-            {
-              "value": "right",
-              "label": "Right"
-            }
-          ],
-          "default": "left"
-        }
-      ]
+      "type": "editorial"
+    },
+    {
+      "type": "_sc-card"
     }
   ],
   "max_blocks": 6
