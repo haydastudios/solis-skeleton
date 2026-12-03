@@ -1,0 +1,8 @@
+{% capture gate_status %}{% render 'solis-shop-gate-status', gate_product: suggestion %}{% endcapture %}
+<a class="ss-suggestion" href="{{ suggestion.url }}">
+  {% if suggestion.featured_image != blank %}
+    {{ suggestion.featured_image | image_url: width: 600 | image_tag: widths: '160, 320, 600', sizes: '(max-width: 749px) 45vw, 200px', loading: 'lazy' }}
+  {% else %}{{ 'product-1' | placeholder_svg_tag }}{% endif %}
+  <span class="ss-suggestion-title">{{ suggestion.title | escape }}</span>
+  <span>{% if gate_status contains 'restricted' %}Request access to shop{% else %}{{ suggestion.price | money }}{% endif %}</span>
+</a>
