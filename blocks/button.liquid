@@ -10,7 +10,7 @@
 
 {%- if s.label != blank -%}
   <a
-    class="button button--{{ s.style }}{% if s.full_width %} button--block{% endif %}"
+    class="button button--{{ s.style }}{% if s.style == 'link' and s.link_arrow != blank and s.link_arrow != 'inherit' %} button--arrow-{{ s.link_arrow }}{% endif %}{% if s.full_width %} button--block{% endif %}"
     {% if s.link != blank %}href="{{ s.link }}"{% else %}role="button"{% endif %}
     {{ block.shopify_attributes }}
   >
@@ -30,20 +30,81 @@
   "name": "Button",
   "tag": null,
   "settings": [
-    { "type": "text", "id": "label", "label": "Label", "default": "Shop now" },
-    { "type": "url", "id": "link", "label": "Link" },
     {
-      "type": "select", "id": "style", "label": "Style", "default": "primary",
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": "Shop now"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link"
+    },
+    {
+      "type": "select",
+      "id": "style",
+      "label": "Style",
+      "default": "primary",
       "options": [
-        { "value": "primary", "label": "Primary" },
-        { "value": "secondary", "label": "Secondary" },
-        { "value": "link", "label": "Link (underlined)" }
+        {
+          "value": "primary",
+          "label": "Primary"
+        },
+        {
+          "value": "secondary",
+          "label": "Secondary"
+        },
+        {
+          "value": "link",
+          "label": "Link (underlined)"
+        }
       ]
     },
-    { "type": "checkbox", "id": "full_width", "label": "Full width", "default": false }
+    {
+      "type": "select",
+      "id": "link_arrow",
+      "label": "Arrow",
+      "options": [
+        {
+          "value": "inherit",
+          "label": "Use theme setting"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "right",
+          "label": "Straight arrow"
+        },
+        {
+          "value": "long",
+          "label": "Long arrow"
+        },
+        {
+          "value": "diagonal",
+          "label": "Diagonal arrow"
+        },
+        {
+          "value": "chevron",
+          "label": "Chevron"
+        }
+      ],
+      "default": "inherit",
+      "visible_if": "{{ block.settings.style == 'link' }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full width",
+      "default": false
+    }
   ],
   "presets": [
-    { "name": "Button" }
+    {
+      "name": "Button"
+    }
   ]
 }
 {% endschema %}
