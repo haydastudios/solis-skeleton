@@ -15,7 +15,7 @@
         "editorial_ykkUFf": {
           "type": "editorial",
           "settings": {
-            "image": "shopify://shop_images/rev-skin-and-wellness-facial-spa-denver-colorado-collection-byarirx-seabuckthorn-oil-2.jpg",
+            "image": "{{ collection.image }}",
             "use_collection_image": true,
             "position": 1,
             "span": "2",
@@ -31,7 +31,43 @@
       "block_order": [
         "editorial_ykkUFf"
       ],
-      "settings": {}
+      "settings": {
+        "show_title": true,
+        "show_description": false,
+        "title_font": "body",
+        "title_size": 22,
+        "title_weight": "400",
+        "title_align": "left",
+        "menu": "",
+        "enable_filter": true,
+        "enable_sort": true,
+        "enable_view": true,
+        "show_count": false,
+        "columns": 4,
+        "mobile_columns": "2",
+        "per_page": 24,
+        "max_width": 2400,
+        "column_gap": 8,
+        "row_gap": 28,
+        "mobile_gap": 8,
+        "gutter": 24,
+        "mobile_gutter": 12,
+        "padding_top": 24,
+        "padding_bottom": 48,
+        "color_scheme": "",
+        "ratio": "3/4",
+        "fit": "cover",
+        "hover_image": true,
+        "show_badges": true,
+        "show_vendor": false,
+        "show_price": true,
+        "price_layout": "stack",
+        "card_font": "body",
+        "card_size": 13,
+        "card_weight": "400",
+        "card_align": "left",
+        "card_gap": 8
+      }
     }
   },
   "order": [
