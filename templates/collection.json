@@ -12,55 +12,6 @@
     "main": {
       "type": "collection",
       "blocks": {
-        "product-card": {
-          "type": "_sc-card",
-          "static": true,
-          "settings": {
-            "gap": 5
-          },
-          "blocks": {
-            "image": {
-              "type": "_sc-image",
-              "settings": {
-                "ratio": "1/1"
-              }
-            },
-            "vendor": {
-              "type": "_sc-text",
-              "settings": {
-                "source": "vendor",
-                "preset": "custom",
-                "font": "body",
-                "size": 12,
-                "text_case": "uppercase",
-                "padding_top": 8
-              }
-            },
-            "title": {
-              "type": "_sc-title",
-              "settings": {
-                "preset": "custom",
-                "font": "heading",
-                "size": 18,
-                "line_height": "tight"
-              }
-            },
-            "price": {
-              "type": "_sc-price",
-              "settings": {
-                "preset": "custom",
-                "font": "body",
-                "size": 14
-              }
-            }
-          },
-          "block_order": [
-            "image",
-            "vendor",
-            "title",
-            "price"
-          ]
-        },
         "editorial_ykkUFf": {
           "type": "editorial",
           "settings": {
@@ -74,13 +25,173 @@
             "overlay": 0,
             "text_color": "#ffffff",
             "alignment": "left"
-          }
+          },
+          "blocks": {}
+        },
+        "product-card": {
+          "type": "_sc-card",
+          "static": true,
+          "settings": {
+            "direction": "column",
+            "align": "stretch",
+            "gap": 5,
+            "padding": 0,
+            "fallback": true,
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "border_style": "none",
+            "border_width": 1,
+            "corner_radius": 0,
+            "individual_padding": false,
+            "padding_top": 0,
+            "padding_bottom": 0,
+            "padding_left": 0,
+            "padding_right": 0
+          },
+          "blocks": {
+            "image": {
+              "type": "_sc-image",
+              "settings": {
+                "ratio": "1/1",
+                "fit": "inherit",
+                "hover_image": true,
+                "show_badges": true,
+                "border_style": "none",
+                "border_width": 1,
+                "corner_radius": 0,
+                "padding_top": 0,
+                "padding_bottom": 0,
+                "padding_left": 0,
+                "padding_right": 0
+              },
+              "blocks": {}
+            },
+            "vendor": {
+              "type": "_sc-text",
+              "settings": {
+                "source": "vendor",
+                "text": "",
+                "width": "fill",
+                "max_width": "none",
+                "preset": "custom",
+                "font": "body",
+                "size": 12,
+                "weight": "inherit",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "text_case": "uppercase",
+                "alignment": "inherit",
+                "wrap": "pretty",
+                "color": "text",
+                "enable_background": false,
+                "background": "#f5f4f0",
+                "corner_radius": 0,
+                "padding_top": 8,
+                "padding_bottom": 0,
+                "padding_left": 0,
+                "padding_right": 0
+              },
+              "blocks": {}
+            },
+            "title": {
+              "type": "_sc-title",
+              "settings": {
+                "width": "fill",
+                "max_width": "none",
+                "preset": "custom",
+                "font": "heading",
+                "size": 18,
+                "weight": "inherit",
+                "line_height": "tight",
+                "letter_spacing": "normal",
+                "text_case": "none",
+                "alignment": "inherit",
+                "wrap": "pretty",
+                "color": "text",
+                "enable_background": false,
+                "background": "#f5f4f0",
+                "corner_radius": 0,
+                "padding_top": 0,
+                "padding_bottom": 0,
+                "padding_left": 0,
+                "padding_right": 0
+              },
+              "blocks": {}
+            },
+            "price": {
+              "type": "_sc-price",
+              "settings": {
+                "compare": true,
+                "sale_first": true,
+                "tax_info": false,
+                "width": "fill",
+                "max_width": "none",
+                "preset": "custom",
+                "font": "body",
+                "size": 14,
+                "weight": "inherit",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "text_case": "none",
+                "alignment": "inherit",
+                "wrap": "pretty",
+                "color": "text",
+                "padding_top": 0,
+                "padding_bottom": 0,
+                "padding_left": 0,
+                "padding_right": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "image",
+            "vendor",
+            "title",
+            "price"
+          ]
         }
       },
-      "settings": {},
       "block_order": [
         "editorial_ykkUFf"
-      ]
+      ],
+      "settings": {
+        "show_title": true,
+        "show_description": false,
+        "title_font": "body",
+        "title_size": 22,
+        "title_weight": "400",
+        "title_align": "left",
+        "menu": "",
+        "enable_filter": true,
+        "enable_sort": true,
+        "enable_view": true,
+        "show_count": false,
+        "columns": 4,
+        "mobile_columns": "2",
+        "per_page": 24,
+        "max_width": 2400,
+        "column_gap": 8,
+        "row_gap": 28,
+        "mobile_gap": 8,
+        "gutter": 24,
+        "mobile_gutter": 12,
+        "padding_top": 24,
+        "padding_bottom": 48,
+        "color_scheme": "",
+        "ratio": "3/4",
+        "fit": "cover",
+        "hover_image": true,
+        "show_badges": true,
+        "show_vendor": false,
+        "show_price": true,
+        "price_layout": "stack",
+        "card_font": "body",
+        "card_size": 13,
+        "card_weight": "400",
+        "card_align": "left",
+        "card_gap": 8
+      }
     }
   },
   "order": [
