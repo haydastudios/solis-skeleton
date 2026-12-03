@@ -106,7 +106,7 @@
                 "button_style": "theme-primary",
                 "full_width": true,
                 "custom_background": "#171717",
-                "custom_text": "#FFFFFF"
+                "custom_text": "#ffffff"
               }
             },
             "product_variants_8MGDR4": {
@@ -121,6 +121,7 @@
             "product_buy_buttons_QiFhUb": {
               "type": "product-buy-buttons",
               "name": "Buy buttons",
+              "disabled": true,
               "settings": {
                 "label": "Add to bag",
                 "sold_out": "Sold out",
