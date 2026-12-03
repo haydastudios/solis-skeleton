@@ -11,7 +11,55 @@
   "sections": {
     "main": {
       "type": "search",
-      "settings": {}
+      "blocks": {
+        "product-card": {
+          "type": "_sc-card",
+          "static": true,
+          "settings": {
+            "direction": "column",
+            "align": "stretch",
+            "gap": 8,
+            "padding": 0,
+            "fallback": true
+          },
+          "blocks": {}
+        }
+      },
+      "settings": {
+        "heading": "Search",
+        "title_font": "body",
+        "title_size": 22,
+        "title_weight": "400",
+        "title_align": "center",
+        "enable_filter": true,
+        "enable_sort": true,
+        "enable_view": true,
+        "show_count": false,
+        "columns": 4,
+        "mobile_columns": "2",
+        "per_page": 24,
+        "max_width": 2400,
+        "column_gap": 8,
+        "row_gap": 28,
+        "mobile_gap": 8,
+        "gutter": 24,
+        "mobile_gutter": 12,
+        "padding_top": 24,
+        "padding_bottom": 48,
+        "color_scheme": "",
+        "ratio": "3/4",
+        "fit": "cover",
+        "hover_image": true,
+        "show_badges": true,
+        "show_vendor": false,
+        "show_price": true,
+        "price_layout": "stack",
+        "card_font": "body",
+        "card_size": 13,
+        "card_weight": "400",
+        "card_align": "left",
+        "card_gap": 8
+      }
     }
   },
   "order": [
