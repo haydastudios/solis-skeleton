@@ -29,8 +29,9 @@
     {% render 'meta-tags' %}
 
     {{ content_for_header }}
-    {{ 'solis-overlays.css' | asset_url | stylesheet_tag }}
-<script src="{{ 'solis-overlays.js' | asset_url }}" defer></script>
+ {{ 'solis-overlay.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'solis-overlay.js' | asset_url }}" defer></script>
+<script src="{{ 'solis-search.js' | asset_url }}" defer></script>
   </head>
 
   <body>
