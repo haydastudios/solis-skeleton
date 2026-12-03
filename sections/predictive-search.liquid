@@ -1,0 +1,22 @@
+{% if predictive_search.performed %}
+  <div data-ss-response>
+    {% if predictive_search.resources.products.size > 0 %}
+      <h3 class="ss-label">Products</h3>
+      <div class="ss-suggestions">
+        {% for product in predictive_search.resources.products %}{% render 'solis-search-suggestion', suggestion: product %}{% endfor %}
+      </div>
+    {% endif %}
+    {% assign kinds = 'collections,pages,articles' | split: ',' %}
+    {% for kind in kinds %}
+      {% assign matches = predictive_search.resources[kind] %}
+      {% if matches.size > 0 %}
+        <h3 class="ss-label">{{ kind | capitalize }}</h3>
+        <ul class="ss-links">{% for item in matches %}<li><a href="{{ item.url }}">{{ item.title | escape }} <span aria-hidden="true">↗</span></a></li>{% endfor %}</ul>
+      {% endif %}
+    {% endfor %}
+    {% if predictive_search.resources.products.size == 0 and predictive_search.resources.collections.size == 0 and predictive_search.resources.pages.size == 0 and predictive_search.resources.articles.size == 0 %}<p>No suggestions found. Try another search or view all results.</p>{% endif %}
+  </div>
+{% endif %}
+{% schema %}
+{"name":"Predictive search results","settings":[]}
+{% endschema %}
